@@ -1,0 +1,87 @@
+"""Stage 4: which sensors point to the cause? Two ways of ranking, scored on the faults whose description names one
+plant area (tep.FAULT_AREA), on the test runs:
+
+- "largest":      sensors with the largest share of the detector's surprise in the first hour after the alarm.
+- "first_moved":  sensors that left their own normal band first (3 samples in a row above the 99th percentile of
+                  that sensor's surprise on normal validation runs), counted from the fault start; ties go to the
+                  larger surprise. Idea: the cause usually moves before the effects it spreads to.
+
+A run counts as a hit when one of the top 3 sensors belongs to the fault's area. Chance level (three random
+sensors) is reported next to it. Runs where the detector never alarms are counted, not scored.
+"""
+from math import comb
+
+import numpy as np
+
+from src.plantguard import metrics
+from src.plantguard.evaluate import F_TEST, FF_TEST, TEST_RUNS, VAL_RUNS
+from src.plantguard.tep import FAULT_AFTER, FAULT_AREA, FAULTS, SENSORS, runs, sensor_index
+
+HOUR = 20                                         # samples in one hour (3 minutes each)
+TOP = 3
+
+
+def chance(area: str, top: int = TOP) -> float:
+    k, n = len(sensor_index(area)), len(SENSORS)
+    return 1 - comb(n - k, top) / comb(n, top)
+
+
+class RootCause:
+    """`detector` raises the alarm; `ranker` (default: the same detector) supplies per-sensor surprise;
+    `method` is "largest" or "first_moved"."""
+    def __init__(self, detector, ranker=None, method="largest"):
+        self.detector, self.ranker, self.method = detector, ranker or detector, method
+        normal = runs(FF_TEST, 0, VAL_RUNS)
+        self.threshold = metrics.threshold(detector.score(normal))
+        c = self.ranker.contributions(normal).reshape(-1, len(SENSORS))
+        self.sensor_band = np.quantile(c, 0.99, axis=0)
+
+    def ranked(self, run, start=FAULT_AFTER["testing"]):
+        """(alarm index or None, sensor indices best first) using the chosen method."""
+        alarm, largest, first_moved = self.suspects(run, start)
+        return alarm, (largest if self.method == "largest" else first_moved)
+
+    def suspects(self, run: np.ndarray, start: int = FAULT_AFTER["testing"]):
+        """run: (T, 52). Returns alarm index (or None) and both rankings (lists of sensor indices, best first)."""
+        score = self.detector.score(run[None])[0]
+        alarm = metrics.first_persistent_alarm(score > self.threshold, start)
+        if alarm is None:
+            return None, None, None
+        contrib = self.ranker.contributions(run[None])[0]                    # (T, 52)
+        window = contrib[alarm:alarm + HOUR].mean(0)
+        largest = list(np.argsort(-window))
+        end = min(alarm + HOUR, len(run))
+        firsts = []
+        for j in range(len(SENSORS)):
+            i = metrics.first_persistent_alarm(contrib[:end, j] > self.sensor_band[j], start)
+            firsts.append(np.inf if i is None else i)
+        first_moved = sorted(range(len(SENSORS)), key=lambda j: (firsts[j], -window[j]))
+        return alarm, largest, first_moved
+
+
+def evaluate(detector, name: str, ranker=None, run_ids=TEST_RUNS) -> dict:
+    rc = RootCause(detector, ranker)
+    out = {"detector": name, "top": TOP, "run_ids": [run_ids[0], run_ids[-1]], "faults": {}}
+    for f, area in FAULT_AREA.items():
+        area_idx = set(sensor_index(area))
+        hits = {"largest": [], "first_moved": []}
+        examples, missed = [], 0
+        for r_id, run in zip(run_ids, runs(F_TEST, f, run_ids)):
+            alarm, largest, first_moved = rc.suspects(run)
+            if alarm is None:
+                missed += 1
+                continue
+            hits["largest"].append(bool(area_idx & set(largest[:TOP])))
+            hits["first_moved"].append(bool(area_idx & set(first_moved[:TOP])))
+            if len(examples) < 2:
+                examples.append({"run": r_id, "largest": [SENSORS[j][1] for j in largest[:TOP]],
+                                 "first_moved": [SENSORS[j][1] for j in first_moved[:TOP]]})
+        out["faults"][f] = {"fault": FAULTS[f][0], "area": area, "runs_scored": len(hits["largest"]),
+                            "runs_without_alarm": missed, "chance_top3": chance(area),
+                            **{f"hit_rate_{m}": (float(np.mean(h)) if h else None) for m, h in hits.items()},
+                            "examples": examples}
+    for m in ("largest", "first_moved"):
+        vals = [v[f"hit_rate_{m}"] for v in out["faults"].values() if v[f"hit_rate_{m}"] is not None]
+        out[f"mean_hit_rate_{m}"] = float(np.mean(vals))
+    out["mean_chance_top3"] = float(np.mean([v["chance_top3"] for v in out["faults"].values()]))
+    return out

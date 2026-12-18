@@ -1,0 +1,2548 @@
+{
+  "counts": {
+    "model": 55,
+    "template": 5,
+    "no_alarm": 0,
+    "final_note_problems": 0
+  },
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "notes": [
+    {
+      "fault": 1,
+      "run": 451,
+      "true_fault": "A/C feed ratio in stream 4 (B composition constant)",
+      "facts": {
+        "alarm_time": "08:09",
+        "suspects": [
+          {
+            "sensor": "Compressor work",
+            "area": "compressor",
+            "unit": "kW",
+            "now": 330.84,
+            "normal": 341.42,
+            "direction": "lower",
+            "spread_from_normal": 6.4
+          },
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3160.03,
+            "normal": 3102.09,
+            "direction": "higher",
+            "spread_from_normal": 8.8
+          },
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 20.07,
+            "normal": 22.22,
+            "direction": "lower",
+            "spread_from_normal": 4.0
+          }
+        ],
+        "likely_fault": "A/C feed ratio in stream 4 (B composition constant)",
+        "share_of_recent_windows_agreeing_percent": 65
+      },
+      "note": "At 08:09, the alarm triggered. The best-matching fault is A/C feed ratio in stream 4 (B composition constant), with 65% of recent windows agreeing. Check Compressor work: it is lower than normal at 330.84 kW. Check Stripper pressure: it is higher than normal at 3160.03 kPa.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 1,
+      "run": 452,
+      "true_fault": "A/C feed ratio in stream 4 (B composition constant)",
+      "facts": {
+        "alarm_time": "08:09",
+        "suspects": [
+          {
+            "sensor": "Compressor work",
+            "area": "compressor",
+            "unit": "kW",
+            "now": 331.34,
+            "normal": 341.42,
+            "direction": "lower",
+            "spread_from_normal": 6.1
+          },
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3157.72,
+            "normal": 3102.09,
+            "direction": "higher",
+            "spread_from_normal": 8.5
+          },
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 20.1,
+            "normal": 22.22,
+            "direction": "lower",
+            "spread_from_normal": 4.0
+          }
+        ],
+        "likely_fault": "A/C feed ratio in stream 4 (B composition constant)",
+        "share_of_recent_windows_agreeing_percent": 65
+      },
+      "note": "At 08:09, the alarm triggered. The best-matching fault is A/C feed ratio in stream 4 (B composition constant), with 65% of recent windows agreeing. Check Compressor work: it is lower than normal at 331.34 kW. Check Stripper pressure: it is higher than normal at 3157.72 kPa.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 1,
+      "run": 453,
+      "true_fault": "A/C feed ratio in stream 4 (B composition constant)",
+      "facts": {
+        "alarm_time": "08:06",
+        "suspects": [
+          {
+            "sensor": "Compressor work",
+            "area": "compressor",
+            "unit": "kW",
+            "now": 331.93,
+            "normal": 341.42,
+            "direction": "lower",
+            "spread_from_normal": 5.8
+          },
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3174.1,
+            "normal": 3102.09,
+            "direction": "higher",
+            "spread_from_normal": 11.0
+          },
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 20.67,
+            "normal": 22.22,
+            "direction": "lower",
+            "spread_from_normal": 2.9
+          }
+        ],
+        "unfamiliar_pattern": true,
+        "likely_fault": "no known fault matches well; treat it as a new kind of problem"
+      },
+      "note": "At 08:06, an alarm occurred. No known fault matches well; treat it as a new kind of problem. Check Compressor work: it is lower than normal at 331.93 kW. Check Stripper pressure: it is higher than normal at 3174.1 kPa.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 2,
+      "run": 451,
+      "true_fault": "B composition in stream 4 (A/C ratio constant)",
+      "facts": {
+        "alarm_time": "08:33",
+        "suspects": [
+          {
+            "sensor": "Purge gas analysis: C",
+            "area": "purge analysis",
+            "unit": "mol %",
+            "now": 23.37,
+            "normal": 23.98,
+            "direction": "lower",
+            "spread_from_normal": 1.6
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.36,
+            "normal": 63.05,
+            "direction": "higher",
+            "spread_from_normal": 0.5
+          },
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 40.88,
+            "normal": 41.1,
+            "direction": "lower",
+            "spread_from_normal": 0.4
+          }
+        ],
+        "likely_fault": "B composition in stream 4 (A/C ratio constant)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:33, the alarm triggered. The best-matching fault is B composition in stream 4 (A/C ratio constant). Check purge gas analysis: C, which is 23.37 mol %, lower than normal 23.98. Check D feed flow valve (stream 2), which is 63.36%, higher than normal 63.05.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 2,
+      "run": 452,
+      "true_fault": "B composition in stream 4 (A/C ratio constant)",
+      "facts": {
+        "alarm_time": "08:36",
+        "suspects": [
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.2,
+            "normal": 63.05,
+            "direction": "higher",
+            "spread_from_normal": 0.3
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3662.14,
+            "normal": 3663.76,
+            "direction": "lower",
+            "spread_from_normal": 0.0
+          },
+          {
+            "sensor": "A and C feed (stream 4)",
+            "area": "feed A+C",
+            "unit": "kscmh",
+            "now": 9.43,
+            "normal": 9.35,
+            "direction": "higher",
+            "spread_from_normal": 1.0
+          }
+        ],
+        "likely_fault": "B composition in stream 4 (A/C ratio constant)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:36, the alarm triggered. The best-matching fault is B composition in stream 4. Check D feed (stream 2): it is lower than normal, at 3662.14 kg/h. Check A and C feed (stream 4): it is higher than normal, at 9.43 kscmh.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 2,
+      "run": 453,
+      "true_fault": "B composition in stream 4 (A/C ratio constant)",
+      "facts": {
+        "alarm_time": "08:24",
+        "suspects": [
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.02,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 0.0
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3674.23,
+            "normal": 3663.76,
+            "direction": "higher",
+            "spread_from_normal": 0.3
+          },
+          {
+            "sensor": "Purge gas analysis: C",
+            "area": "purge analysis",
+            "unit": "mol %",
+            "now": 24.42,
+            "normal": 23.98,
+            "direction": "higher",
+            "spread_from_normal": 1.1
+          }
+        ],
+        "likely_fault": "B composition in stream 4 (A/C ratio constant)",
+        "share_of_recent_windows_agreeing_percent": 85
+      },
+      "note": "At 08:24, the alarm triggered. The best-matching fault is B composition in stream 4 (A/C ratio constant). Check D feed flow valve (stream 2): it is lower than normal, at 63.02% vs 63.05%. Check D feed (stream 2): it is higher than normal, at 3674.23 kg/h vs 3663.76 kg/h.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 3,
+      "run": 451,
+      "true_fault": "D feed temperature (stream 2)",
+      "facts": {
+        "alarm_time": "35:27",
+        "suspects": [
+          {
+            "sensor": "Product analysis: E",
+            "area": "product analysis",
+            "unit": "mol %",
+            "now": 0.79,
+            "normal": 0.84,
+            "direction": "lower",
+            "spread_from_normal": 2.5
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3656.2,
+            "normal": 3663.76,
+            "direction": "lower",
+            "spread_from_normal": 0.2
+          },
+          {
+            "sensor": "E feed (stream 3)",
+            "area": "feed E",
+            "unit": "kg/h",
+            "now": 4521.21,
+            "normal": 4508.75,
+            "direction": "higher",
+            "spread_from_normal": 0.3
+          }
+        ],
+        "likely_fault": "D feed temperature (stream 2)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 35:27, the alarm triggered. The best-matching fault is D feed temperature (stream 2). Check D feed (stream 2) first; it is lower than normal at 3656.2 kg/h. Check E feed (stream 3) next; it is higher than normal at 4521.21 kg/h.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 3,
+      "run": 452,
+      "true_fault": "D feed temperature (stream 2)",
+      "facts": {
+        "alarm_time": "21:33",
+        "suspects": [
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3663.23,
+            "normal": 3663.76,
+            "direction": "lower",
+            "spread_from_normal": 0.0
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.01,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 0.1
+          },
+          {
+            "sensor": "Product analysis: D",
+            "area": "product analysis",
+            "unit": "mol %",
+            "now": 0.02,
+            "normal": 0.02,
+            "direction": "higher",
+            "spread_from_normal": 0.4
+          }
+        ],
+        "likely_fault": "D feed temperature (stream 2)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 21:33, the alarm triggered. The best-matching fault is D feed temperature (stream 2). Check D feed (stream 2) first; it is lower than normal at 3663.23 kg/h. Check D feed flow valve (stream 2) next; it is lower than normal at 63.01 %.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 3,
+      "run": 453,
+      "true_fault": "D feed temperature (stream 2)",
+      "facts": {
+        "alarm_time": "12:21",
+        "suspects": [
+          {
+            "sensor": "Product analysis: F",
+            "area": "product analysis",
+            "unit": "mol %",
+            "now": 0.09,
+            "normal": 0.1,
+            "direction": "lower",
+            "spread_from_normal": 1.2
+          },
+          {
+            "sensor": "E feed (stream 3)",
+            "area": "feed E",
+            "unit": "kg/h",
+            "now": 4532.35,
+            "normal": 4508.75,
+            "direction": "higher",
+            "spread_from_normal": 0.6
+          },
+          {
+            "sensor": "E feed flow valve (stream 3)",
+            "area": "feed E",
+            "unit": "%",
+            "now": 54.09,
+            "normal": 53.97,
+            "direction": "higher",
+            "spread_from_normal": 0.2
+          }
+        ],
+        "likely_fault": "D feed temperature (stream 2)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 12:21, the best-matching fault is D feed temperature (stream 2). Check E feed (stream 3): it is higher than normal at 4532.35 kg/h. Check E feed flow valve (stream 3): it is higher than normal at 54.09%. Product analysis: F is lower than normal at 0.09 mol %.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 4,
+      "run": 451,
+      "true_fault": "Reactor cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:03",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 45.12,
+            "normal": 41.1,
+            "direction": "higher",
+            "spread_from_normal": 7.4
+          },
+          {
+            "sensor": "Reactor temperature",
+            "area": "reactor",
+            "unit": "deg C",
+            "now": 120.4,
+            "normal": 120.16,
+            "direction": "higher",
+            "spread_from_normal": 1.0
+          },
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.53,
+            "normal": 94.6,
+            "direction": "lower",
+            "spread_from_normal": 0.6
+          }
+        ],
+        "unfamiliar_pattern": true,
+        "likely_fault": "no known fault matches well; treat it as a new kind of problem"
+      },
+      "note": "At 08:03, no known fault matches well; treat it as a new kind of problem. Check Reactor cooling water flow valve: it is higher than normal at 45.12% (normal 41.1%). Check Reactor temperature: it is higher than normal at 120.4 deg C (normal 120.16 deg C). Check Reactor cooling water outlet temperature: it is lower than normal at 94.53 deg C (normal 94.6 deg C).",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 4,
+      "run": 452,
+      "true_fault": "Reactor cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:03",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 45.13,
+            "normal": 41.1,
+            "direction": "higher",
+            "spread_from_normal": 7.5
+          },
+          {
+            "sensor": "Reactor temperature",
+            "area": "reactor",
+            "unit": "deg C",
+            "now": 120.41,
+            "normal": 120.16,
+            "direction": "higher",
+            "spread_from_normal": 1.0
+          },
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.55,
+            "normal": 94.6,
+            "direction": "lower",
+            "spread_from_normal": 0.4
+          }
+        ],
+        "unfamiliar_pattern": true,
+        "likely_fault": "no known fault matches well; treat it as a new kind of problem"
+      },
+      "note": "At 08:03, no known fault matches well; treat it as a new kind of problem. Check Reactor cooling water flow valve: it is higher than normal at 45.13% (normal 41.1%). Check Reactor temperature: it is higher than normal at 120.41\u00b0C (normal 120.16\u00b0C). Check Reactor cooling water outlet temperature: it is lower than normal at 94.55\u00b0C (normal 94.6\u00b0C).",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 4,
+      "run": 453,
+      "true_fault": "Reactor cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:03",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 45.05,
+            "normal": 41.1,
+            "direction": "higher",
+            "spread_from_normal": 7.3
+          },
+          {
+            "sensor": "Reactor temperature",
+            "area": "reactor",
+            "unit": "deg C",
+            "now": 120.41,
+            "normal": 120.16,
+            "direction": "higher",
+            "spread_from_normal": 1.0
+          },
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.64,
+            "normal": 94.6,
+            "direction": "higher",
+            "spread_from_normal": 0.3
+          }
+        ],
+        "unfamiliar_pattern": true,
+        "likely_fault": "no known fault matches well; treat it as a new kind of problem"
+      },
+      "note": "At 08:03, no known fault matches well; treat it as a new kind of problem. Check Reactor cooling water flow valve: it is higher than normal at 45.05% (normal 41.1%). Check Reactor temperature: it is higher than normal at 120.41\u00b0C (normal 120.16\u00b0C). Check Reactor cooling water outlet temperature: it is higher than normal at 94.64\u00b0C (normal 94.6\u00b0C).",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 5,
+      "run": 451,
+      "true_fault": "Condenser cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:06",
+        "suspects": [
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 81.54,
+            "normal": 80.08,
+            "direction": "higher",
+            "spread_from_normal": 6.1
+          },
+          {
+            "sensor": "Condenser cooling water outlet temperature",
+            "area": "condenser cooling",
+            "unit": "deg C",
+            "now": 78.09,
+            "normal": 77.26,
+            "direction": "higher",
+            "spread_from_normal": 3.1
+          },
+          {
+            "sensor": "A and C feed (stream 4)",
+            "area": "feed A+C",
+            "unit": "kscmh",
+            "now": 9.09,
+            "normal": 9.35,
+            "direction": "lower",
+            "spread_from_normal": 3.0
+          }
+        ],
+        "unfamiliar_pattern": true,
+        "likely_fault": "no known fault matches well; treat it as a new kind of problem"
+      },
+      "note": "At 08:06, the alarm triggered. No known fault matches well; treat it as a new kind of problem. Check Separator temperature: it is 81.54, higher than normal 80.08. Check Condenser cooling water outlet temperature: it is 78.09, higher than normal 77.26.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 5,
+      "run": 452,
+      "true_fault": "Condenser cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:06",
+        "suspects": [
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 81.62,
+            "normal": 80.08,
+            "direction": "higher",
+            "spread_from_normal": 6.4
+          },
+          {
+            "sensor": "Condenser cooling water outlet temperature",
+            "area": "condenser cooling",
+            "unit": "deg C",
+            "now": 78.12,
+            "normal": 77.26,
+            "direction": "higher",
+            "spread_from_normal": 3.3
+          },
+          {
+            "sensor": "A and C feed (stream 4)",
+            "area": "feed A+C",
+            "unit": "kscmh",
+            "now": 9.07,
+            "normal": 9.35,
+            "direction": "lower",
+            "spread_from_normal": 3.2
+          }
+        ],
+        "unfamiliar_pattern": true,
+        "likely_fault": "no known fault matches well; treat it as a new kind of problem"
+      },
+      "note": "At 08:06, the alarm came. No known fault matches well; treat it as a new kind of problem. Check Separator temperature: it is 81.62, higher than normal 80.08. Check Condenser cooling water outlet temperature: it is 78.12, higher than normal 77.26.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 5,
+      "run": 453,
+      "true_fault": "Condenser cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:03",
+        "suspects": [
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 81.05,
+            "normal": 80.08,
+            "direction": "higher",
+            "spread_from_normal": 4.1
+          },
+          {
+            "sensor": "Condenser cooling water outlet temperature",
+            "area": "condenser cooling",
+            "unit": "deg C",
+            "now": 77.95,
+            "normal": 77.26,
+            "direction": "higher",
+            "spread_from_normal": 2.6
+          },
+          {
+            "sensor": "A and C feed (stream 4)",
+            "area": "feed A+C",
+            "unit": "kscmh",
+            "now": 9.06,
+            "normal": 9.35,
+            "direction": "lower",
+            "spread_from_normal": 3.4
+          }
+        ],
+        "unfamiliar_pattern": true,
+        "likely_fault": "no known fault matches well; treat it as a new kind of problem"
+      },
+      "note": "At 08:03, an alarm occurred. No known fault matches well; treat it as a new kind of problem. Check Separator temperature: it is 81.05, higher than normal 80.08. Check Condenser cooling water outlet temperature: it is 77.95, higher than normal 77.26.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 6,
+      "run": 451,
+      "true_fault": "A feed loss (stream 1)",
+      "facts": {
+        "alarm_time": "08:03",
+        "suspects": [
+          {
+            "sensor": "A feed flow valve (stream 1)",
+            "area": "feed A",
+            "unit": "%",
+            "now": 71.13,
+            "normal": 24.64,
+            "direction": "higher",
+            "spread_from_normal": 15.3
+          },
+          {
+            "sensor": "A feed (stream 1)",
+            "area": "feed A",
+            "unit": "kscmh",
+            "now": 0.0,
+            "normal": 0.25,
+            "direction": "lower",
+            "spread_from_normal": 8.1
+          },
+          {
+            "sensor": "Compressor work",
+            "area": "compressor",
+            "unit": "kW",
+            "now": 330.35,
+            "normal": 341.42,
+            "direction": "lower",
+            "spread_from_normal": 6.7
+          }
+        ],
+        "likely_fault": "A feed loss (stream 1)",
+        "share_of_recent_windows_agreeing_percent": 95
+      },
+      "note": "At 08:03, the alarm triggered. The best-matching fault is a feed loss (stream 1). Check the feed (stream 1) sensor first; it is now 0.0 kscmh, lower than normal 0.25 kscmh. Check the feed flow valve (stream 1) sensor next; it is now 71.13%, higher than normal 24.64%.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 6,
+      "run": 452,
+      "true_fault": "A feed loss (stream 1)",
+      "facts": {
+        "alarm_time": "08:03",
+        "suspects": [
+          {
+            "sensor": "A feed flow valve (stream 1)",
+            "area": "feed A",
+            "unit": "%",
+            "now": 69.75,
+            "normal": 24.64,
+            "direction": "higher",
+            "spread_from_normal": 14.8
+          },
+          {
+            "sensor": "A feed (stream 1)",
+            "area": "feed A",
+            "unit": "kscmh",
+            "now": 0.0,
+            "normal": 0.25,
+            "direction": "lower",
+            "spread_from_normal": 8.1
+          },
+          {
+            "sensor": "Compressor work",
+            "area": "compressor",
+            "unit": "kW",
+            "now": 330.92,
+            "normal": 341.42,
+            "direction": "lower",
+            "spread_from_normal": 6.4
+          }
+        ],
+        "likely_fault": "A feed loss (stream 1)",
+        "share_of_recent_windows_agreeing_percent": 95
+      },
+      "note": "At 08:03, the alarm triggered. The best-matching fault is a feed loss (stream 1). Check the feed (stream 1) sensor first; it is now 0.0 kscmh, lower than normal 0.25 kscmh. Check the feed flow valve (stream 1) sensor next; it is now 69.75%, higher than normal 24.64%.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 6,
+      "run": 453,
+      "true_fault": "A feed loss (stream 1)",
+      "facts": {
+        "alarm_time": "08:03",
+        "suspects": [
+          {
+            "sensor": "A feed flow valve (stream 1)",
+            "area": "feed A",
+            "unit": "%",
+            "now": 58.98,
+            "normal": 24.64,
+            "direction": "higher",
+            "spread_from_normal": 11.3
+          },
+          {
+            "sensor": "A feed (stream 1)",
+            "area": "feed A",
+            "unit": "kscmh",
+            "now": -0.0,
+            "normal": 0.25,
+            "direction": "lower",
+            "spread_from_normal": 8.1
+          },
+          {
+            "sensor": "Compressor work",
+            "area": "compressor",
+            "unit": "kW",
+            "now": 333.01,
+            "normal": 341.42,
+            "direction": "lower",
+            "spread_from_normal": 5.1
+          }
+        ],
+        "likely_fault": "A feed loss (stream 1)",
+        "share_of_recent_windows_agreeing_percent": 95
+      },
+      "note": "At 08:03, the alarm triggered. The best-matching fault is a feed loss (stream 1). Check the feed (stream 1) sensor first; it is now at -0.0 kscmh, lower than normal 0.25 kscmh. Check the feed flow valve (stream 1) sensor next; it is now at 58.98%, higher than normal 24.64%.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 7,
+      "run": 451,
+      "true_fault": "C header pressure loss, less A+C feed available (stream 4)",
+      "facts": {
+        "alarm_time": "08:03",
+        "suspects": [
+          {
+            "sensor": "A and C feed (stream 4)",
+            "area": "feed A+C",
+            "unit": "kscmh",
+            "now": 8.83,
+            "normal": 9.35,
+            "direction": "lower",
+            "spread_from_normal": 6.1
+          },
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3016.11,
+            "normal": 3102.09,
+            "direction": "lower",
+            "spread_from_normal": 13.1
+          },
+          {
+            "sensor": "A and C feed flow valve (stream 4)",
+            "area": "feed A+C",
+            "unit": "%",
+            "now": 71.83,
+            "normal": 61.3,
+            "direction": "higher",
+            "spread_from_normal": 8.5
+          }
+        ],
+        "likely_fault": "C header pressure loss, less A+C feed available (stream 4)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:03, the alarm triggered. The best-matching fault is C header pressure loss, less A+C feed available (stream 4). Check A and C feed (stream 4): now 8.83, normal 9.35, lower than normal. Check Stripper pressure: now 3016.11, normal 3102.09, lower than normal.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 7,
+      "run": 452,
+      "true_fault": "C header pressure loss, less A+C feed available (stream 4)",
+      "facts": {
+        "alarm_time": "08:03",
+        "suspects": [
+          {
+            "sensor": "A and C feed (stream 4)",
+            "area": "feed A+C",
+            "unit": "kscmh",
+            "now": 8.8,
+            "normal": 9.35,
+            "direction": "lower",
+            "spread_from_normal": 6.3
+          },
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3014.62,
+            "normal": 3102.09,
+            "direction": "lower",
+            "spread_from_normal": 13.4
+          },
+          {
+            "sensor": "A and C feed flow valve (stream 4)",
+            "area": "feed A+C",
+            "unit": "%",
+            "now": 72.22,
+            "normal": 61.3,
+            "direction": "higher",
+            "spread_from_normal": 8.8
+          }
+        ],
+        "likely_fault": "C header pressure loss, less A+C feed available (stream 4)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:03, the alarm triggered. The best-matching fault is C header pressure loss, less A+C feed available (stream 4). Check A and C feed (stream 4): now 8.8, normal 9.35, lower than normal. Check Stripper pressure: now 3014.62, normal 3102.09, lower than normal.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 7,
+      "run": 453,
+      "true_fault": "C header pressure loss, less A+C feed available (stream 4)",
+      "facts": {
+        "alarm_time": "08:03",
+        "suspects": [
+          {
+            "sensor": "A and C feed (stream 4)",
+            "area": "feed A+C",
+            "unit": "kscmh",
+            "now": 8.77,
+            "normal": 9.35,
+            "direction": "lower",
+            "spread_from_normal": 6.7
+          },
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3032.21,
+            "normal": 3102.09,
+            "direction": "lower",
+            "spread_from_normal": 10.7
+          },
+          {
+            "sensor": "A and C feed flow valve (stream 4)",
+            "area": "feed A+C",
+            "unit": "%",
+            "now": 72.39,
+            "normal": 61.3,
+            "direction": "higher",
+            "spread_from_normal": 8.9
+          }
+        ],
+        "likely_fault": "C header pressure loss, less A+C feed available (stream 4)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:03, the alarm triggered. The best-matching fault is C header pressure loss, less A+C feed available (stream 4). Check A and C feed (stream 4): now 8.77, normal 9.35, lower. Check Stripper pressure: now 3032.21, normal 3102.09, lower.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 8,
+      "run": 451,
+      "true_fault": "A, B, C feed composition (stream 4)",
+      "facts": {
+        "alarm_time": "08:45",
+        "suspects": [
+          {
+            "sensor": "Compressor work",
+            "area": "compressor",
+            "unit": "kW",
+            "now": 335.5,
+            "normal": 341.42,
+            "direction": "lower",
+            "spread_from_normal": 3.6
+          },
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3134.37,
+            "normal": 3102.09,
+            "direction": "higher",
+            "spread_from_normal": 4.9
+          },
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 20.98,
+            "normal": 22.22,
+            "direction": "lower",
+            "spread_from_normal": 2.3
+          }
+        ],
+        "likely_fault": "A, B, C feed composition (stream 4)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:45, the alarm triggered. The best-matching fault is A, B, C feed composition (stream 4). Check Compressor work: it is lower than normal, at 335.5 kW instead of 341.42 kW. Check Stripper pressure: it is higher than normal, at 3134.37 kPa instead of 3102.09 kPa.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 8,
+      "run": 452,
+      "true_fault": "A, B, C feed composition (stream 4)",
+      "facts": {
+        "alarm_time": "08:36",
+        "suspects": [
+          {
+            "sensor": "Compressor work",
+            "area": "compressor",
+            "unit": "kW",
+            "now": 341.93,
+            "normal": 341.42,
+            "direction": "higher",
+            "spread_from_normal": 0.3
+          },
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3103.14,
+            "normal": 3102.09,
+            "direction": "higher",
+            "spread_from_normal": 0.2
+          },
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 22.41,
+            "normal": 22.22,
+            "direction": "higher",
+            "spread_from_normal": 0.4
+          }
+        ],
+        "likely_fault": "A, B, C feed composition (stream 4)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:36, the alarm triggered. The best-matching fault is A, B, C feed composition (stream 4). Check Compressor work: it is higher than normal, at 341.93 kW. Check Stripper pressure: it is higher than normal, at 3103.14 kPa. Check Compressor recycle valve: it is higher than normal, at 22.41%.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 8,
+      "run": 453,
+      "true_fault": "A, B, C feed composition (stream 4)",
+      "facts": {
+        "alarm_time": "08:42",
+        "suspects": [
+          {
+            "sensor": "Compressor work",
+            "area": "compressor",
+            "unit": "kW",
+            "now": 344.6,
+            "normal": 341.42,
+            "direction": "higher",
+            "spread_from_normal": 1.9
+          },
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3080.47,
+            "normal": 3102.09,
+            "direction": "lower",
+            "spread_from_normal": 3.3
+          },
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 22.87,
+            "normal": 22.22,
+            "direction": "higher",
+            "spread_from_normal": 1.2
+          }
+        ],
+        "likely_fault": "A, B, C feed composition (stream 4)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:42, the alarm triggered. The best-matching fault is A, B, C feed composition (stream 4). Check Stripper pressure first; it is lower than normal at 3080.47 kPa. Check Compressor work next; it is higher than normal at 344.6 kW.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 9,
+      "run": 451,
+      "true_fault": "D feed temperature (stream 2)",
+      "facts": {
+        "alarm_time": "33:51",
+        "suspects": [
+          {
+            "sensor": "Product analysis: D",
+            "area": "product analysis",
+            "unit": "mol %",
+            "now": 0.01,
+            "normal": 0.02,
+            "direction": "lower",
+            "spread_from_normal": 0.5
+          },
+          {
+            "sensor": "A and C feed (stream 4)",
+            "area": "feed A+C",
+            "unit": "kscmh",
+            "now": 9.38,
+            "normal": 9.35,
+            "direction": "higher",
+            "spread_from_normal": 0.4
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 62.98,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 0.1
+          }
+        ],
+        "likely_fault": "D feed temperature (stream 2)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 33:51, the alarm triggered. The best-matching fault is D feed temperature (stream 2). Check A and C feed (stream 4): it is higher than normal, at 9.38 kscmh. Check D feed flow valve (stream 2): it is lower than normal, at 62.98%.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 9,
+      "run": 452,
+      "true_fault": "D feed temperature (stream 2)",
+      "facts": {
+        "alarm_time": "21:33",
+        "suspects": [
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3664.09,
+            "normal": 3663.76,
+            "direction": "higher",
+            "spread_from_normal": 0.0
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.02,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 0.0
+          },
+          {
+            "sensor": "Product analysis: D",
+            "area": "product analysis",
+            "unit": "mol %",
+            "now": 0.02,
+            "normal": 0.02,
+            "direction": "higher",
+            "spread_from_normal": 0.4
+          }
+        ],
+        "likely_fault": "D feed temperature (stream 2)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "Alarm at 21:33. Best match: d feed temperature (stream 2) (100% of recent windows agree). Check first: D feed (stream 2) is higher than normal (3664.09 vs 3663.76 kg/h); D feed flow valve (stream 2) is lower than normal (63.02 vs 63.05 %); Product analysis: D is higher than normal (0.02 vs 0.02 mol %). Start with the feed D area.",
+      "source": "template",
+      "problems": [
+        "number not in facts: 0.03"
+      ],
+      "rejected_model_note": "At 21:33, the alarm triggered. The best-matching fault is D feed temperature (stream 2). Check D feed (stream 2) first; it is higher than normal by 0.0. Check D feed flow valve (stream 2) next; it is lower than normal by 0.03."
+    },
+    {
+      "fault": 9,
+      "run": 453,
+      "true_fault": "D feed temperature (stream 2)",
+      "facts": {
+        "alarm_time": "11:54",
+        "suspects": [
+          {
+            "sensor": "Product analysis: F",
+            "area": "product analysis",
+            "unit": "mol %",
+            "now": 0.09,
+            "normal": 0.1,
+            "direction": "lower",
+            "spread_from_normal": 0.9
+          },
+          {
+            "sensor": "E feed (stream 3)",
+            "area": "feed E",
+            "unit": "kg/h",
+            "now": 4514.3,
+            "normal": 4508.75,
+            "direction": "higher",
+            "spread_from_normal": 0.1
+          },
+          {
+            "sensor": "E feed flow valve (stream 3)",
+            "area": "feed E",
+            "unit": "%",
+            "now": 54.19,
+            "normal": 53.97,
+            "direction": "higher",
+            "spread_from_normal": 0.5
+          }
+        ],
+        "likely_fault": "D feed temperature (stream 2)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 11:54, the alarm triggered. The best-matching fault is D feed temperature (stream 2). Check Product analysis: F first; it is lower than normal at 0.09 mol % (normal 0.1). Check E feed (stream 3); it is higher than normal at 4514.3 kg/h (normal 4508.75).",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 10,
+      "run": 451,
+      "true_fault": "C feed temperature (stream 4)",
+      "facts": {
+        "alarm_time": "08:48",
+        "suspects": [
+          {
+            "sensor": "Stripper temperature",
+            "area": "stripper",
+            "unit": "deg C",
+            "now": 65.43,
+            "normal": 65.81,
+            "direction": "lower",
+            "spread_from_normal": 0.9
+          },
+          {
+            "sensor": "A and C feed (stream 4)",
+            "area": "feed A+C",
+            "unit": "kscmh",
+            "now": 9.34,
+            "normal": 9.35,
+            "direction": "lower",
+            "spread_from_normal": 0.1
+          },
+          {
+            "sensor": "E feed flow valve (stream 3)",
+            "area": "feed E",
+            "unit": "%",
+            "now": 53.99,
+            "normal": 53.97,
+            "direction": "higher",
+            "spread_from_normal": 0.0
+          }
+        ],
+        "likely_fault": "C feed temperature (stream 4)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:48, the alarm triggered. The best-matching fault is C feed temperature (stream 4). Check Stripper temperature first; it is lower than normal at 65.43 deg C. Check A and C feed (stream 4); it is lower than normal at 9.34 kscmh.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 10,
+      "run": 452,
+      "true_fault": "C feed temperature (stream 4)",
+      "facts": {
+        "alarm_time": "09:54",
+        "suspects": [
+          {
+            "sensor": "Stripper temperature",
+            "area": "stripper",
+            "unit": "deg C",
+            "now": 67.15,
+            "normal": 65.81,
+            "direction": "higher",
+            "spread_from_normal": 3.1
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.01,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 0.1
+          },
+          {
+            "sensor": "Stripper steam flow",
+            "area": "stripper",
+            "unit": "kg/h",
+            "now": 226.37,
+            "normal": 232.17,
+            "direction": "lower",
+            "spread_from_normal": 0.6
+          }
+        ],
+        "likely_fault": "C feed temperature (stream 4)",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 09:54, the alarm triggered. The best-matching fault is C feed temperature (stream 4). Check Stripper temperature first; it is 67.15 deg C, higher than normal 65.81. Check D feed flow valve (stream 2); it is 63.01 %, lower than normal 63.05.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 10,
+      "run": 453,
+      "true_fault": "C feed temperature (stream 4)",
+      "facts": {
+        "alarm_time": "09:21",
+        "suspects": [
+          {
+            "sensor": "Stripper temperature",
+            "area": "stripper",
+            "unit": "deg C",
+            "now": 66.47,
+            "normal": 65.81,
+            "direction": "higher",
+            "spread_from_normal": 1.5
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 62.85,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 0.3
+          },
+          {
+            "sensor": "Stripper steam flow",
+            "area": "stripper",
+            "unit": "kg/h",
+            "now": 223.41,
+            "normal": 232.17,
+            "direction": "lower",
+            "spread_from_normal": 0.8
+          }
+        ],
+        "likely_fault": "C feed temperature (stream 4)",
+        "share_of_recent_windows_agreeing_percent": 95
+      },
+      "note": "At 09:21, the alarm triggered. The best-matching fault is C feed temperature (stream 4). Check Stripper temperature first; it is 66.47 deg C, higher than normal 65.81. Check D feed flow valve (stream 2); it is 62.85 %, lower than normal 63.05.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 11,
+      "run": 451,
+      "true_fault": "Reactor cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:18",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 40.47,
+            "normal": 41.1,
+            "direction": "lower",
+            "spread_from_normal": 1.2
+          },
+          {
+            "sensor": "Reactor temperature",
+            "area": "reactor",
+            "unit": "deg C",
+            "now": 120.39,
+            "normal": 120.16,
+            "direction": "higher",
+            "spread_from_normal": 1.0
+          },
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.53,
+            "normal": 94.6,
+            "direction": "lower",
+            "spread_from_normal": 0.6
+          }
+        ],
+        "likely_fault": "Reactor cooling water inlet temperature",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "Alarm at 08:18. Best match: reactor cooling water inlet temperature (100% of recent windows agree). Check first: Reactor cooling water flow valve is lower than normal (40.47 vs 41.1 %); Reactor temperature is higher than normal (120.39 vs 120.16 deg C); Reactor cooling water outlet temperature is lower than normal (94.53 vs 94.6 deg C). Start with the reactor cooling area.",
+      "source": "template",
+      "problems": [
+        "number not in facts: 12.0",
+        "number not in facts: 16"
+      ],
+      "rejected_model_note": "At 08:18, the alarm triggered. The best-matching fault is Reactor cooling water inlet temperature. Check Reactor cooling water flow valve: it is 40.47%, lower than normal 41.1%. Check Reactor temperature: it is 120.39 deg C, higher than normal 12.0.16 deg C. Check Reactor cooling water outlet temperature: it is 94.53 deg C, lower than normal 94.6 deg C."
+    },
+    {
+      "fault": 11,
+      "run": 452,
+      "true_fault": "Reactor cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:48",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 42.2,
+            "normal": 41.1,
+            "direction": "higher",
+            "spread_from_normal": 2.0
+          },
+          {
+            "sensor": "Reactor temperature",
+            "area": "reactor",
+            "unit": "deg C",
+            "now": 120.39,
+            "normal": 120.16,
+            "direction": "higher",
+            "spread_from_normal": 1.0
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3671.82,
+            "normal": 3663.76,
+            "direction": "higher",
+            "spread_from_normal": 0.2
+          }
+        ],
+        "likely_fault": "Reactor cooling water inlet temperature",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:48, the best-matching fault is Reactor cooling water inlet temperature. Check Reactor cooling water flow valve first; it is higher than normal at 42.2%. Check Reactor temperature next; it is higher than normal at 120.39 deg C.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 11,
+      "run": 453,
+      "true_fault": "Reactor cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:09",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 43.1,
+            "normal": 41.1,
+            "direction": "higher",
+            "spread_from_normal": 3.7
+          },
+          {
+            "sensor": "Reactor temperature",
+            "area": "reactor",
+            "unit": "deg C",
+            "now": 120.43,
+            "normal": 120.16,
+            "direction": "higher",
+            "spread_from_normal": 1.1
+          },
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.64,
+            "normal": 94.6,
+            "direction": "higher",
+            "spread_from_normal": 0.3
+          }
+        ],
+        "likely_fault": "Reactor cooling water inlet temperature",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "Alarm at 08:09. Best match: reactor cooling water inlet temperature (100% of recent windows agree). Check first: Reactor cooling water flow valve is higher than normal (43.1 vs 41.1 %); Reactor temperature is higher than normal (120.43 vs 120.16 deg C); Reactor cooling water outlet temperature is higher than normal (94.64 vs 94.6 deg C). Start with the reactor cooling area.",
+      "source": "template",
+      "problems": [
+        "number not in facts: 9.6"
+      ],
+      "rejected_model_note": "At 08:09, the alarm triggered. The best-matching fault is Reactor cooling water inlet temperature. Check Reactor cooling water flow valve: it is at 43.1%, higher than normal 41.1%. Check Reactor temperature: it is at 120.43 deg C, higher than normal 120.16 deg C. Check Reactor cooling water outlet temperature: it is at 94.64 deg C, higher than normal 9.6 deg C."
+    },
+    {
+      "fault": 12,
+      "run": 451,
+      "true_fault": "Condenser cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:24",
+        "suspects": [
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 81.34,
+            "normal": 80.08,
+            "direction": "higher",
+            "spread_from_normal": 5.3
+          },
+          {
+            "sensor": "Condenser cooling water outlet temperature",
+            "area": "condenser cooling",
+            "unit": "deg C",
+            "now": 78.05,
+            "normal": 77.26,
+            "direction": "higher",
+            "spread_from_normal": 3.0
+          },
+          {
+            "sensor": "A and C feed (stream 4)",
+            "area": "feed A+C",
+            "unit": "kscmh",
+            "now": 9.14,
+            "normal": 9.35,
+            "direction": "lower",
+            "spread_from_normal": 2.5
+          }
+        ],
+        "likely_fault": "Condenser cooling water inlet temperature",
+        "share_of_recent_windows_agreeing_percent": 75
+      },
+      "note": "At 08:24, the best-matching fault is Condenser cooling water inlet temperature. Check Separator temperature first; it is 81.34 deg C, higher than normal 80.08. Check Condenser cooling water outlet temperature next; it is 78.05 deg C, higher than normal 77.26. A and C feed (stream 4) is 9.14 kscmh, lower than normal 9.35.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 12,
+      "run": 452,
+      "true_fault": "Condenser cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:24",
+        "suspects": [
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 80.75,
+            "normal": 80.08,
+            "direction": "higher",
+            "spread_from_normal": 2.8
+          },
+          {
+            "sensor": "Condenser cooling water outlet temperature",
+            "area": "condenser cooling",
+            "unit": "deg C",
+            "now": 77.42,
+            "normal": 77.26,
+            "direction": "higher",
+            "spread_from_normal": 0.6
+          },
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.8,
+            "normal": 94.6,
+            "direction": "higher",
+            "spread_from_normal": 1.5
+          }
+        ],
+        "likely_fault": "Condenser cooling water inlet temperature",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:24, the alarm triggered. The best-matching fault is Condenser cooling water inlet temperature. Check Separator temperature first; it is 80.75, higher than normal 80.08. Check Condenser cooling water outlet temperature next; it is 77.42, higher than normal 77.26.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 12,
+      "run": 453,
+      "true_fault": "Condenser cooling water inlet temperature",
+      "facts": {
+        "alarm_time": "08:12",
+        "suspects": [
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 79.62,
+            "normal": 80.08,
+            "direction": "lower",
+            "spread_from_normal": 1.9
+          },
+          {
+            "sensor": "Condenser cooling water outlet temperature",
+            "area": "condenser cooling",
+            "unit": "deg C",
+            "now": 76.8,
+            "normal": 77.26,
+            "direction": "lower",
+            "spread_from_normal": 1.7
+          },
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.77,
+            "normal": 94.6,
+            "direction": "higher",
+            "spread_from_normal": 1.3
+          }
+        ],
+        "likely_fault": "Condenser cooling water inlet temperature",
+        "share_of_recent_windows_agreeing_percent": 95
+      },
+      "note": "At 08:12, the best-matching fault is Condenser cooling water inlet temperature. Check Separator temperature first; it is lower than normal at 79.62 deg C. Check Condenser cooling water outlet temperature next; it is lower than normal at 76.8 deg C. Reactor cooling water outlet temperature is higher than normal at 94.77 deg C.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 13,
+      "run": 451,
+      "true_fault": "Reaction kinetics",
+      "facts": {
+        "alarm_time": "10:21",
+        "suspects": [
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3152.81,
+            "normal": 3102.09,
+            "direction": "higher",
+            "spread_from_normal": 7.7
+          },
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.9,
+            "normal": 94.6,
+            "direction": "higher",
+            "spread_from_normal": 2.2
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3700.46,
+            "normal": 3663.76,
+            "direction": "higher",
+            "spread_from_normal": 1.1
+          }
+        ],
+        "likely_fault": "Reaction kinetics",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "Alarm at 10:21. Best match: reaction kinetics (100% of recent windows agree). Check first: Stripper pressure is higher than normal (3152.81 vs 3102.09 kPa); Reactor cooling water outlet temperature is higher than normal (94.9 vs 94.6 deg C); D feed (stream 2) is higher than normal (3700.46 vs 3663.76 kg/h). Start with the stripper area.",
+      "source": "template",
+      "problems": [
+        "number not in facts: 9.4",
+        "number not in facts: 6"
+      ],
+      "rejected_model_note": "At 10:21, the alarm triggered. The best-matching fault is reaction kinetics. Check Stripper pressure: it is 3152.81 kPa, higher than normal 3102.09 kPa. Check Reactor cooling water outlet temperature: it is 94.9 deg C, higher than normal 9.4.6 deg C. Check D feed (stream 2): it is 3700.46 kg/h, higher than normal 3663.76 kg/h."
+    },
+    {
+      "fault": 13,
+      "run": 452,
+      "true_fault": "Reaction kinetics",
+      "facts": {
+        "alarm_time": "11:06",
+        "suspects": [
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.62,
+            "normal": 63.05,
+            "direction": "higher",
+            "spread_from_normal": 1.0
+          },
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3120.98,
+            "normal": 3102.09,
+            "direction": "higher",
+            "spread_from_normal": 2.9
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3701.43,
+            "normal": 3663.76,
+            "direction": "higher",
+            "spread_from_normal": 1.1
+          }
+        ],
+        "likely_fault": "Reaction kinetics",
+        "share_of_recent_windows_agreeing_percent": 95
+      },
+      "note": "At 11:06, the alarm triggered. The best-matching fault is reaction kinetics. Check D feed flow valve (stream 2): it is now 63.62%, higher than normal 63.05%. Check Stripper pressure: it is now 3120.98 kPa, higher than normal 3102.09.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 13,
+      "run": 453,
+      "true_fault": "Reaction kinetics",
+      "facts": {
+        "alarm_time": "09:51",
+        "suspects": [
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 62.43,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 1.1
+          },
+          {
+            "sensor": "Stripper pressure",
+            "area": "stripper",
+            "unit": "kPa",
+            "now": 3132.6,
+            "normal": 3102.09,
+            "direction": "higher",
+            "spread_from_normal": 4.7
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3624.59,
+            "normal": 3663.76,
+            "direction": "lower",
+            "spread_from_normal": 1.2
+          }
+        ],
+        "likely_fault": "Reaction kinetics",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 09:51, the alarm triggered. The best-matching fault is reaction kinetics. Check D feed flow valve (stream 2): it is lower than normal, at 62.43% versus 63.05%. Check D feed (stream 2): it is lower than normal, at 3624.59 kg/h versus 3663.76 kg/h.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 14,
+      "run": 451,
+      "true_fault": "Reactor cooling water valve",
+      "facts": {
+        "alarm_time": "08:06",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.53,
+            "normal": 94.6,
+            "direction": "lower",
+            "spread_from_normal": 0.6
+          },
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 41.09,
+            "normal": 41.1,
+            "direction": "lower",
+            "spread_from_normal": 0.0
+          },
+          {
+            "sensor": "Condenser cooling water outlet temperature",
+            "area": "condenser cooling",
+            "unit": "deg C",
+            "now": 77.32,
+            "normal": 77.26,
+            "direction": "higher",
+            "spread_from_normal": 0.2
+          }
+        ],
+        "likely_fault": "Reactor cooling water valve",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:06, the alarm triggered. The best-matching fault is Reactor cooling water valve. Check Reactor cooling water outlet temperature: it is 94.53, lower than normal 94.6. Check Reactor cooling water flow valve: it is 41.09, lower than normal 41.1.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 14,
+      "run": 452,
+      "true_fault": "Reactor cooling water valve",
+      "facts": {
+        "alarm_time": "08:06",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.56,
+            "normal": 94.6,
+            "direction": "lower",
+            "spread_from_normal": 0.3
+          },
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 41.08,
+            "normal": 41.1,
+            "direction": "lower",
+            "spread_from_normal": 0.0
+          },
+          {
+            "sensor": "Condenser cooling water outlet temperature",
+            "area": "condenser cooling",
+            "unit": "deg C",
+            "now": 77.36,
+            "normal": 77.26,
+            "direction": "higher",
+            "spread_from_normal": 0.4
+          }
+        ],
+        "likely_fault": "Reactor cooling water valve",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:06, the alarm triggered. The best-matching fault is Reactor cooling water valve. Check Reactor cooling water outlet temperature: it is 94.56, lower than normal 94.6. Check Reactor cooling water flow valve: it is 41.08, lower than normal 41.1.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 14,
+      "run": 453,
+      "true_fault": "Reactor cooling water valve",
+      "facts": {
+        "alarm_time": "08:03",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.67,
+            "normal": 94.6,
+            "direction": "higher",
+            "spread_from_normal": 0.5
+          },
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 41.52,
+            "normal": 41.1,
+            "direction": "higher",
+            "spread_from_normal": 0.8
+          },
+          {
+            "sensor": "Reactor temperature",
+            "area": "reactor",
+            "unit": "deg C",
+            "now": 120.41,
+            "normal": 120.16,
+            "direction": "higher",
+            "spread_from_normal": 1.0
+          }
+        ],
+        "likely_fault": "Reactor cooling water valve",
+        "share_of_recent_windows_agreeing_percent": 85
+      },
+      "note": "At 08:03, the alarm triggered. The best-matching fault is Reactor cooling water valve. Check Reactor cooling water outlet temperature: 94.67, higher than normal 94.6. Check Reactor cooling water flow valve: 41.52, higher than normal 41.1.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 15,
+      "run": 451,
+      "true_fault": "Condenser cooling water valve",
+      "facts": {
+        "alarm_time": "35:18",
+        "suspects": [
+          {
+            "sensor": "Product analysis: E",
+            "area": "product analysis",
+            "unit": "mol %",
+            "now": 0.8,
+            "normal": 0.84,
+            "direction": "lower",
+            "spread_from_normal": 2.1
+          },
+          {
+            "sensor": "E feed (stream 3)",
+            "area": "feed E",
+            "unit": "kg/h",
+            "now": 4517.98,
+            "normal": 4508.75,
+            "direction": "higher",
+            "spread_from_normal": 0.2
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3654.94,
+            "normal": 3663.76,
+            "direction": "lower",
+            "spread_from_normal": 0.3
+          }
+        ],
+        "unfamiliar_pattern": true,
+        "likely_fault": "no known fault matches well; treat it as a new kind of problem"
+      },
+      "note": "At 35:18, no known fault matches well; treat it as a new kind of problem. Check Product analysis: E \u2014 it is lower than normal at 0.8 mol %, 2.1 below normal. Check E feed (stream 3) \u2014 it is higher than normal at 4517.98 kg/h, 0.2 above normal. Check D feed (stream 2) \u2014 it is lower than normal at 3654.94 kg/h, 0.3 below normal.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 15,
+      "run": 452,
+      "true_fault": "Condenser cooling water valve",
+      "facts": {
+        "alarm_time": "42:42",
+        "suspects": [
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3679.43,
+            "normal": 3663.76,
+            "direction": "higher",
+            "spread_from_normal": 0.5
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.12,
+            "normal": 63.05,
+            "direction": "higher",
+            "spread_from_normal": 0.1
+          },
+          {
+            "sensor": "E feed (stream 3)",
+            "area": "feed E",
+            "unit": "kg/h",
+            "now": 4511.4,
+            "normal": 4508.75,
+            "direction": "higher",
+            "spread_from_normal": 0.1
+          }
+        ],
+        "likely_fault": "Condenser cooling water valve",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 42:42, the alarm triggered. The best-matching fault is the Condenser cooling water valve. Check D feed (stream 2): now 3679.43, normal 3663.76, higher. Check D feed flow valve (stream 2): now 63.12, normal 63.05, higher. Check E feed (stream 3): now 4511.4, normal 4508.75, higher.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 15,
+      "run": 453,
+      "true_fault": "Condenser cooling water valve",
+      "facts": {
+        "alarm_time": "11:54",
+        "suspects": [
+          {
+            "sensor": "Product analysis: F",
+            "area": "product analysis",
+            "unit": "mol %",
+            "now": 0.09,
+            "normal": 0.1,
+            "direction": "lower",
+            "spread_from_normal": 0.9
+          },
+          {
+            "sensor": "E feed (stream 3)",
+            "area": "feed E",
+            "unit": "kg/h",
+            "now": 4512.54,
+            "normal": 4508.75,
+            "direction": "higher",
+            "spread_from_normal": 0.1
+          },
+          {
+            "sensor": "E feed flow valve (stream 3)",
+            "area": "feed E",
+            "unit": "%",
+            "now": 54.17,
+            "normal": 53.97,
+            "direction": "higher",
+            "spread_from_normal": 0.4
+          }
+        ],
+        "unfamiliar_pattern": true,
+        "likely_fault": "no known fault matches well; treat it as a new kind of problem"
+      },
+      "note": "At 11:54, no known fault matches well; treat it as a new kind of problem. Check Product analysis: F \u2014 it is lower than normal at 0.09 mol %, which is 0.9 below the normal value of 0.1. Check E feed (stream 3) \u2014 it is higher than normal at 4512.54 kg/h, which is 0.1 above the normal value of 4508.75. Check E feed flow valve (stream 3) \u2014 it is higher than normal at 54.17%, which is 0.4 above the normal value of 53.97.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 16,
+      "run": 451,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "08:18",
+        "suspects": [
+          {
+            "sensor": "Stripper steam valve",
+            "area": "stripper",
+            "unit": "%",
+            "now": 44.76,
+            "normal": 47.96,
+            "direction": "lower",
+            "spread_from_normal": 1.2
+          },
+          {
+            "sensor": "Stripper steam flow",
+            "area": "stripper",
+            "unit": "kg/h",
+            "now": 237.93,
+            "normal": 232.17,
+            "direction": "higher",
+            "spread_from_normal": 0.6
+          },
+          {
+            "sensor": "Stripper temperature",
+            "area": "stripper",
+            "unit": "deg C",
+            "now": 66.18,
+            "normal": 65.81,
+            "direction": "higher",
+            "spread_from_normal": 0.9
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 16, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:18, the best-matching fault was simulated fault 16. Check the stripper steam valve first; it is lower than normal at 44.76% instead of 47.96%. Check the stripper steam flow; it is higher than normal at 237.93 kg/h instead of 232.17 kg/h. Check the stripper temperature; it is higher than normal at 66.18 deg C instead of 65.81 deg C.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 16,
+      "run": 452,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "08:42",
+        "suspects": [
+          {
+            "sensor": "Stripper steam valve",
+            "area": "stripper",
+            "unit": "%",
+            "now": 51.91,
+            "normal": 47.96,
+            "direction": "higher",
+            "spread_from_normal": 1.4
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.24,
+            "normal": 63.05,
+            "direction": "higher",
+            "spread_from_normal": 0.3
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3666.94,
+            "normal": 3663.76,
+            "direction": "higher",
+            "spread_from_normal": 0.1
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 16, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:42, the alarm triggered. The best-matching fault is simulated fault 16. Check the Stripper steam valve first; it is higher than normal at 51.91% compared to 47.96%. Check the D feed flow valve (stream 2); it is higher than normal at 63.24% compared to 63.05%.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 16,
+      "run": 453,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "08:30",
+        "suspects": [
+          {
+            "sensor": "Stripper steam valve",
+            "area": "stripper",
+            "unit": "%",
+            "now": 45.21,
+            "normal": 47.96,
+            "direction": "lower",
+            "spread_from_normal": 1.0
+          },
+          {
+            "sensor": "Stripper steam flow",
+            "area": "stripper",
+            "unit": "kg/h",
+            "now": 204.65,
+            "normal": 232.17,
+            "direction": "lower",
+            "spread_from_normal": 2.6
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 62.96,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 0.1
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 16, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:30, the alarm matched simulated fault 16. Check the stripper steam valve, which is now 45.21% and lower than normal. Check the stripper steam flow, which is now 204.65 kg/h and lower than normal. The D feed flow valve (stream 2) is now 62.96% and slightly lower than normal.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 17,
+      "run": 451,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "10:48",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 93.41,
+            "normal": 94.6,
+            "direction": "lower",
+            "spread_from_normal": 9.1
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 62.92,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 0.2
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3666.36,
+            "normal": 3663.76,
+            "direction": "higher",
+            "spread_from_normal": 0.1
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 17, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 10:48, the alarm triggered. The best-matching fault is simulated fault 17. Check Reactor cooling water outlet temperature; it is 93.41, lower than normal 94.6. Check D feed flow valve (stream 2); it is 62.92, lower than normal 63.05.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 17,
+      "run": 452,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "09:06",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 90.09,
+            "normal": 94.6,
+            "direction": "lower",
+            "spread_from_normal": 34.4
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3673.21,
+            "normal": 3663.76,
+            "direction": "higher",
+            "spread_from_normal": 0.3
+          },
+          {
+            "sensor": "Reactor feed analysis: D",
+            "area": "reactor feed analysis",
+            "unit": "mol %",
+            "now": 6.85,
+            "normal": 6.88,
+            "direction": "lower",
+            "spread_from_normal": 0.3
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 17, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 09:06, the alarm matched simulated fault 17. Check Reactor cooling water outlet temperature; it is 90.09, lower than normal 94.6. Check D feed (stream 2); it is 3673.21, higher than normal 3663.76. Check Reactor feed analysis: D; it is 6.85, lower than normal 6.88.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 17,
+      "run": 453,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "08:36",
+        "suspects": [
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 93.19,
+            "normal": 94.6,
+            "direction": "lower",
+            "spread_from_normal": 10.8
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 62.99,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 0.1
+          },
+          {
+            "sensor": "D feed (stream 2)",
+            "area": "feed D",
+            "unit": "kg/h",
+            "now": 3677.65,
+            "normal": 3663.76,
+            "direction": "higher",
+            "spread_from_normal": 0.4
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 17, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:36, the alarm triggered. The best-matching fault is simulated fault 17. Check Reactor cooling water outlet temperature first; it is 93.19, lower than normal 94.6. Check D feed flow valve (stream 2); it is 62.99, lower than normal 63.05.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 18,
+      "run": 451,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "10:03",
+        "suspects": [
+          {
+            "sensor": "Condenser cooling water outlet temperature",
+            "area": "condenser cooling",
+            "unit": "deg C",
+            "now": 75.8,
+            "normal": 77.26,
+            "direction": "lower",
+            "spread_from_normal": 5.5
+          },
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 80.76,
+            "normal": 80.08,
+            "direction": "higher",
+            "spread_from_normal": 2.9
+          },
+          {
+            "sensor": "A and C feed (stream 4)",
+            "area": "feed A+C",
+            "unit": "kscmh",
+            "now": 9.29,
+            "normal": 9.35,
+            "direction": "lower",
+            "spread_from_normal": 0.7
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 18, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "Alarm at 10:03. Best match: the pattern of simulated fault 18, whose cause was never published (100% of recent windows agree). Check first: Condenser cooling water outlet temperature is lower than normal (75.8 vs 77.26 deg C); Separator temperature is higher than normal (80.76 vs 80.08 deg C); A and C feed (stream 4) is lower than normal (9.29 vs 9.35 kscmh). Start with the condenser cooling area.",
+      "source": "template",
+      "problems": [
+        "number not in facts: 8.008"
+      ],
+      "rejected_model_note": "At 10:03, the alarm triggered. The best-matching fault is simulated fault 18. Check Condenser cooling water outlet temperature; it is lower than normal at 75.8 instead of 77.26. Check Separator temperature; it is higher than normal at 80.76 instead of 8.008."
+    },
+    {
+      "fault": 18,
+      "run": 452,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "09:21",
+        "suspects": [
+          {
+            "sensor": "Condenser cooling water outlet temperature",
+            "area": "condenser cooling",
+            "unit": "deg C",
+            "now": 74.15,
+            "normal": 77.26,
+            "direction": "lower",
+            "spread_from_normal": 11.8
+          },
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 81.48,
+            "normal": 80.08,
+            "direction": "higher",
+            "spread_from_normal": 5.8
+          },
+          {
+            "sensor": "Reactor temperature",
+            "area": "reactor",
+            "unit": "deg C",
+            "now": 120.4,
+            "normal": 120.16,
+            "direction": "higher",
+            "spread_from_normal": 1.0
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 18, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 09:21, the alarm triggered. The best-matching fault is simulated fault 18. Check Condenser cooling water outlet temperature first; it is lower than normal at 74.15 deg C. Check Separator temperature next; it is higher than normal at 81.48 deg C.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 18,
+      "run": 453,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "10:06",
+        "suspects": [
+          {
+            "sensor": "Condenser cooling water outlet temperature",
+            "area": "condenser cooling",
+            "unit": "deg C",
+            "now": 74.53,
+            "normal": 77.26,
+            "direction": "lower",
+            "spread_from_normal": 10.4
+          },
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 81.13,
+            "normal": 80.08,
+            "direction": "higher",
+            "spread_from_normal": 4.4
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 62.77,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 0.5
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 18, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 10:06, the alarm triggered. The best-matching fault is simulated fault 18. Check Condenser cooling water outlet temperature first; it is lower than normal at 74.53 deg C. Check Separator temperature next; it is higher than normal at 81.13 deg C.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 19,
+      "run": 451,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "08:30",
+        "suspects": [
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 22.03,
+            "normal": 22.22,
+            "direction": "lower",
+            "spread_from_normal": 0.3
+          },
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 41.01,
+            "normal": 41.1,
+            "direction": "lower",
+            "spread_from_normal": 0.2
+          },
+          {
+            "sensor": "Reactor cooling water outlet temperature",
+            "area": "reactor cooling",
+            "unit": "deg C",
+            "now": 94.56,
+            "normal": 94.6,
+            "direction": "lower",
+            "spread_from_normal": 0.3
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 19, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:30, the alarm matched simulated fault 19. Check the Compressor recycle valve, which is at 22.03% \u2014 lower than normal. Check the Reactor cooling water flow valve, which is at 41.01% \u2014 lower than normal. Check the Reactor cooling water outlet temperature, which is at 94.56 deg C \u2014 lower than normal.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 19,
+      "run": 452,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "08:27",
+        "suspects": [
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 21.52,
+            "normal": 22.22,
+            "direction": "lower",
+            "spread_from_normal": 1.3
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.09,
+            "normal": 63.05,
+            "direction": "higher",
+            "spread_from_normal": 0.1
+          },
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 41.16,
+            "normal": 41.1,
+            "direction": "higher",
+            "spread_from_normal": 0.1
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 19, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 08:27, the alarm triggered. The best-matching fault is simulated fault 19. Check the Compressor recycle valve first; it is lower than normal at 21.52%. Check the D feed flow valve; it is higher than normal at 63.09%.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 19,
+      "run": 453,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "08:15",
+        "suspects": [
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 22.31,
+            "normal": 22.22,
+            "direction": "higher",
+            "spread_from_normal": 0.2
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.13,
+            "normal": 63.05,
+            "direction": "higher",
+            "spread_from_normal": 0.1
+          },
+          {
+            "sensor": "Reactor cooling water flow valve",
+            "area": "reactor cooling",
+            "unit": "%",
+            "now": 41.08,
+            "normal": 41.1,
+            "direction": "lower",
+            "spread_from_normal": 0.0
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 19, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 80
+      },
+      "note": "At 08:15, the alarm triggered. The best-matching fault is simulated fault 19. Check the Compressor recycle valve; it is higher than normal at 22.31%. Check the Reactor cooling water flow valve; it is lower than normal at 41.08%.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 20,
+      "run": 451,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "10:30",
+        "suspects": [
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 19.68,
+            "normal": 22.22,
+            "direction": "lower",
+            "spread_from_normal": 4.8
+          },
+          {
+            "sensor": "Compressor work",
+            "area": "compressor",
+            "unit": "kW",
+            "now": 336.86,
+            "normal": 341.42,
+            "direction": "lower",
+            "spread_from_normal": 2.8
+          },
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 80.02,
+            "normal": 80.08,
+            "direction": "lower",
+            "spread_from_normal": 0.2
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 20, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 10:30, the alarm triggered. The best-matching fault is simulated fault 20. Check the Compressor recycle valve; it is lower than normal at 19.68% compared to 22.22%. Check the Compressor work; it is lower than normal at 336.86 kW compared to 341.42 kW.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 20,
+      "run": 452,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "09:45",
+        "suspects": [
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 19.96,
+            "normal": 22.22,
+            "direction": "lower",
+            "spread_from_normal": 4.3
+          },
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 80.23,
+            "normal": 80.08,
+            "direction": "higher",
+            "spread_from_normal": 0.6
+          },
+          {
+            "sensor": "D feed flow valve (stream 2)",
+            "area": "feed D",
+            "unit": "%",
+            "now": 63.04,
+            "normal": 63.05,
+            "direction": "lower",
+            "spread_from_normal": 0.0
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 20, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 09:45, the alarm triggered. The best-matching fault is simulated fault 20. Check the Compressor recycle valve; it is lower than normal at 19.96%. Check the Separator temperature; it is higher than normal at 80.23 deg C.",
+      "source": "model",
+      "problems": []
+    },
+    {
+      "fault": 20,
+      "run": 453,
+      "true_fault": "Unknown",
+      "facts": {
+        "alarm_time": "09:57",
+        "suspects": [
+          {
+            "sensor": "Compressor recycle valve",
+            "area": "compressor",
+            "unit": "%",
+            "now": 18.54,
+            "normal": 22.22,
+            "direction": "lower",
+            "spread_from_normal": 6.9
+          },
+          {
+            "sensor": "Separator temperature",
+            "area": "separator",
+            "unit": "deg C",
+            "now": 79.98,
+            "normal": 80.08,
+            "direction": "lower",
+            "spread_from_normal": 0.4
+          },
+          {
+            "sensor": "Compressor work",
+            "area": "compressor",
+            "unit": "kW",
+            "now": 332.97,
+            "normal": 341.42,
+            "direction": "lower",
+            "spread_from_normal": 5.1
+          }
+        ],
+        "likely_fault": "the pattern of simulated fault 20, whose cause was never published",
+        "share_of_recent_windows_agreeing_percent": 100
+      },
+      "note": "At 09:57, the alarm triggered. The best-matching fault is simulated fault 20. Check the compressor recycle valve; it is lower than normal at 18.54%. Check the compressor work; it is lower than normal at 332.97 kW.",
+      "source": "model",
+      "problems": []
+    }
+  ]
+}

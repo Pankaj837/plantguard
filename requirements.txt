@@ -1,0 +1,12 @@
+# Python 3.12. For a GPU build of torch see https://pytorch.org (the CPU build also works, more slowly).
+numpy==2.5.4
+pandas==3.1.2
+torch==2.14.1
+streamlit==1.68.0
+altair==6.4.0
+matplotlib==3.11.2
+# tests and checks
+pytest==9.2.0
+ruff==0.17.7
+scikit-learn==1.9.1
+pyreadr==0.5.9

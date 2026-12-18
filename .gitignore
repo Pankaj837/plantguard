@@ -1,0 +1,11 @@
+# data and trained models are not stored in git (public-domain data, download script provided)
+data/
+models/
+# local only
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+logs/

@@ -1,0 +1,115 @@
+# PlantGuard
+
+**Early fault detection, diagnosis and root-cause hints for a chemical plant, with a plain-language note for the
+operator.** Built and measured on the Tennessee Eastman process, the standard public benchmark for plant monitoring.
+
+> This is a **simulation** benchmark, not a real plant. Every number below was measured on held-out simulation runs
+> that were not used for any design choice.
+
+## Results
+
+<!-- numbers:start -->
+| | Result on held-out test runs |
+|---|---|
+| Fault detection (17 visible faults, about 1% false alarms) | **98.1%** of faulty samples flagged (TCN) |
+| Plain PCA, same rules | 85.8% |
+| Typical time to a confirmed alarm | 21 min |
+| Confirmed false alarms on normal running | 0.4 per day |
+| Naming the fault (17 faults), one hour after the alarm | 98.1% of alarms |
+| Fault type never seen in training | flagged "unfamiliar" in 45% of alarms (9% of known-fault alarms flagged) |
+| Right plant area in the top 3 suspects | 86% (chance 11%) |
+| Operator notes with a wrong number or sensor | 0 of 60 |
+<!-- numbers:end -->
+
+Full tables, per-fault numbers, seed ranges and charts: [RESULTS.md](RESULTS.md).
+
+![Demo: fault 4 replayed, alarm 3 minutes after the fault starts, reactor cooling sensors suggested first](assets/demo.jpg)
+
+## What it does
+
+```
+sensors (52, every 3 min)
+   │
+   ├─► detector ── learns normal running only ──► surprise score ──► alarm (3 in a row above the 1% level)
+   │                                                                   │
+   ├─► diagnosis ── which of 20 faults? (asked only after an alarm) ◄──┤
+   │                                                                   │
+   ├─► root cause ── which sensors moved most / first? ◄───────────────┤
+   │                                                                   ▼
+   └─► operator note ── facts computed in code, worded by a local model, every number checked ──► demo page
+```
+
+1. **Detect.** Classical PCA and dynamic PCA (T² and SPE), a temporal convolution network that predicts the next
+   reading, and an LSTM autoencoder. All learn from normal operation only; all get the same alarm rule.
+2. **Diagnose.** A temporal convolution classifier names the most likely of the 20 faults from the last 90 minutes,
+   or says "unfamiliar pattern" when no known fault fits; tested on faults left out of its training.
+3. **Root cause.** Ranks sensors by their share of the surprise, or by which one left its normal band first, and
+   reports the plant area to check. Which model supplies the surprise, and which ranking, is chosen on validation runs.
+4. **Explain.** A small model running on the laptop (Ollama, free) writes a 3-4 sentence note from facts computed in
+   code. Any number or sensor name that is not in the facts sends the note back to a fixed template.
+5. **Demo.** A Streamlit page replays a test run as if it were live.
+
+## How it is kept honest
+
+- **Split by simulation run**, never by row: runs 1-400 train, 401-450 validation, 451-500 test.
+- **Alarm level set on normal validation runs** (1% false alarms), frozen before any test run is scored.
+- **Every choice** (lags, window, smoothing, which model, which root-cause ranking) made on validation runs only.
+- **Look-back capped at one hour** (20 samples) for lags and smoothing, fixed before any result, so a better score
+  cannot come from simply waiting longer. Delay and false alarms per day are reported next to every detection rate.
+- **Three training seeds** for every deep model; the range is reported, not just the best.
+- Faults 3, 9 and 15 are reported but kept out of the main average (they barely change the sensors), and the
+  false-alarm check for the "3 in a row" rule is reported next to them.
+- Results documents are generated from the JSON reports (`src/plantguard/make_results.py`); a test checks them.
+
+## Limits
+
+- **Simulation only.** One simulated plant with 20 known fault types; real plants have sensor drift, missing data,
+  maintenance and faults nobody has labelled. Nothing here has been tried on a real plant.
+- **Diagnosis needs labelled faults.** The classifier only knows the faults it was trained on, and on its own it
+  calls about a quarter of normal samples a fault, so it is used only after an alarm. For a fault type it never saw,
+  the "unfamiliar pattern" warning fires in under half of the alarms (RESULTS.md); the rest get a wrong name.
+- **Root cause is a sanity score.** It is scored on 7 faults against the area named in the fault description, and
+  fault 1 is missed by every method.
+- **Smoothing trades speed for fewer misses.** Averaging the last hour adds delay; the delay is reported for every
+  detector.
+- **Operator notes are checked for facts, not for judgement.** The check catches wrong numbers and sensor names; it
+  cannot tell whether the advice is wise.
+
+## Run it
+
+Needs Linux or WSL with Python 3.12; a GPU helps for the deep models but is not required.
+
+```bash
+pip install -r requirements.txt
+PY=python bash setup/run_all.sh          # downloads 1.4 GB of public data, runs every stage and test
+PYTHONPATH=. streamlit run src/plantguard/app.py
+```
+
+The download is checked against the published MD5 sums. The data files are read by a small streaming reader
+(`src/plantguard/rdata.py`) that holds one column at a time, so the whole pipeline runs in 4 GB of RAM.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `src/plantguard/data.py`, `rdata.py`, `tep.py` | download, low-memory reader, sensor and fault descriptions |
+| `src/plantguard/baselines.py`, `deep.py`, `compare.py` | detectors and the fair comparison |
+| `src/plantguard/diagnose.py`, `endtoend.py` | which fault, named at alarm time, and the never-seen-fault test |
+| `src/plantguard/rootcause.py`, `note.py` | where to look, operator note |
+| `src/plantguard/curves.py`, `make_results.py` | threshold-free comparison; results documents from the reports |
+| `src/plantguard/app.py` | live replay demo |
+| `reports/` | every measured result (JSON) and charts |
+| `tests/` | unit tests (no data needed) and data tests (skipped without the data) |
+
+## Data and credits
+
+Rieth, C. A., Amsel, B. D., Tran, R., Cook, M. B. (2017). *Additional Tennessee Eastman Process Simulation Data for
+Anomaly Detection Evaluation.* Harvard Dataverse, doi:10.7910/DVN/6C3JR1. Public domain. The authors do not endorse
+this project.
+
+Plant, sensor and fault descriptions: Downs, J. J., Vogel, E. F. (1993). *A plant-wide industrial process control
+problem.* Computers & Chemical Engineering 17(3), 245-255.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

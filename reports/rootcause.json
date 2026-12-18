@@ -1,0 +1,1099 @@
+{
+  "alarm_detector": "TCN",
+  "validation": {
+    "TCN": {
+      "detector": "alarm: TCN; ranking: TCN",
+      "top": 3,
+      "run_ids": [
+        401,
+        450
+      ],
+      "faults": {
+        "1": {
+          "fault": "A/C feed ratio in stream 4 (B composition constant)",
+          "area": "feed A+C",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 0.0,
+          "hit_rate_first_moved": 0.0,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "A feed (stream 1)",
+                "A feed flow valve (stream 1)",
+                "Stripper pressure"
+              ],
+              "first_moved": [
+                "Stripper pressure",
+                "Compressor work",
+                "Reactor pressure"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "Stripper pressure",
+                "A feed (stream 1)",
+                "A feed flow valve (stream 1)"
+              ],
+              "first_moved": [
+                "Compressor work",
+                "Reactor cooling water outlet temperature",
+                "Stripper pressure"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "fault": "Reactor cooling water inlet temperature",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "A feed (stream 1)"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "A feed (stream 1)"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "A feed (stream 1)"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "A feed (stream 1)"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "fault": "Condenser cooling water inlet temperature",
+          "area": "condenser cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "Stripper temperature",
+                "Separator temperature",
+                "Condenser cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Separator temperature",
+                "Condenser cooling water outlet temperature",
+                "Separator pressure"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "Separator temperature",
+                "Stripper temperature",
+                "Condenser cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Separator temperature",
+                "Condenser cooling water outlet temperature",
+                "Reactor pressure"
+              ]
+            }
+          ]
+        },
+        "6": {
+          "fault": "A feed loss (stream 1)",
+          "area": "feed A",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Compressor work"
+              ],
+              "first_moved": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Reactor cooling water outlet temperature"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Compressor work"
+              ],
+              "first_moved": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Reactor temperature"
+              ]
+            }
+          ]
+        },
+        "7": {
+          "fault": "C header pressure loss, less A+C feed available (stream 4)",
+          "area": "feed A+C",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 0.0,
+          "hit_rate_first_moved": 0.0,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "Stripper pressure",
+                "Reactor pressure",
+                "Separator pressure"
+              ],
+              "first_moved": [
+                "Stripper pressure",
+                "Reactor pressure",
+                "Separator pressure"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "Stripper pressure",
+                "Reactor pressure",
+                "Separator pressure"
+              ],
+              "first_moved": [
+                "Stripper pressure",
+                "Reactor pressure",
+                "Separator pressure"
+              ]
+            }
+          ]
+        },
+        "11": {
+          "fault": "Reactor cooling water inlet temperature",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor pressure"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Stripper temperature"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Product analysis: G"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Product analysis: G"
+              ]
+            }
+          ]
+        },
+        "14": {
+          "fault": "Reactor cooling water valve",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor temperature"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor temperature"
+              ]
+            }
+          ]
+        }
+      },
+      "mean_hit_rate_largest": 0.7142857142857143,
+      "mean_hit_rate_first_moved": 0.7142857142857143,
+      "mean_chance_top3": 0.1131221719457014
+    },
+    "dynamic PCA": {
+      "detector": "alarm: TCN; ranking: dynamic PCA",
+      "top": 3,
+      "run_ids": [
+        401,
+        450
+      ],
+      "faults": {
+        "1": {
+          "fault": "A/C feed ratio in stream 4 (B composition constant)",
+          "area": "feed A+C",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 0.0,
+          "hit_rate_first_moved": 0.02,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "Compressor work",
+                "Stripper pressure",
+                "Compressor recycle valve"
+              ],
+              "first_moved": [
+                "Compressor work",
+                "Stripper pressure",
+                "Compressor recycle valve"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "Compressor work",
+                "Stripper pressure",
+                "Compressor recycle valve"
+              ],
+              "first_moved": [
+                "Compressor work",
+                "Stripper pressure",
+                "Compressor recycle valve"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "fault": "Reactor cooling water inlet temperature",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "fault": "Condenser cooling water inlet temperature",
+          "area": "condenser cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 0.78,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "Separator temperature",
+                "Condenser cooling water outlet temperature",
+                "A and C feed (stream 4)"
+              ],
+              "first_moved": [
+                "Separator temperature",
+                "Condenser cooling water outlet temperature",
+                "Stripper liquid product flow valve (stream 11)"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "Separator temperature",
+                "Condenser cooling water outlet temperature",
+                "A and C feed (stream 4)"
+              ],
+              "first_moved": [
+                "Condenser cooling water outlet temperature",
+                "Separator underflow (stream 10)",
+                "Condenser cooling water flow valve"
+              ]
+            }
+          ]
+        },
+        "6": {
+          "fault": "A feed loss (stream 1)",
+          "area": "feed A",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Compressor work"
+              ],
+              "first_moved": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Stripper pressure"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Compressor work"
+              ],
+              "first_moved": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Separator temperature"
+              ]
+            }
+          ]
+        },
+        "7": {
+          "fault": "C header pressure loss, less A+C feed available (stream 4)",
+          "area": "feed A+C",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "A and C feed (stream 4)",
+                "Stripper pressure",
+                "A and C feed flow valve (stream 4)"
+              ],
+              "first_moved": [
+                "A and C feed (stream 4)",
+                "Stripper pressure",
+                "A and C feed flow valve (stream 4)"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "A and C feed (stream 4)",
+                "Stripper pressure",
+                "A and C feed flow valve (stream 4)"
+              ],
+              "first_moved": [
+                "A and C feed (stream 4)",
+                "Stripper pressure",
+                "A and C feed flow valve (stream 4)"
+              ]
+            }
+          ]
+        },
+        "11": {
+          "fault": "Reactor cooling water inlet temperature",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 0.94,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor level",
+                "Reactor temperature"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "D feed (stream 2)"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Separator pressure",
+                "Reactor temperature"
+              ]
+            }
+          ]
+        },
+        "14": {
+          "fault": "Reactor cooling water valve",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 0.96,
+          "examples": [
+            {
+              "run": 401,
+              "largest": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor feed analysis: D"
+              ]
+            },
+            {
+              "run": 402,
+              "largest": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor temperature"
+              ]
+            }
+          ]
+        }
+      },
+      "mean_hit_rate_largest": 0.8571428571428571,
+      "mean_hit_rate_first_moved": 0.8142857142857143,
+      "mean_chance_top3": 0.1131221719457014
+    }
+  },
+  "test": {
+    "TCN": {
+      "detector": "alarm: TCN; ranking: TCN",
+      "top": 3,
+      "run_ids": [
+        451,
+        500
+      ],
+      "faults": {
+        "1": {
+          "fault": "A/C feed ratio in stream 4 (B composition constant)",
+          "area": "feed A+C",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 0.0,
+          "hit_rate_first_moved": 0.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "A feed (stream 1)",
+                "A feed flow valve (stream 1)",
+                "Stripper pressure"
+              ],
+              "first_moved": [
+                "Stripper pressure",
+                "Compressor work",
+                "Reactor pressure"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "A feed (stream 1)",
+                "Stripper pressure",
+                "A feed flow valve (stream 1)"
+              ],
+              "first_moved": [
+                "Compressor work",
+                "Reactor cooling water outlet temperature",
+                "Stripper pressure"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "fault": "Reactor cooling water inlet temperature",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "A feed (stream 1)"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "A feed (stream 1)"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "fault": "Condenser cooling water inlet temperature",
+          "area": "condenser cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "Stripper temperature",
+                "Separator temperature",
+                "Condenser cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Stripper temperature",
+                "Separator temperature",
+                "Condenser cooling water outlet temperature"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "Stripper temperature",
+                "Separator temperature",
+                "Condenser cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Stripper temperature",
+                "Separator temperature",
+                "Condenser cooling water outlet temperature"
+              ]
+            }
+          ]
+        },
+        "6": {
+          "fault": "A feed loss (stream 1)",
+          "area": "feed A",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Compressor work"
+              ],
+              "first_moved": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Stripper pressure"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Compressor work"
+              ],
+              "first_moved": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Stripper pressure"
+              ]
+            }
+          ]
+        },
+        "7": {
+          "fault": "C header pressure loss, less A+C feed available (stream 4)",
+          "area": "feed A+C",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 0.0,
+          "hit_rate_first_moved": 0.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "Stripper pressure",
+                "Reactor pressure",
+                "Separator pressure"
+              ],
+              "first_moved": [
+                "Stripper pressure",
+                "Reactor pressure",
+                "Separator pressure"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "Stripper pressure",
+                "Reactor pressure",
+                "Separator pressure"
+              ],
+              "first_moved": [
+                "Stripper pressure",
+                "Reactor pressure",
+                "Separator pressure"
+              ]
+            }
+          ]
+        },
+        "11": {
+          "fault": "Reactor cooling water inlet temperature",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "A feed (stream 1)"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "A feed (stream 1)"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "A feed (stream 1)"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "A feed (stream 1)"
+              ]
+            }
+          ]
+        },
+        "14": {
+          "fault": "Reactor cooling water valve",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water outlet temperature",
+                "Reactor temperature",
+                "Reactor cooling water flow valve"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor temperature"
+              ]
+            }
+          ]
+        }
+      },
+      "mean_hit_rate_largest": 0.7142857142857143,
+      "mean_hit_rate_first_moved": 0.7142857142857143,
+      "mean_chance_top3": 0.1131221719457014
+    },
+    "dynamic PCA": {
+      "detector": "alarm: TCN; ranking: dynamic PCA",
+      "top": 3,
+      "run_ids": [
+        451,
+        500
+      ],
+      "faults": {
+        "1": {
+          "fault": "A/C feed ratio in stream 4 (B composition constant)",
+          "area": "feed A+C",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 0.0,
+          "hit_rate_first_moved": 0.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "Compressor work",
+                "Stripper pressure",
+                "Compressor recycle valve"
+              ],
+              "first_moved": [
+                "Compressor work",
+                "Reactor pressure",
+                "Stripper pressure"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "Compressor work",
+                "Stripper pressure",
+                "Compressor recycle valve"
+              ],
+              "first_moved": [
+                "Compressor work",
+                "Stripper pressure",
+                "Reactor pressure"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "fault": "Reactor cooling water inlet temperature",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "fault": "Condenser cooling water inlet temperature",
+          "area": "condenser cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 0.8,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "Separator temperature",
+                "Condenser cooling water outlet temperature",
+                "A and C feed (stream 4)"
+              ],
+              "first_moved": [
+                "Separator temperature",
+                "Stripper temperature",
+                "Reactor level"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "Separator temperature",
+                "Condenser cooling water outlet temperature",
+                "A and C feed (stream 4)"
+              ],
+              "first_moved": [
+                "Condenser cooling water outlet temperature",
+                "Stripper underflow (stream 11)",
+                "Separator underflow (stream 10)"
+              ]
+            }
+          ]
+        },
+        "6": {
+          "fault": "A feed loss (stream 1)",
+          "area": "feed A",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Compressor work"
+              ],
+              "first_moved": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Stripper pressure"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Compressor work"
+              ],
+              "first_moved": [
+                "A feed flow valve (stream 1)",
+                "A feed (stream 1)",
+                "Stripper pressure"
+              ]
+            }
+          ]
+        },
+        "7": {
+          "fault": "C header pressure loss, less A+C feed available (stream 4)",
+          "area": "feed A+C",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "A and C feed (stream 4)",
+                "Stripper pressure",
+                "A and C feed flow valve (stream 4)"
+              ],
+              "first_moved": [
+                "A and C feed (stream 4)",
+                "Stripper pressure",
+                "A and C feed flow valve (stream 4)"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "A and C feed (stream 4)",
+                "Stripper pressure",
+                "A and C feed flow valve (stream 4)"
+              ],
+              "first_moved": [
+                "A and C feed (stream 4)",
+                "Stripper pressure",
+                "A and C feed flow valve (stream 4)"
+              ]
+            }
+          ]
+        },
+        "11": {
+          "fault": "Reactor cooling water inlet temperature",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 0.98,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "D feed (stream 2)"
+              ],
+              "first_moved": [
+                "Reactor cooling water flow valve",
+                "Reactor temperature",
+                "Reactor cooling water outlet temperature"
+              ]
+            }
+          ]
+        },
+        "14": {
+          "fault": "Reactor cooling water valve",
+          "area": "reactor cooling",
+          "runs_scored": 50,
+          "runs_without_alarm": 0,
+          "chance_top3": 0.1131221719457014,
+          "hit_rate_largest": 1.0,
+          "hit_rate_first_moved": 1.0,
+          "examples": [
+            {
+              "run": 451,
+              "largest": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Condenser cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water outlet temperature",
+                "Reactor temperature",
+                "Reactor cooling water flow valve"
+              ]
+            },
+            {
+              "run": 452,
+              "largest": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Condenser cooling water outlet temperature"
+              ],
+              "first_moved": [
+                "Reactor cooling water outlet temperature",
+                "Reactor cooling water flow valve",
+                "Reactor temperature"
+              ]
+            }
+          ]
+        }
+      },
+      "mean_hit_rate_largest": 0.8571428571428571,
+      "mean_hit_rate_first_moved": 0.8257142857142856,
+      "mean_chance_top3": 0.1131221719457014
+    }
+  },
+  "chosen_on_validation": {
+    "ranker": "dynamic PCA",
+    "method": "largest"
+  }
+}
