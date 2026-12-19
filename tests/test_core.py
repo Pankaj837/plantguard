@@ -65,8 +65,10 @@ def test_pca_matches_sklearn_components():
 
 def test_pca_scores_a_shifted_sensor_higher():
     rng = np.random.default_rng(2)
-    normal = rng.normal(size=(30, 100, 5))
+    # sensors that move together, so the PCA leaves a residual for the contributions to work on
+    normal = rng.normal(size=(30, 100, 1)) + 0.3 * rng.normal(size=(30, 100, 5))
     d = PCADetector().fit(normal)
+    assert d.k < 5
     bad = normal[:2].copy()
     bad[:, 50:, 3] += 8
     s = d.score(bad)
