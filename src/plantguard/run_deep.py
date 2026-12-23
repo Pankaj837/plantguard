@@ -15,6 +15,7 @@ SEEDS = (0, 1, 2)
 
 
 def main():
+    (ROOT / "models").mkdir(exist_ok=True)
     X, S = normal_train(), runs(FF_TRAIN, 0, list(range(401, 451)))
     validation = {}
     for kind, window in SETTINGS:

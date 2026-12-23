@@ -7,6 +7,7 @@ from src.plantguard.evaluate import ROOT, evaluate, normal_train, save
 
 
 def main():
+    (ROOT / "models").mkdir(exist_ok=True)
     X = normal_train()
     results = {}
     pca = PCADetector(lags=0).fit(X)

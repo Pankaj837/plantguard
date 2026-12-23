@@ -34,9 +34,9 @@
             {
               "run": 402,
               "largest": [
-                "Stripper pressure",
                 "A feed (stream 1)",
-                "A feed flow valve (stream 1)"
+                "A feed flow valve (stream 1)",
+                "Stripper pressure"
               ],
               "first_moved": [
                 "Compressor work",
@@ -59,8 +59,8 @@
               "run": 401,
               "largest": [
                 "Reactor cooling water flow valve",
-                "Reactor temperature",
-                "A feed (stream 1)"
+                "A feed (stream 1)",
+                "A feed flow valve (stream 1)"
               ],
               "first_moved": [
                 "Reactor cooling water flow valve",
@@ -72,13 +72,13 @@
               "run": 402,
               "largest": [
                 "Reactor cooling water flow valve",
-                "Reactor temperature",
-                "A feed (stream 1)"
+                "A feed (stream 1)",
+                "A feed flow valve (stream 1)"
               ],
               "first_moved": [
                 "Reactor cooling water flow valve",
-                "Reactor temperature",
-                "A feed (stream 1)"
+                "A feed (stream 1)",
+                "A feed flow valve (stream 1)"
               ]
             }
           ]
@@ -90,7 +90,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 1.0,
+          "hit_rate_first_moved": 0.96,
           "examples": [
             {
               "run": 401,
@@ -184,7 +184,7 @@
               "largest": [
                 "Stripper pressure",
                 "Reactor pressure",
-                "Separator pressure"
+                "Compressor work"
               ],
               "first_moved": [
                 "Stripper pressure",
@@ -208,7 +208,7 @@
               "largest": [
                 "Reactor cooling water flow valve",
                 "Reactor temperature",
-                "Reactor pressure"
+                "Stripper pressure"
               ],
               "first_moved": [
                 "Reactor cooling water flow valve",
@@ -221,12 +221,12 @@
               "largest": [
                 "Reactor cooling water flow valve",
                 "Reactor temperature",
-                "Product analysis: G"
+                "Purge gas analysis: E"
               ],
               "first_moved": [
                 "Reactor cooling water flow valve",
                 "Reactor temperature",
-                "Product analysis: G"
+                "Purge gas analysis: E"
               ]
             }
           ]
@@ -270,7 +270,7 @@
         }
       },
       "mean_hit_rate_largest": 0.7142857142857143,
-      "mean_hit_rate_first_moved": 0.7142857142857143,
+      "mean_hit_rate_first_moved": 0.7085714285714285,
       "mean_chance_top3": 0.1131221719457014
     },
     "dynamic PCA": {
@@ -288,7 +288,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 0.0,
-          "hit_rate_first_moved": 0.02,
+          "hit_rate_first_moved": 0.06,
           "examples": [
             {
               "run": 401,
@@ -325,7 +325,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 1.0,
+          "hit_rate_first_moved": 0.86,
           "examples": [
             {
               "run": 401,
@@ -362,7 +362,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 0.78,
+          "hit_rate_first_moved": 0.46,
           "examples": [
             {
               "run": 401,
@@ -399,7 +399,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 1.0,
+          "hit_rate_first_moved": 0.84,
           "examples": [
             {
               "run": 401,
@@ -424,7 +424,7 @@
               "first_moved": [
                 "A feed flow valve (stream 1)",
                 "A feed (stream 1)",
-                "Separator temperature"
+                "Stripper pressure"
               ]
             }
           ]
@@ -436,7 +436,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 1.0,
+          "hit_rate_first_moved": 0.86,
           "examples": [
             {
               "run": 401,
@@ -473,7 +473,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 0.94,
+          "hit_rate_first_moved": 0.86,
           "examples": [
             {
               "run": 401,
@@ -510,14 +510,14 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 0.96,
+          "hit_rate_first_moved": 0.82,
           "examples": [
             {
               "run": 401,
               "largest": [
                 "Reactor cooling water outlet temperature",
                 "Reactor cooling water flow valve",
-                "Reactor temperature"
+                "Condenser cooling water outlet temperature"
               ],
               "first_moved": [
                 "Reactor cooling water outlet temperature",
@@ -529,20 +529,20 @@
               "run": 402,
               "largest": [
                 "Reactor cooling water outlet temperature",
-                "Reactor cooling water flow valve",
-                "Reactor temperature"
+                "Reactor temperature",
+                "D feed flow valve (stream 2)"
               ],
               "first_moved": [
                 "Reactor cooling water outlet temperature",
-                "Reactor cooling water flow valve",
-                "Reactor temperature"
+                "Reactor temperature",
+                "Reactor cooling water flow valve"
               ]
             }
           ]
         }
       },
       "mean_hit_rate_largest": 0.8571428571428571,
-      "mean_hit_rate_first_moved": 0.8142857142857143,
+      "mean_hit_rate_first_moved": 0.6799999999999999,
       "mean_chance_top3": 0.1131221719457014
     }
   },
@@ -581,8 +581,8 @@
               "run": 452,
               "largest": [
                 "A feed (stream 1)",
-                "Stripper pressure",
-                "A feed flow valve (stream 1)"
+                "A feed flow valve (stream 1)",
+                "Stripper pressure"
               ],
               "first_moved": [
                 "Compressor work",
@@ -605,21 +605,21 @@
               "run": 451,
               "largest": [
                 "Reactor cooling water flow valve",
-                "Reactor temperature",
-                "Reactor cooling water outlet temperature"
+                "A feed flow valve (stream 1)",
+                "Purge rate (stream 9)"
               ],
               "first_moved": [
                 "Reactor cooling water flow valve",
-                "Reactor temperature",
-                "Reactor cooling water outlet temperature"
+                "A feed flow valve (stream 1)",
+                "Purge rate (stream 9)"
               ]
             },
             {
               "run": 452,
               "largest": [
                 "Reactor cooling water flow valve",
-                "Reactor temperature",
-                "A feed (stream 1)"
+                "A feed (stream 1)",
+                "A feed flow valve (stream 1)"
               ],
               "first_moved": [
                 "Reactor cooling water flow valve",
@@ -754,19 +754,19 @@
               "largest": [
                 "Reactor cooling water flow valve",
                 "Reactor temperature",
-                "A feed (stream 1)"
+                "A feed flow valve (stream 1)"
               ],
               "first_moved": [
                 "Reactor cooling water flow valve",
                 "Reactor temperature",
-                "A feed (stream 1)"
+                "A feed flow valve (stream 1)"
               ]
             },
             {
               "run": 452,
               "largest": [
-                "Reactor cooling water flow valve",
                 "Reactor temperature",
+                "Reactor cooling water flow valve",
                 "A feed (stream 1)"
               ],
               "first_moved": [
@@ -834,7 +834,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 0.0,
-          "hit_rate_first_moved": 0.0,
+          "hit_rate_first_moved": 0.06,
           "examples": [
             {
               "run": 451,
@@ -844,9 +844,9 @@
                 "Compressor recycle valve"
               ],
               "first_moved": [
+                "E feed flow valve (stream 3)",
                 "Compressor work",
-                "Reactor pressure",
-                "Stripper pressure"
+                "Reactor pressure"
               ]
             },
             {
@@ -857,9 +857,9 @@
                 "Compressor recycle valve"
               ],
               "first_moved": [
+                "Product analysis: D",
                 "Compressor work",
-                "Stripper pressure",
-                "Reactor pressure"
+                "Stripper pressure"
               ]
             }
           ]
@@ -871,7 +871,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 1.0,
+          "hit_rate_first_moved": 0.92,
           "examples": [
             {
               "run": 451,
@@ -881,9 +881,9 @@
                 "Reactor cooling water outlet temperature"
               ],
               "first_moved": [
+                "E feed flow valve (stream 3)",
                 "Reactor cooling water flow valve",
-                "Reactor temperature",
-                "Reactor cooling water outlet temperature"
+                "Reactor temperature"
               ]
             },
             {
@@ -894,9 +894,9 @@
                 "Reactor cooling water outlet temperature"
               ],
               "first_moved": [
+                "Product analysis: D",
                 "Reactor cooling water flow valve",
-                "Reactor temperature",
-                "Reactor cooling water outlet temperature"
+                "Reactor temperature"
               ]
             }
           ]
@@ -908,7 +908,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 0.8,
+          "hit_rate_first_moved": 0.64,
           "examples": [
             {
               "run": 451,
@@ -918,9 +918,9 @@
                 "A and C feed (stream 4)"
               ],
               "first_moved": [
+                "E feed flow valve (stream 3)",
                 "Separator temperature",
-                "Stripper temperature",
-                "Reactor level"
+                "Stripper temperature"
               ]
             },
             {
@@ -931,9 +931,9 @@
                 "A and C feed (stream 4)"
               ],
               "first_moved": [
+                "Product analysis: D",
                 "Condenser cooling water outlet temperature",
-                "Stripper underflow (stream 11)",
-                "Separator underflow (stream 10)"
+                "Stripper underflow (stream 11)"
               ]
             }
           ]
@@ -945,7 +945,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 1.0,
+          "hit_rate_first_moved": 0.88,
           "examples": [
             {
               "run": 451,
@@ -955,9 +955,9 @@
                 "Compressor work"
               ],
               "first_moved": [
+                "E feed flow valve (stream 3)",
                 "A feed flow valve (stream 1)",
-                "A feed (stream 1)",
-                "Stripper pressure"
+                "A feed (stream 1)"
               ]
             },
             {
@@ -968,9 +968,9 @@
                 "Compressor work"
               ],
               "first_moved": [
+                "Product analysis: D",
                 "A feed flow valve (stream 1)",
-                "A feed (stream 1)",
-                "Stripper pressure"
+                "A feed (stream 1)"
               ]
             }
           ]
@@ -982,7 +982,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 1.0,
+          "hit_rate_first_moved": 0.92,
           "examples": [
             {
               "run": 451,
@@ -992,9 +992,9 @@
                 "A and C feed flow valve (stream 4)"
               ],
               "first_moved": [
+                "E feed flow valve (stream 3)",
                 "A and C feed (stream 4)",
-                "Stripper pressure",
-                "A and C feed flow valve (stream 4)"
+                "Stripper pressure"
               ]
             },
             {
@@ -1005,9 +1005,9 @@
                 "A and C feed flow valve (stream 4)"
               ],
               "first_moved": [
+                "Product analysis: D",
                 "A and C feed (stream 4)",
-                "Stripper pressure",
-                "A and C feed flow valve (stream 4)"
+                "Stripper pressure"
               ]
             }
           ]
@@ -1019,7 +1019,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 0.98,
+          "hit_rate_first_moved": 0.86,
           "examples": [
             {
               "run": 451,
@@ -1029,9 +1029,9 @@
                 "Reactor cooling water outlet temperature"
               ],
               "first_moved": [
+                "E feed flow valve (stream 3)",
                 "Reactor cooling water flow valve",
-                "Reactor temperature",
-                "Reactor cooling water outlet temperature"
+                "Reactor temperature"
               ]
             },
             {
@@ -1042,9 +1042,9 @@
                 "D feed (stream 2)"
               ],
               "first_moved": [
+                "Product analysis: D",
                 "Reactor cooling water flow valve",
-                "Reactor temperature",
-                "Reactor cooling water outlet temperature"
+                "Reactor temperature"
               ]
             }
           ]
@@ -1056,7 +1056,7 @@
           "runs_without_alarm": 0,
           "chance_top3": 0.1131221719457014,
           "hit_rate_largest": 1.0,
-          "hit_rate_first_moved": 1.0,
+          "hit_rate_first_moved": 0.9,
           "examples": [
             {
               "run": 451,
@@ -1066,9 +1066,9 @@
                 "Condenser cooling water outlet temperature"
               ],
               "first_moved": [
+                "E feed flow valve (stream 3)",
                 "Reactor cooling water outlet temperature",
-                "Reactor temperature",
-                "Reactor cooling water flow valve"
+                "Reactor temperature"
               ]
             },
             {
@@ -1079,16 +1079,16 @@
                 "Condenser cooling water outlet temperature"
               ],
               "first_moved": [
+                "Product analysis: D",
                 "Reactor cooling water outlet temperature",
-                "Reactor cooling water flow valve",
-                "Reactor temperature"
+                "Reactor cooling water flow valve"
               ]
             }
           ]
         }
       },
       "mean_hit_rate_largest": 0.8571428571428571,
-      "mean_hit_rate_first_moved": 0.8257142857142856,
+      "mean_hit_rate_first_moved": 0.7400000000000001,
       "mean_chance_top3": 0.1131221719457014
     }
   },

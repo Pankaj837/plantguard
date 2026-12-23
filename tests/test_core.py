@@ -8,16 +8,24 @@ import pytest
 from src.plantguard import metrics, note
 from src.plantguard.baselines import PCADetector, lagged
 from src.plantguard.rdata import read_frame_to_npy
-from src.plantguard.tep import FAULT_AREA, SENSORS, sensor_index
+from src.plantguard.tep import FAULT_AREA, SENSORS, fill_bad, sensor_index
 
 
 # ------------------------------------------------------------------ metrics
-def test_first_persistent_alarm():
+def test_confirmed_alarm_is_the_third_sample_in_a_row():
     a = np.array([0, 1, 0, 1, 1, 1, 0, 1, 1, 1], bool)
-    assert metrics.first_persistent_alarm(a, 0) == 3
-    assert metrics.first_persistent_alarm(a, 4) == 7
-    assert metrics.first_persistent_alarm(a, 8) is None
-    assert metrics.first_persistent_alarm(np.zeros(5, bool), 0) is None
+    assert metrics.confirmed_alarm(a, 0) == 5
+    assert metrics.confirmed_alarm(a, 4) == 9
+    assert metrics.confirmed_alarm(a, 8) is None
+    assert metrics.confirmed_alarm(np.zeros(5, bool), 0) is None
+
+
+def test_a_cleared_false_alarm_does_not_hide_the_real_one():
+    a = np.zeros(100, bool)
+    a[10:14] = a[60:] = True                                      # a blip of 4 samples, then a lasting fault
+    assert metrics.live_alarms(a) == [(12, 33), (62, None)]       # cleared after 20 quiet samples (14..33)
+    assert metrics.live_alarms(a[:30]) == [(12, None)]            # not cleared yet
+    assert metrics.live_alarms(np.zeros(50, bool)) == []
 
 
 def test_episodes_count_separate_confirmed_alarms():
@@ -32,10 +40,10 @@ def test_threshold_gives_one_percent_on_the_same_data():
 
 def test_detection_numbers_by_hand():
     scores = np.zeros((2, 10))
-    scores[0, 5:] = 5            # run 0: alarms from sample 5 (fault starts at 4) -> delay 1 sample = 3 min
+    scores[0, 5:] = 5            # run 0: alarms at 5, 6, 7 (fault starts at 4): confirmed at 7 -> 3 samples = 9 min
     scores[1, 4] = 5             # run 1: one blip only -> never 3 in a row -> missed
     r = metrics.detection(scores, thr=1.0, fault_after=4)
-    assert r["runs_detected"] == 1 and r["median_delay_min"] == 3
+    assert r["runs_detected"] == 1 and r["median_delay_min"] == 9
     assert r["detection_rate"] == pytest.approx((5 / 6 + 1 / 6) / 2)
 
 
@@ -126,37 +134,79 @@ def test_every_scored_fault_area_has_sensors():
 
 FACTS = {"alarm_time": "08:12", "likely_fault": "Reactor cooling water inlet temperature", "share_of_recent_windows_agreeing_percent": 94,
          "suspects": [{"sensor": "Reactor temperature", "area": "reactor", "unit": "deg C", "now": 122.9,
-                       "normal": 120.4, "direction": "higher", "spread_from_normal": 6.1}]}
+                       "normal": 120.4, "behaviour": "higher", "spread_from_normal": 6.1}]}
 
 
 def test_template_note_only_uses_fact_numbers():
-    text = note.template(FACTS)
-    assert note.check(text, FACTS) == []
-    assert "08:12" in text and "Reactor temperature" in text
+    assert note.write(FACTS) == (
+        "Alarm at 08:12. Best match, not a certainty: reactor cooling water inlet temperature (94% of recent windows agree). "
+        "Check first: Reactor temperature is higher than normal (122.9 vs 120.4 deg C). Start with the reactor area.")
 
 
-def test_check_catches_made_up_number_and_sensor():
-    bad = "Alarm at 08:12. Reactor temperature is 130.0 deg C. Also check Stripper pressure."
-    problems = note.check(bad, FACTS)
-    assert any("130.0" in p for p in problems)
-    assert any("Stripper pressure" in p for p in problems)
+def test_note_never_says_higher_or_lower_for_a_sensor_at_its_normal_level():
+    mean, std = np.full(52, 50.0), np.ones(52)
+    run = np.full((60, 52), 50.2, np.float32)
+    run[:, 0] = 53
+    run[:, 1] += 4 * np.sin(np.arange(60))
+    f = note.facts(run, 10, [0, 1, 2], mean, std)
+    assert [r["behaviour"] for r in f["suspects"]] == ["higher", "swinging", "out of step"]
+    text = note.write(f)
+    assert text.count("than normal (") == 1 and "swings more than normal around" in text and "does not move with" in text
 
 
-def test_note_falls_back_when_model_missing(monkeypatch):
-    monkeypatch.setattr(note, "OLLAMA", "http://127.0.0.1:9")      # nothing listens there
-    out = note.write(FACTS)
-    assert out["source"] == "template" and note.check(out["note"], FACTS) == []
+def test_fault_names_keep_their_capital_letter():
+    assert "certainty: D feed temperature (94%" in note.write(FACTS | {"likely_fault": "D feed temperature"})
 
 
 def test_smoothing_is_a_causal_moving_average():
     from src.plantguard.compare import Smoothed
 
-    class Fixed:
+    class FirstSensor:
+        mean = np.zeros(52)
+
         def score(self, r):
-            return np.array([[0.0, 3, 6, 9, 12]])
-    s = Smoothed(Fixed(), 3).score(None)
-    assert s.tolist() == [[0.0, 1.5, 3.0, 6.0, 9.0]]          # never looks at future samples
-    assert Smoothed(Fixed(), 1).score(None).tolist() == [[0.0, 3, 6, 9, 12]]
+            return r[:, :, 0]
+    x = np.zeros((1, 5, 52), np.float32)
+    x[0, :, 0] = [0, 3, 6, 9, 12]
+    assert Smoothed(FirstSensor(), 3).score(x).tolist() == [[0.0, 1.5, 3.0, 6.0, 9.0]]          # never looks at future samples
+    assert Smoothed(FirstSensor(), 1).score(x).tolist() == [[0.0, 3, 6, 9, 12]]
+
+
+def test_one_bad_reading_does_not_blind_the_detector():
+    from src.plantguard.compare import Smoothed
+    rng = np.random.default_rng(0)
+    normal = rng.normal(size=(20, 300, 1)) + 0.5 * rng.normal(size=(20, 300, 52))
+    s = Smoothed(PCADetector().fit(normal), 20)
+    thr = metrics.threshold(s.score(normal))
+    run = normal[0].astype(np.float32)
+    run[200:, 7] += 6                                                                # the real fault
+    clean = metrics.confirmed_alarm(s.score(run[None])[0] > thr, 200)
+    for glitch in (np.nan, np.inf, -np.inf, 3e38, 65535.0):
+        broken = run.copy()
+        broken[50, 3] = glitch
+        score = s.score(broken[None])[0]
+        assert np.isfinite(score).all() and (score[220:] > thr).all()
+        assert abs(metrics.confirmed_alarm(score > thr, 200) - clean) <= 1
+
+
+def test_bad_readings_are_replaced_by_the_last_good_value():
+    x = np.zeros((6, 52), np.float32) + np.arange(6)[:, None]
+    x[[0, 1], 0], x[[3, 4], 1] = np.nan, np.inf
+    filled, bad = fill_bad(x, np.full(52, 9.0))
+    assert filled[:, 0].tolist() == [9, 9, 2, 3, 4, 5]                               # nothing good yet: the normal value
+    assert filled[:, 1].tolist() == [0, 1, 2, 2, 2, 5] and bad.sum() == 4
+    assert np.array_equal(fill_bad(x[None], np.full(52, 9.0))[0][0], filled)         # several runs at once
+
+
+def test_memory_of_a_score_is_measured_not_claimed():
+    from src.plantguard.compare import Smoothed, memory
+    normal = np.random.default_rng(0).normal(size=(20, 100, 4))
+    s = Smoothed(PCADetector(lags=5).fit(normal), 10)
+    x = normal[:1].copy()
+    before = s.score(x)
+    x[0, 40] += 5
+    moved = np.flatnonzero(s.score(x)[0] != before[0])
+    assert moved[0] == 40 and moved[-1] - moved[0] + 1 == memory(s.detector, 10) == 15
 
 
 def test_low_agreement_names_no_fault():
@@ -165,11 +215,23 @@ def test_low_agreement_names_no_fault():
     sure = note.facts(run, 10, [0, 1, 2], mean, std, likely_fault=4, confidence=0.9)
     unsure = note.facts(run, 10, [0, 1, 2], mean, std, likely_fault=4, confidence=0.3, unfamiliar=True)
     assert "likely_fault" in sure and not sure.get("unfamiliar_pattern")
-    assert unsure["unfamiliar_pattern"] and unsure["likely_fault"].startswith("no known fault")
-    text = note.template(unsure)
-    assert "No known fault matches well" in text and not note.check(text, unsure)
+    assert unsure["unfamiliar_pattern"] and "likely_fault" not in unsure
+    assert "No known fault matches well" in note.write(unsure)
 
 
-def test_note_that_copies_field_names_is_rejected():
-    f = {"alarm_time": "08:06", "unfamiliar_pattern": True, "suspects": []}
-    assert note.check("No known fault matches because unfamiliar_pattern is true.", f)
+def test_facts_survive_a_missing_reading_and_refuse_a_bad_index():
+    run, mean, std = np.ones((60, 52), np.float32), np.zeros(52), np.ones(52)
+    run[12, 0] = np.nan
+    assert note.facts(run, 10, [0, 1, 2], mean, std)["suspects"][0]["now"] == 1.0
+    with pytest.raises(ValueError, match="outside the run"):
+        note.facts(run, 60, [0, 1, 2], mean, std)
+
+
+def test_warning_cutoffs_keep_known_alarms_within_the_limit():
+    from src.plantguard.endtoend import WARN_SHARE, cutoffs, strange
+    rng = np.random.default_rng(0)
+    d, p = rng.random(850) * 10, rng.random(850)
+    for cut in cutoffs(d, p).values():
+        assert 0.08 < np.mean([strange(cut, a, b) for a, b in zip(d, p)]) <= WARN_SHARE + 1 / 850
+    both = cutoffs(d, p)["both"]
+    assert strange(both, 11, 1.0) and strange(both, 0, -0.1) and not strange(both, 0, 1.0)

@@ -7,12 +7,12 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from src.plantguard import note
+from src.plantguard import metrics, note
 from src.plantguard.diagnose import Diagnoser
-from src.plantguard.endtoend import warning_cutoff
+from src.plantguard.endtoend import WAIT, unfamiliar, warning
 from src.plantguard.evaluate import F_TEST, FF_TEST, TEST_RUNS
 from src.plantguard.run_rootcause import chosen
-from src.plantguard.tep import FAULT_AFTER, FAULTS, SAMPLE_MINUTES, SENSORS, runs
+from src.plantguard.tep import FAULT_AFTER, FAULTS, SAMPLE_MINUTES, SENSORS, fill_bad, runs
 
 st.set_page_config(page_title="PlantGuard", layout="wide")
 
@@ -20,7 +20,7 @@ st.set_page_config(page_title="PlantGuard", layout="wide")
 @st.cache_resource
 def models():
     rc = chosen()
-    return rc.detector, rc, Diagnoser()
+    return rc.detector, rc, Diagnoser(), *warning()
 
 
 @st.cache_data
@@ -28,7 +28,7 @@ def run_data(fault, run_id):
     return runs(F_TEST, fault, [run_id])[0] if fault else runs(FF_TEST, 0, [run_id])[0]
 
 
-det, rc, dia = models()
+det, rc, dia, fam, cut = models()
 st.title("PlantGuard")
 st.caption("Tennessee Eastman plant simulation (public benchmark data). Held-out test runs, replayed as if live. "
            "Not connected to a real plant.")
@@ -42,17 +42,24 @@ with st.sidebar:
 
 run = run_data(fault, run_id)
 now = int(hours * 60 / SAMPLE_MINUTES)
-seen = run[:now]
+seen, bad = fill_bad(run[:now], det.mean)
 score = det.score(seen[None])[0]
-alarm, largest = rc.ranked(seen, start=0)
+history = metrics.live_alarms(score > rc.threshold)
+alarm = history[-1][0] if history and history[-1][1] is None else None
+largest = rc.ranked(seen, alarm) if alarm is not None else []
 t_hours = np.arange(1, now + 1) * SAMPLE_MINUTES / 60
 
+for j in np.flatnonzero(bad.any(0)):
+    st.warning(f"Sensor fault: {SENSORS[j][1]} had {int(bad[:, j].sum())} unusable readings; its last good value is used instead.")
 left, right = st.columns([3, 2])
 with left:
     if alarm is None:
-        st.success(f"Normal - no alarm up to hour {hours:g}")
+        st.success(f"Normal - no alarm at hour {hours:g}")
     else:
         st.error(f"ALARM since {note.clock(alarm + 1)} (hours:minutes from start)")
+    for on, off in history:
+        if off is not None:
+            st.caption(f"Earlier alarm at {note.clock(on + 1)} cleared at {note.clock(off + 1)}.")
     df = pd.DataFrame({"hour": t_hours, "surprise": np.maximum(score, 1e-3)})
     chart = alt.Chart(df).mark_line().encode(x=alt.X("hour", title="hour"), y=alt.Y("surprise", scale=alt.Scale(type="log"), title="surprise (log)"))
     thr = alt.Chart(pd.DataFrame({"y": [rc.threshold]})).mark_rule(color="red", strokeDash=[4, 4]).encode(y="y")
@@ -60,31 +67,30 @@ with left:
     if fault and hours * 60 / SAMPLE_MINUTES > FAULT_AFTER["testing"]:
         start = alt.Chart(pd.DataFrame({"x": [FAULT_AFTER["testing"] * SAMPLE_MINUTES / 60]})).mark_rule(color="gray").encode(x=alt.X("x", title="hour"))
         layers.append(start)
-    st.altair_chart(alt.layer(*layers).properties(height=280), use_container_width=True)
+    st.altair_chart(alt.layer(*layers).properties(height=280), width="stretch")
     st.caption("Red dashed line: alarm level (1% of normal samples go above it). Grey line: true fault start "
                "(known only because this is a simulation).")
 
 with right:
     if alarm is not None and now - alarm >= 5:
-        likely, conf, prob = dia.assess(seen, alarm)
-        facts = note.facts(seen, alarm, largest, det.mean, det.std, likely, conf, unfamiliar=prob < warning_cutoff())
-        st.subheader("Check first")
+        ready = now - alarm >= WAIT                             # naming a fault sooner is often wrong (RESULTS.md)
+        likely, conf, prob = dia.assess(seen, alarm) if ready else (None, None, None)
+        facts = note.facts(seen, alarm, largest, det.mean, det.std, likely, conf,
+                           unfamiliar=ready and unfamiliar(fam, cut, seen, alarm, det, prob))
+        st.subheader("Check first" if ready else "Check first (early look)")
         for r in facts["suspects"]:
-            st.write(f"**{r['sensor']}** ({r['area']}): {r['now']} {r['unit']}, {r['direction']} than normal {r['normal']}")
-        if facts.get("unfamiliar_pattern"):
+            st.write(f"**{r['area']}**: {note.reading(r)}")
+        if not ready:
+            st.subheader("Likely fault")
+            st.write(f"Named one hour after the alarm, at {note.clock(alarm + WAIT)}. Earlier guesses are often wrong.")
+        elif facts.get("unfamiliar_pattern"):
             st.subheader("Likely fault")
             st.write("Unfamiliar pattern: no known fault matches well. Treat it as a new kind of problem.")
         elif likely:
             st.subheader("Likely fault")
             st.write(f"{facts['likely_fault']} - {facts['share_of_recent_windows_agreeing_percent']}% of recent windows agree")
         st.subheader("Operator note")
-        if st.button("Write with the local model (Ollama)"):
-            out = note.write(facts)
-            st.write(out["note"])
-            st.caption("Written by the local model and checked" if out["source"] == "model"
-                       else f"Template note ({'; '.join(out['problems'])[:120]})")
-        else:
-            st.write(note.template(facts))
+        st.write(note.write(facts))
     elif alarm is not None:
         st.info("Alarm just raised - collecting a few more minutes of data.")
 
@@ -95,4 +101,4 @@ if alarm is not None:
     t["hour"] = t_hours
     long = t.melt("hour", var_name="sensor", value_name="value")
     st.altair_chart(alt.Chart(long).mark_line().encode(x="hour", y=alt.Y("value", scale=alt.Scale(zero=False)), color="sensor")
-                    .properties(height=220).facet(row="sensor").resolve_scale(y="independent"), use_container_width=True)
+                    .properties(height=220).facet(row="sensor").resolve_scale(y="independent"), width="stretch")

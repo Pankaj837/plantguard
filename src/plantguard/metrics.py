@@ -4,8 +4,9 @@
   so the false alarm rate should be near 1% by design (the test measures how near).
 - Detection rate (FDR): share of samples after the fault starts that raise an alarm.
 - False alarm rate (FAR): share of samples in normal test runs that raise an alarm.
-- Detection delay: minutes from the fault start to the first of 3 alarms in a row (a common way to ignore single
-  blips). A run with no such alarm before it ends counts as missed.
+- Confirmed alarm: the 3rd sample in a row above the threshold (a common way to ignore single blips). That is the
+  first moment PlantGuard can know about it, so every stage counts time from there.
+- Detection delay: minutes from the fault start to the confirmed alarm. A run without one counts as missed.
 - 95% ranges: bootstrap over whole test runs (runs are independent simulations; samples inside a run are not).
 """
 import numpy as np
@@ -14,20 +15,35 @@ from src.plantguard.tep import SAMPLE_MINUTES
 
 ALARM_QUANTILE = 0.99
 PERSIST = 3
+CLEAR_AFTER = 20                     # one hour of normal scores in a row ends an alarm
 
 
 def threshold(normal_scores: np.ndarray) -> float:
     return float(np.quantile(np.asarray(normal_scores).ravel(), ALARM_QUANTILE))
 
 
-def first_persistent_alarm(alarm_row: np.ndarray, start: int, persist: int = PERSIST):
-    """Index of the first sample at or after `start` that begins `persist` alarms in a row, or None."""
+def confirmed_alarm(alarm_row: np.ndarray, start: int, persist: int = PERSIST):
+    """Index of the sample that completes the first `persist` alarms in a row counted from `start`, or None."""
     a = alarm_row[start:].astype(np.int32)
     if len(a) < persist:
         return None
     run = np.convolve(a, np.ones(persist, np.int32), "valid")
     hits = np.flatnonzero(run == persist)
-    return None if len(hits) == 0 else start + int(hits[0])
+    return None if len(hits) == 0 else start + int(hits[0]) + persist - 1
+
+
+def live_alarms(alarm_row: np.ndarray, persist: int = PERSIST, clear: int = CLEAR_AFTER) -> list:
+    """The alarms an operator would see, as [(confirmed at, cleared at or None)]. An alarm ends after `clear` samples in
+    a row below the threshold, so an early false alarm does not hide a real one that comes later."""
+    out, on, above, below = [], None, 0, 0
+    for i, a in enumerate(alarm_row):
+        above, below = (above + 1, 0) if a else (0, below + 1)
+        if on is None and above == persist:
+            on = i
+        elif on is not None and below == clear:
+            out.append((on, i))
+            on = None
+    return out + ([(on, None)] if on is not None else [])
 
 
 def bootstrap_mean(per_run: np.ndarray, n: int = 2000, seed: int = 0):
@@ -44,7 +60,7 @@ def detection(scores: np.ndarray, thr: float, fault_after: int) -> dict:
     per_run_fdr = alarms[:, fault_after:].mean(1)
     delays = []
     for row in alarms:
-        i = first_persistent_alarm(row, fault_after)
+        i = confirmed_alarm(row, fault_after)
         delays.append(np.nan if i is None else (i - fault_after) * SAMPLE_MINUTES)
     delays = np.array(delays)
     fdr, lo, hi = bootstrap_mean(per_run_fdr)

@@ -3,8 +3,9 @@ plant area (tep.FAULT_AREA), on the test runs:
 
 - "largest":      sensors with the largest share of the detector's surprise in the first hour after the alarm.
 - "first_moved":  sensors that left their own normal band first (3 samples in a row above the 99th percentile of
-                  that sensor's surprise on normal validation runs), counted from the fault start; ties go to the
-                  larger surprise. Idea: the cause usually moves before the effects it spreads to.
+                  that sensor's surprise on normal validation runs), looking back at most 2 hours from the alarm
+                  (a live system does not know the fault start); ties go to the larger surprise. Idea: the cause
+                  usually moves before the effects it spreads to.
 
 A run counts as a hit when one of the top 3 sensors belongs to the fault's area. Chance level (three random
 sensors) is reported next to it. Runs where the detector never alarms are counted, not scored.
@@ -15,9 +16,10 @@ import numpy as np
 
 from src.plantguard import metrics
 from src.plantguard.evaluate import F_TEST, FF_TEST, TEST_RUNS, VAL_RUNS
-from src.plantguard.tep import FAULT_AFTER, FAULT_AREA, FAULTS, SENSORS, runs, sensor_index
+from src.plantguard.tep import FAULT_AFTER, FAULT_AREA, FAULTS, SENSORS, fill_bad, runs, sensor_index
 
 HOUR = 20                                         # samples in one hour (3 minutes each)
+LOOK_BACK = 40                                    # samples before the alarm searched by "first_moved"
 TOP = 3
 
 
@@ -36,27 +38,28 @@ class RootCause:
         c = self.ranker.contributions(normal).reshape(-1, len(SENSORS))
         self.sensor_band = np.quantile(c, 0.99, axis=0)
 
-    def ranked(self, run, start=FAULT_AFTER["testing"]):
-        """(alarm index or None, sensor indices best first) using the chosen method."""
-        alarm, largest, first_moved = self.suspects(run, start)
-        return alarm, (largest if self.method == "largest" else first_moved)
+    def alarm(self, run, start=FAULT_AFTER["testing"]):
+        """Index of the first confirmed alarm from `start` on, or None."""
+        return metrics.confirmed_alarm(self.detector.score(run[None])[0] > self.threshold, start)
 
-    def suspects(self, run: np.ndarray, start: int = FAULT_AFTER["testing"]):
-        """run: (T, 52). Returns alarm index (or None) and both rankings (lists of sensor indices, best first)."""
-        score = self.detector.score(run[None])[0]
-        alarm = metrics.first_persistent_alarm(score > self.threshold, start)
-        if alarm is None:
-            return None, None, None
+    def ranked(self, run, alarm):
+        """Sensor indices, best first, using the chosen method."""
+        return self.suspects(run, alarm)[0 if self.method == "largest" else 1]
+
+    def suspects(self, run: np.ndarray, alarm: int):
+        """run: (T, 52). Both rankings (lists of sensor indices, best first) for an alarm at that index."""
+        run, _ = fill_bad(run, self.ranker.mean)
         contrib = self.ranker.contributions(run[None])[0]                    # (T, 52)
+        start = max(0, alarm - LOOK_BACK)
         window = contrib[alarm:alarm + HOUR].mean(0)
         largest = list(np.argsort(-window))
         end = min(alarm + HOUR, len(run))
         firsts = []
         for j in range(len(SENSORS)):
-            i = metrics.first_persistent_alarm(contrib[:end, j] > self.sensor_band[j], start)
+            i = metrics.confirmed_alarm(contrib[:end, j] > self.sensor_band[j], start)
             firsts.append(np.inf if i is None else i)
         first_moved = sorted(range(len(SENSORS)), key=lambda j: (firsts[j], -window[j]))
-        return alarm, largest, first_moved
+        return largest, first_moved
 
 
 def evaluate(detector, name: str, ranker=None, run_ids=TEST_RUNS) -> dict:
@@ -67,10 +70,11 @@ def evaluate(detector, name: str, ranker=None, run_ids=TEST_RUNS) -> dict:
         hits = {"largest": [], "first_moved": []}
         examples, missed = [], 0
         for r_id, run in zip(run_ids, runs(F_TEST, f, run_ids)):
-            alarm, largest, first_moved = rc.suspects(run)
+            alarm = rc.alarm(run)
             if alarm is None:
                 missed += 1
                 continue
+            largest, first_moved = rc.suspects(run, alarm)
             hits["largest"].append(bool(area_idx & set(largest[:TOP])))
             hits["first_moved"].append(bool(area_idx & set(first_moved[:TOP])))
             if len(examples) < 2:

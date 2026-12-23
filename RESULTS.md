@@ -3,6 +3,12 @@
 All numbers come from `reports/*.json` and were produced by the code in this repository on the held-out test runs
 (simulation runs 451-500), which were not used for any choice. Data: Tennessee Eastman simulation (Rieth et al. 2017).
 
+**Correction (20 December 2026).** A review of the first version found mistakes that are fixed here. Delays were counted
+to the first of the 3 alarms in a row instead of the third, so they read 6 minutes too short. The demo page named a
+fault from a different starting point than the one measured, and much too early. One missing reading could silence the
+detector for the rest of a run. The operator note could call a sensor "higher" or "lower" when it was at its normal level.
+Detection rates did not change.
+
 ## 1. Detecting a fault
 
 Every detector learns from normal running only. Its alarm level is set on separate normal validation runs so that
@@ -10,18 +16,18 @@ about 1% of normal samples raise an alarm; the false-alarm column checks that on
 
 | Detector | Smoothing (samples, chosen on validation) | Detection rate, 17 visible faults | Seed range | All 20 faults | False alarms (samples) | Confirmed false alarms per day | Typical delay |
 |---|---|---|---|---|---|---|---|
-| PCA | 20 | **85.8%** | one fit (no randomness) | 73.1% | 0.47% | 0.2 | 42 min |
-| Dynamic PCA | 20 | **95.6%** | one fit (no randomness) | 81.5% | 0.93% | 0.4 | 46 min |
-| TCN | 20 | **98.1%** | 97.9% - 98.2% | 83.6% | 0.73% | 0.4 | 21 min |
-| LSTM autoencoder | 20 | **95.8%** | 95.6% - 96.1% | 81.5% | 0.36% | 0.2 | 39 min |
-| Dynamic PCA + TCN | 10 | **97.9%** | 97.7% - 98.0% | 83.4% | 0.82% | 0.5 | 21 min |
+| PCA | 20 | **85.8%** | one fit (no randomness) | 73.1% | 0.47% | 0.2 | 48 min |
+| Dynamic PCA | 20 | **95.6%** | one fit (no randomness) | 81.5% | 0.93% | 0.4 | 52 min |
+| TCN | 20 | **98.1%** | 97.9% - 98.2% | 83.6% | 0.73% | 0.4 | 27 min |
+| LSTM autoencoder | 20 | **95.8%** | 95.6% - 96.1% | 81.5% | 0.36% | 0.2 | 45 min |
+| Dynamic PCA + TCN | 10 | **97.9%** | 97.7% - 98.0% | 83.4% | 0.82% | 0.5 | 27 min |
 
 - Chosen on validation runs: **TCN**.
-- "Typical delay" = median over faults of the median time from fault start to the first 3 alarms in a row.
+- "Typical delay" = median over faults of the median time from fault start to the confirmed alarm (3rd in a row).
+- Lags (or window) and smoothing were each capped at one hour. Together, a score depends on the last
+  30 samples (1.5 hours) for the chosen detector, and at most 49 (2.5 hours) for any of them.
 - Faults 3, 9 and 15 are reported but left out of the main average, as is common for this benchmark: they change the
-  sensors so little that no method here separates them from normal noise (about 1% of their samples are flagged,
-  the same as normal running). As a check, the "3 alarms in a row after hour 8" rule also fires in
-  18 of 50 runs with no fault at all.
+  sensors so little that only 0.3% to 2.5% of their samples are flagged (see below).
 - Dynamic PCA uses 393 components over 20 lagged samples (chosen on validation); plain PCA keeps
   31 of 52 directions (90% of the variance).
 
@@ -68,6 +74,28 @@ up to 5% false alarms, scaled so that 1.0 is perfect.
 
 ![Detection per fault](reports/detection_per_fault.png)
 
+### The three almost invisible faults
+
+Runs (of 50) with a confirmed alarm after hour 8, next to the same rule on runs with no fault at all. p is the chance of
+a difference this large if the fault changed nothing (one-sided Fisher test).
+
+| Detector, seed | No fault | Fault 3 | Fault 9 | Fault 15 |
+|---|---|---|---|---|
+| PCA | 16 | 16 (p = 0.585) | 17 (p = 0.500) | 26 (p = 0.034) |
+| Dynamic PCA | 24 | 26 (p = 0.421) | 26 (p = 0.421) | 33 (p = 0.053) |
+| TCN, seed 0 | 18 | 24 (p = 0.156) | 33 (p = 0.002) | 32 (p = 0.004) |
+| TCN, seed 1 | 21 | 27 (p = 0.158) | 37 (p = 0.001) | 39 (p < 0.001) |
+| TCN, seed 2 | 23 | 28 (p = 0.212) | 41 (p < 0.001) | 38 (p = 0.002) |
+| LSTM autoencoder, seed 0 | 10 | 14 (p = 0.241) | 12 (p = 0.405) | 20 (p = 0.024) |
+| LSTM autoencoder, seed 1 | 7 | 8 (p = 0.500) | 10 (p = 0.298) | 16 (p = 0.028) |
+| LSTM autoencoder, seed 2 | 13 | 14 (p = 0.500) | 18 (p = 0.194) | 20 (p = 0.101) |
+| Dynamic PCA + TCN, seed 0 | 22 | 24 (p = 0.421) | 28 (p = 0.159) | 33 (p = 0.022) |
+| Dynamic PCA + TCN, seed 1 | 24 | 28 (p = 0.274) | 32 (p = 0.079) | 35 (p = 0.021) |
+| Dynamic PCA + TCN, seed 2 | 27 | 28 (p = 0.500) | 33 (p = 0.154) | 35 (p = 0.074) |
+
+So fault 3 cannot be told from normal running. The TCN does pick up faults 9 and 15 more often than chance, but with so
+many alarms on normal runs under this rule, that is not useful detection.
+
 ### Deep models alone (before smoothing)
 
 | Model | Window chosen on validation | Detection rate, 17 faults (3 seeds) | False alarms |
@@ -79,71 +107,87 @@ up to 5% false alarms, scaled so that 1.0 is perfect.
 
 A temporal convolution classifier reads the last 30 samples (90 minutes) and names one of 21 classes
 (normal or fault 1-20). Trained on faulty training runs 1-400, early stopping on runs 401-450, tested on 451-500.
+Faults in the training file start after only one hour, so each run is given real normal readings as history instead of
+a flat padding, and a quarter of the training windows come from the first 2 hours of a fault (both chosen on
+validation runs: they made early names much better).
 
 | Measure (test runs) | Value |
 |---|---|
-| Faulty samples named correctly, 17 visible faults | **97.9%** |
-| Faulty samples named correctly, all 20 faults | 95.4% |
-| Whole runs named correctly by majority vote, 17 faults | 99.9% |
-| Normal samples called normal | 76.9% |
+| Faulty samples named correctly, 17 visible faults | **98.0%** |
+| Faulty samples named correctly, all 20 faults | 95.3% |
+| Whole runs named correctly by majority vote, 17 faults | 100.0% |
+| Normal samples called normal | 76.3% |
 
-The last line is the weak spot: on its own the classifier calls about 23% of normal samples a fault. That is why
+The last line is the weak spot: on its own the classifier calls about 24% of normal samples a fault. That is why
 PlantGuard only asks it "which fault?" after the detector has raised an alarm.
 
 ![Confusion matrix](reports/diagnosis_confusion.png)
 
-### At the moment of the alarm
+### After the alarm: how long to wait before naming the fault
 
-The numbers above score every faulty sample. What the operator actually sees is the name given after the detector's
-alarm is confirmed. Test runs with an alarm, 17 visible faults:
+The numbers above score every faulty sample. What the operator sees is the name given after the detector's alarm is
+confirmed (majority of the windows so far). "Wrong, no warning" uses the warning described in the next part.
 
-| Name given | Correct |
-|---|---|
-| At the alarm (one window) | 78.8% |
-| 15 minutes after the alarm (5 windows, majority) | 81.4% |
-| 1 hour after the alarm (20 windows, majority) | **98.1%** |
+| Time since the alarm | Correct, validation | Correct, test | Wrong, no warning (test) |
+|---|---|---|---|
+| At the alarm (1 window) | 82.4% | 82.2% | 13.5% |
+| 15 minutes (5 windows) | 86.9% | 86.6% | 9.5% |
+| 30 minutes (10 windows) | 91.4% | 92.9% | 3.4% |
+| **1 hour (20 windows), used** | 97.6% | 98.4% | 0.8% |
+
+Early names are often wrong, so the demo page and the operator note wait one hour before they name a fault; until then
+they only show the suspect sensors. After one hour the weakest fault is fault 4 (82% correct).
 
 ### Faults it was never trained on
 
-A real plant will meet faults nobody labelled. If the classifier's average probability for the fault it names, over
-the hour after the alarm, is below 0.65, PlantGuard says "unfamiliar pattern" instead of naming one
-(cut-off chosen on validation runs 401-450 so that 10% of known-fault alarms there get the warning). With the main classifier, 9.9%
-of known-fault test alarms got the warning, and the rest were named correctly 99.6% of the time.
+A real plant will meet faults nobody labelled. PlantGuard says "unfamiliar pattern" instead of naming a fault when
+either of two checks looks strange: the hour after the alarm is far from the alarms of known faults in the training runs
+(sensor means and spreads, whitened, mean distance to the 5 nearest), or the classifier is unsure of its name. Both
+cut-offs are equally strict, chosen on validation runs 401-450 so that together they warn on 10% of known-fault alarms
+there. On the test runs, 6.5% of known-fault alarms got the
+warning, and the rest were named correctly 99.1% of the time.
+
+That average hides a concentration. Share of alarms with the warning: fault 4 40%, fault 1 22%, fault 12 8%, fault 8 8%, fault 19 6%, fault 16 6%;
+at most 5% for every other fault.
 
 To test it, the 17 visible faults were split into 4 groups and a classifier was trained without each group (same
-settings, cut-off chosen again on validation runs). On the test runs:
+settings, known alarms and cut-offs chosen again without that group). Each check alone is shown for comparison; the
+first version used only the classifier's confidence. On the test runs:
 
-| Left out | Alarms on left-out faults that got the warning | Known-fault alarms that got the warning |
-|---|---|---|
-| faults 1, 5, 10, 16, 20 | 28.8% | 9.8% |
-| faults 2, 6, 11, 17 | 30.5% | 9.4% |
-| faults 4, 7, 12, 18 | 63.0% | 8.9% |
-| faults 8, 13, 14, 19 | 62.0% | 8.9% |
-| **All groups** | **45.1%** | 9.3% |
+| Left out | Never-seen alarms warned (both checks) | Distance alone | Classifier alone (first version) | Known alarms warned (both checks) |
+|---|---|---|---|---|
+| faults 1, 5, 10, 16, 20 | 49.6% | 52.8% | 35.2% | 8.0% |
+| faults 2, 6, 11, 17 | 92.5% | 86.5% | 64.5% | 7.7% |
+| faults 4, 7, 12, 18 | 80.5% | 83.5% | 71.0% | 7.7% |
+| faults 8, 13, 14, 19 | 87.5% | 75.0% | 72.5% | 6.5% |
+| **All groups** | **75.9%** | 73.2% | 59.3% | 7.5% |
+| All groups, validation (used for the choice) | 76.8% | 73.9% | 61.8% | 9.9% |
 
-So in 54.9% of alarms on a never-seen fault, PlantGuard still names a known fault without warning.
+So in 24.1% of alarms on a never-seen fault, PlantGuard still names a known fault without warning
+(classifier alone: 40.7%). Using both was chosen on validation runs only, but after the distance check alone had
+been scored once on the test runs.
 The detector itself does not need labels, so it still raises the alarm for these faults.
 
 ## 3. Where to look first (root cause)
 
 The alarm comes from the detector above. To rank suspect sensors, PlantGuard can use the per-sensor surprise of the
 TCN or of dynamic PCA, and either take the sensors that deviate most ("largest") or the ones that left their normal
-band first ("first to move"). The pair was chosen on validation runs: **dynamic PCA, largest deviation**.
+band first ("first to move", looking back at most 2 hours from the alarm). The pair was chosen on validation runs: **dynamic PCA, largest deviation**.
 
 For the 7 faults whose description names one plant area, a run counts as a hit when one of the top 3 suspect
 sensors is in that area. Chance (3 random sensors) is shown for comparison. Test runs:
 
 | Fault | Area | Chance | TCN, largest | TCN, first to move | Dynamic PCA, largest | Dynamic PCA, first to move |
 |---|---|---|---|---|---|---|
-| 1 A/C feed ratio in stream 4 (B composition constant) | feed A+C | 11% | 0% | 0% | 0% | 0% |
-| 4 Reactor cooling water inlet temperature | reactor cooling | 11% | 100% | 100% | 100% | 100% |
-| 5 Condenser cooling water inlet temperature | condenser cooling | 11% | 100% | 100% | 100% | 80% |
-| 6 A feed loss (stream 1) | feed A | 11% | 100% | 100% | 100% | 100% |
-| 7 C header pressure loss, less A+C feed available (stream 4) | feed A+C | 11% | 0% | 0% | 100% | 100% |
-| 11 Reactor cooling water inlet temperature | reactor cooling | 11% | 100% | 100% | 100% | 98% |
-| 14 Reactor cooling water valve | reactor cooling | 11% | 100% | 100% | 100% | 100% |
-| **Mean (test)** | | 11% | 71% | 71% | 86% | 83% |
-| Mean (validation, used for the choice) | | | 71% | 71% | 86% | 81% |
+| 1 A/C feed ratio in stream 4 (B composition constant) | feed A+C | 11% | 0% | 0% | 0% | 6% |
+| 4 Reactor cooling water inlet temperature | reactor cooling | 11% | 100% | 100% | 100% | 92% |
+| 5 Condenser cooling water inlet temperature | condenser cooling | 11% | 100% | 100% | 100% | 64% |
+| 6 A feed loss (stream 1) | feed A | 11% | 100% | 100% | 100% | 88% |
+| 7 C header pressure loss, less A+C feed available (stream 4) | feed A+C | 11% | 0% | 0% | 100% | 92% |
+| 11 Reactor cooling water inlet temperature | reactor cooling | 11% | 100% | 100% | 100% | 86% |
+| 14 Reactor cooling water valve | reactor cooling | 11% | 100% | 100% | 100% | 90% |
+| **Mean (test)** | | 11% | 71% | 71% | 86% | 74% |
+| Mean (validation, used for the choice) | | | 71% | 71% | 86% | 68% |
 
 The "expected area" comes from the fault's own description (Downs and Vogel 1993), not from labelled data, so this is a
 sanity score, not a full root-cause benchmark. The remaining 13 faults have no single expected area and are not scored.
@@ -153,16 +197,17 @@ operator to the wrong area.
 
 ## 4. Operator note
 
-For 60 alarms (3 test runs of each fault), the code collected the facts from the hour after the alarm and the local model
-`qwen3:4b-instruct-2507-q4_K_M` (Ollama, free) wrote the note. Each note was checked: every number must be in the facts and
-no other sensor may be named.
+Code writes the note from the hour after the alarm; nothing in it is generated freely. For 60 alarms (3 test runs of
+each fault; 0 runs had no alarm) the notes name 180 suspect sensors: 90 are clearly higher or lower than normal, 15 swing
+more than normal, and 75 sit near their usual level but stop moving with the other sensors as usual. The first version
+called every one of them higher or lower. Three of the notes:
 
-| Outcome | Notes |
-|---|---|
-| Model note passed the check and was used | 55 |
-| Model note failed the check, template used instead | 5 |
-| Runs without an alarm (no note) | 0 |
-| Problems in the notes finally shown | **0** |
+- True fault 4, run 451: *Alarm at 08:09. Best match, not a certainty: reactor cooling water inlet temperature (85% of recent windows agree). Check first: Reactor cooling water flow valve is higher than normal (45.02 vs 41.1 %); Reactor temperature is near its usual level (120.16 deg C) but does not move with the other sensors as usual; Reactor cooling water outlet temperature is near its usual level (94.6 deg C) but does not move with the other sensors as usual. Start with the reactor cooling area.*
+- True fault 14, run 451: *Alarm at 08:12. Best match, not a certainty: reactor cooling water valve (100% of recent windows agree). Check first: Reactor cooling water outlet temperature swings more than normal around its usual level (94.6 deg C); Reactor cooling water flow valve swings more than normal around its usual level (41.1 %); Condenser cooling water outlet temperature is near its usual level (77.26 deg C) but does not move with the other sensors as usual. Start with the reactor cooling area.*
+- True fault 17, run 451: *Alarm at 10:54. Best match, not a certainty: the pattern of simulated fault 17, whose cause was never published (100% of recent windows agree). Check first: Reactor cooling water outlet temperature is lower than normal (93.2 vs 94.6 deg C); D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual. Start with the reactor cooling area.*
+
+The first version let a small local language model word the note. The review found that its check let wrong statements
+through. With the facts locked in code the model could only repeat one fixed sentence, so it was removed.
 
 ## 5. Published results, for context only
 

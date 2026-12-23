@@ -20,7 +20,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 6.0,
+        "median_delay_min": 12.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "2": {
@@ -31,7 +31,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 30.0,
+        "median_delay_min": 36.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "3": {
@@ -42,7 +42,7 @@
         ],
         "runs_detected": 5,
         "runs": 50,
-        "median_delay_min": 1545.0,
+        "median_delay_min": 1551.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "4": {
@@ -53,7 +53,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 0.0,
+        "median_delay_min": 6.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "5": {
@@ -64,7 +64,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 0.0,
+        "median_delay_min": 6.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "6": {
@@ -75,7 +75,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 0.0,
+        "median_delay_min": 6.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "7": {
@@ -86,7 +86,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 0.0,
+        "median_delay_min": 6.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "8": {
@@ -97,7 +97,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 54.0,
+        "median_delay_min": 60.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "9": {
@@ -108,7 +108,7 @@
         ],
         "runs_detected": 6,
         "runs": 50,
-        "median_delay_min": 1605.0,
+        "median_delay_min": 1611.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "10": {
@@ -119,7 +119,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 187.5,
+        "median_delay_min": 193.5,
         "pre_fault_alarm_rate": 0.00575
       },
       "11": {
@@ -130,7 +130,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 27.0,
+        "median_delay_min": 33.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "12": {
@@ -141,7 +141,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 21.0,
+        "median_delay_min": 27.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "13": {
@@ -152,7 +152,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 129.0,
+        "median_delay_min": 135.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "14": {
@@ -163,7 +163,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 0.0,
+        "median_delay_min": 6.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "15": {
@@ -174,7 +174,7 @@
         ],
         "runs_detected": 6,
         "runs": 50,
-        "median_delay_min": 1605.0,
+        "median_delay_min": 1611.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "16": {
@@ -185,7 +185,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 121.5,
+        "median_delay_min": 127.5,
         "pre_fault_alarm_rate": 0.00575
       },
       "17": {
@@ -196,7 +196,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 79.5,
+        "median_delay_min": 85.5,
         "pre_fault_alarm_rate": 0.00575
       },
       "18": {
@@ -207,7 +207,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 136.5,
+        "median_delay_min": 142.5,
         "pre_fault_alarm_rate": 0.00575
       },
       "19": {
@@ -218,7 +218,7 @@
         ],
         "runs_detected": 47,
         "runs": 50,
-        "median_delay_min": 435.0,
+        "median_delay_min": 441.0,
         "pre_fault_alarm_rate": 0.00575
       },
       "20": {
@@ -229,7 +229,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 132.0,
+        "median_delay_min": 138.0,
         "pre_fault_alarm_rate": 0.00575
       }
     },
@@ -237,7 +237,7 @@
       "mean_detection_rate_17_faults": 0.762439705882353,
       "mean_detection_rate_all_20": 0.64958625,
       "false_alarm_rate": 0.008687499999999999,
-      "median_of_median_delays_min": 30.0
+      "median_of_median_delays_min": 36.0
     },
     "seconds": 2.6,
     "components": 31
@@ -263,7 +263,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 9.0,
+        "median_delay_min": 15.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "2": {
@@ -274,7 +274,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 39.0,
+        "median_delay_min": 45.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "3": {
@@ -285,7 +285,7 @@
         ],
         "runs_detected": 27,
         "runs": 50,
-        "median_delay_min": 1017.0,
+        "median_delay_min": 1023.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "4": {
@@ -296,7 +296,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 0.0,
+        "median_delay_min": 6.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "5": {
@@ -307,7 +307,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 3.0,
+        "median_delay_min": 9.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "6": {
@@ -318,7 +318,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 0.0,
+        "median_delay_min": 6.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "7": {
@@ -329,7 +329,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 0.0,
+        "median_delay_min": 6.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "8": {
@@ -340,7 +340,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 48.0,
+        "median_delay_min": 54.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "9": {
@@ -351,7 +351,7 @@
         ],
         "runs_detected": 29,
         "runs": 50,
-        "median_delay_min": 876.0,
+        "median_delay_min": 882.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "10": {
@@ -362,7 +362,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 115.5,
+        "median_delay_min": 121.5,
         "pre_fault_alarm_rate": 0.01125
       },
       "11": {
@@ -373,7 +373,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 18.0,
+        "median_delay_min": 24.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "12": {
@@ -384,7 +384,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 24.0,
+        "median_delay_min": 30.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "13": {
@@ -395,7 +395,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 120.0,
+        "median_delay_min": 126.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "14": {
@@ -406,7 +406,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 3.0,
+        "median_delay_min": 9.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "15": {
@@ -417,7 +417,7 @@
         ],
         "runs_detected": 30,
         "runs": 50,
-        "median_delay_min": 657.0,
+        "median_delay_min": 663.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "16": {
@@ -428,7 +428,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 54.0,
+        "median_delay_min": 60.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "17": {
@@ -439,7 +439,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 79.5,
+        "median_delay_min": 85.5,
         "pre_fault_alarm_rate": 0.01125
       },
       "18": {
@@ -450,7 +450,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 132.0,
+        "median_delay_min": 138.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "19": {
@@ -461,7 +461,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 27.0,
+        "median_delay_min": 33.0,
         "pre_fault_alarm_rate": 0.01125
       },
       "20": {
@@ -472,7 +472,7 @@
         ],
         "runs_detected": 50,
         "runs": 50,
-        "median_delay_min": 127.5,
+        "median_delay_min": 133.5,
         "pre_fault_alarm_rate": 0.01125
       }
     },
@@ -480,7 +480,7 @@
       "mean_detection_rate_17_faults": 0.9383558823529413,
       "mean_detection_rate_all_20": 0.7992950000000001,
       "false_alarm_rate": 0.009333333333333334,
-      "median_of_median_delays_min": 27.0
+      "median_of_median_delays_min": 33.0
     },
     "seconds": 37.9,
     "components": 393,
@@ -494,5 +494,6 @@
       "15": 0.9120911764705882,
       "20": 0.9388308823529412
     }
-  }
+  },
+  "delays_end_at_confirmed_alarm": true
 }

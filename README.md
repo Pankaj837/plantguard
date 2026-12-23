@@ -13,17 +13,16 @@ operator.** Built and measured on the Tennessee Eastman process, the standard pu
 |---|---|
 | Fault detection (17 visible faults, about 1% false alarms) | **98.1%** of faulty samples flagged (TCN) |
 | Plain PCA, same rules | 85.8% |
-| Typical time to a confirmed alarm | 21 min |
+| Typical time to a confirmed alarm | 27 min |
 | Confirmed false alarms on normal running | 0.4 per day |
-| Naming the fault (17 faults), one hour after the alarm | 98.1% of alarms |
-| Fault type never seen in training | flagged "unfamiliar" in 45% of alarms (9% of known-fault alarms flagged) |
+| Naming the fault (17 faults), one hour after the alarm | 98.4% of alarms |
+| Fault type never seen in training | flagged "unfamiliar" in 76% of alarms (7% of known-fault alarms flagged) |
 | Right plant area in the top 3 suspects | 86% (chance 11%) |
-| Operator notes with a wrong number or sensor | 0 of 60 |
 <!-- numbers:end -->
 
 Full tables, per-fault numbers, seed ranges and charts: [RESULTS.md](RESULTS.md).
 
-![Demo: fault 4 replayed, alarm 3 minutes after the fault starts, reactor cooling sensors suggested first](assets/demo.jpg)
+![Demo: fault 4 replayed, alarm confirmed 9 minutes after the fault starts, reactor cooling suggested first](assets/demo.jpg)
 
 ## What it does
 
@@ -36,26 +35,30 @@ sensors (52, every 3 min)
    │                                                                   │
    ├─► root cause ── which sensors moved most / first? ◄───────────────┤
    │                                                                   ▼
-   └─► operator note ── facts computed in code, worded by a local model, every number checked ──► demo page
+   └─► operator note ── written by code from the measured facts ──► demo page
 ```
 
 1. **Detect.** Classical PCA and dynamic PCA (T² and SPE), a temporal convolution network that predicts the next
    reading, and an LSTM autoencoder. All learn from normal operation only; all get the same alarm rule.
 2. **Diagnose.** A temporal convolution classifier names the most likely of the 20 faults from the last 90 minutes,
-   or says "unfamiliar pattern" when no known fault fits; tested on faults left out of its training.
+   or says "unfamiliar pattern" when the hour after the alarm looks unlike every known fault or the classifier is
+   unsure; tested on faults left out of its training. It waits one hour after the alarm, because earlier names are
+   often wrong (measured in RESULTS.md).
 3. **Root cause.** Ranks sensors by their share of the surprise, or by which one left its normal band first, and
    reports the plant area to check. Which model supplies the surprise, and which ranking, is chosen on validation runs.
-4. **Explain.** A small model running on the laptop (Ollama, free) writes a 3-4 sentence note from facts computed in
-   code. Any number or sensor name that is not in the facts sends the note back to a fixed template.
-5. **Demo.** A Streamlit page replays a test run as if it were live.
+4. **Explain.** Code writes a short note from the measured facts: when, best matching fault or "no known fault", what
+   the top three sensors do, and where to start. A language model was tried for the wording and removed: free to word the
+   facts it could get them wrong, and with the facts locked it added nothing.
+5. **Demo.** A Streamlit page replays a test run as if it were live. A missing or impossible reading is replaced by the
+   sensor's last good value and shown as a sensor fault; an alarm that goes quiet for an hour is cleared.
 
 ## How it is kept honest
 
 - **Split by simulation run**, never by row: runs 1-400 train, 401-450 validation, 451-500 test.
 - **Alarm level set on normal validation runs** (1% false alarms), frozen before any test run is scored.
 - **Every choice** (lags, window, smoothing, which model, which root-cause ranking) made on validation runs only.
-- **Look-back capped at one hour** (20 samples) for lags and smoothing, fixed before any result, so a better score
-  cannot come from simply waiting longer. Delay and false alarms per day are reported next to every detection rate.
+- **Look-back capped** at one hour (20 samples) each for lags and smoothing, fixed before any result, so a better score
+  cannot come from simply waiting longer; the two together are stated in RESULTS.md. Delay and false alarms per day are reported next to every detection rate.
 - **Three training seeds** for every deep model; the range is reported, not just the best.
 - Faults 3, 9 and 15 are reported but kept out of the main average (they barely change the sensors), and the
   false-alarm check for the "3 in a row" rule is reported next to them.
@@ -63,17 +66,17 @@ sensors (52, every 3 min)
 
 ## Limits
 
-- **Simulation only.** One simulated plant with 20 known fault types; real plants have sensor drift, missing data,
+- **Simulation only.** One simulated plant with 20 known fault types; real plants have sensor drift, long sensor outages,
   maintenance and faults nobody has labelled. Nothing here has been tried on a real plant.
 - **Diagnosis needs labelled faults.** The classifier only knows the faults it was trained on, and on its own it
-  calls about a quarter of normal samples a fault, so it is used only after an alarm. For a fault type it never saw,
-  the "unfamiliar pattern" warning fires in under half of the alarms (RESULTS.md); the rest get a wrong name.
+  calls many normal samples a fault, so it is used only after an alarm. For a fault type it never saw, the "unfamiliar
+  pattern" warning does not always fire (RESULTS.md); those alarms get a wrong name.
 - **Root cause is a sanity score.** It is scored on 7 faults against the area named in the fault description, and
   fault 1 is missed by every method.
 - **Smoothing trades speed for fewer misses.** Averaging the last hour adds delay; the delay is reported for every
   detector.
-- **Operator notes are checked for facts, not for judgement.** The check catches wrong numbers and sensor names; it
-  cannot tell whether the advice is wise.
+- **Operator notes carry facts, not judgement.** The facts match the sensors; nothing checks
+  whether the first place to look is the wise one.
 
 ## Run it
 

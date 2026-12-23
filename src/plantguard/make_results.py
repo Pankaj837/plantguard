@@ -10,6 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from scipy.stats import fisher_exact  # noqa: E402
 
 from src.plantguard.evaluate import REPORTS, ROOT, load  # noqa: E402
 from src.plantguard.tep import FAULTS, HARD_FAULTS  # noqa: E402
@@ -96,25 +97,59 @@ def diagnosis_chart(d):
     plt.close(fig)
 
 
+def hard_faults_table(c):
+    """Faults 3, 9, 15: runs with a confirmed alarm against the same rule on runs with no fault (all seeds)."""
+    lines = ["| Detector, seed | No fault | Fault 3 | Fault 9 | Fault 15 |", "|---|---|---|---|---|"]
+    for name, d in c["detectors"].items():
+        for seed, t in enumerate(d["test_by_seed"]):
+            none = t["normal"]["runs_with_3_in_a_row_after_hour_8"]
+            cells = []
+            for f in sorted(HARD_FAULTS):              # a set: its own order is 9, 3, 15
+                n = t["faults"][str(f)]["runs_detected"]
+                p = fisher_exact([[n, 50 - n], [none, 50 - none]], "greater")[1]
+                cells.append(f"{n} (p = {p:.3f})" if p >= 0.001 else f"{n} (p < 0.001)")
+            lines.append(f"| {name}{f', seed {seed}' if len(d['test_by_seed']) > 1 else ''} | {none} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def waiting_table(e2e):
+    words = {"at_alarm": "At the alarm (1 window)", "after_15_min": "15 minutes (5 windows)",
+             "after_30_min": "30 minutes (10 windows)", "after_1_hour": "**1 hour (20 windows), used**"}
+    return "\n".join(f"| {words[k]} | {pct(e2e['named_correctly_validation'][k]['mean_17_faults'])} | {pct(v['mean_17_faults'])} | "
+                     f"{pct(v['wrong_without_warning'])} |" for k, v in e2e["named_correctly"].items())
+
+
 def build():
     """(RESULTS.md text, README numbers block), from reports/*.json only."""
     c, rows = headline()
     b, deep, dia, rc, notes = load("baselines"), load("deep"), load("diagnosis"), load("rootcause"), load("notes")
     e2e, cur = load("endtoend"), load("curves")
-    nc, warn, uns = e2e["named_correctly"], e2e["warning"], e2e["unseen_faults"]
+    nc, warn, uns_all = e2e["named_correctly"], e2e["warning"], e2e["unseen_faults"]
+    uns, old, uns_v = uns_all["both"], uns_all["classifier confidence"], uns_all["validation"]
     best = next(r for r in rows if r["name"] == c["best_on_validation"])
-    normal_runs_alarm = c["detectors"][best["name"]]["test_by_seed"][0]["normal"]["runs_with_3_in_a_row_after_hour_8"]
+    longest = max(d["memory_samples"] for d in c["detectors"].values())
+    hard = [t["faults"][str(f)]["detection_rate"] for d in c["detectors"].values() for t in d["test_by_seed"] for f in HARD_FAULTS]
+    warned = sorted(((v, int(f)) for f, v in warn["warned_per_fault"].items()), reverse=True)
+    often = [(f, v) for v, f in warned if v > 0.05]
+    worst_name = min(nc["after_1_hour"]["per_fault"].items(), key=lambda fv: fv[1])
     ch = rc["chosen_on_validation"]
     rc_t, rc_v = rc["test"], rc["validation"]
     rc_best = rc_t[ch["ranker"]]
     rc_headline = rc_best[f"mean_hit_rate_{ch['method']}"]
     method_words = {"largest": "largest deviation", "first_moved": "first to move"}
-    counts = notes["counts"]
+    moves = {k: notes["suspects_by_behaviour"].get(k, 0) for k in ("higher", "lower", "swinging", "out of step")}
+    samples = [next(n for n in notes["notes"] if n["fault"] == f) for f in (4, 14, 17)]
 
     results = f"""# PlantGuard - results
 
 All numbers come from `reports/*.json` and were produced by the code in this repository on the held-out test runs
 (simulation runs 451-500), which were not used for any choice. Data: Tennessee Eastman simulation (Rieth et al. 2017).
+
+**Correction (20 December 2026).** A review of the first version found mistakes that are fixed here. Delays were counted
+to the first of the 3 alarms in a row instead of the third, so they read 6 minutes too short. The demo page named a
+fault from a different starting point than the one measured, and much too early. One missing reading could silence the
+detector for the rest of a run. The operator note could call a sensor "higher" or "lower" when it was at its normal level.
+Detection rates did not change.
 
 ## 1. Detecting a fault
 
@@ -124,11 +159,11 @@ about 1% of normal samples raise an alarm; the false-alarm column checks that on
 {detection_table(rows)}
 
 - Chosen on validation runs: **{c['best_on_validation']}**.
-- "Typical delay" = median over faults of the median time from fault start to the first 3 alarms in a row.
+- "Typical delay" = median over faults of the median time from fault start to the confirmed alarm (3rd in a row).
+- Lags (or window) and smoothing were each capped at one hour. Together, a score depends on the last
+  {c['detectors'][best['name']]['memory_samples']} samples ({3 * c['detectors'][best['name']]['memory_samples'] / 60:.1f} hours) for the chosen detector, and at most {longest} ({3 * longest / 60:.1f} hours) for any of them.
 - Faults 3, 9 and 15 are reported but left out of the main average, as is common for this benchmark: they change the
-  sensors so little that no method here separates them from normal noise (about 1% of their samples are flagged,
-  the same as normal running). As a check, the "3 alarms in a row after hour 8" rule also fires in
-  {normal_runs_alarm} of 50 runs with no fault at all.
+  sensors so little that only {pct(min(hard))} to {pct(max(hard))} of their samples are flagged (see below).
 - Dynamic PCA uses {b['dpca']['components']} components over {[int(k) for k, v in b['dpca']['lags_chosen_on_validation'].items() if v == max(b['dpca']['lags_chosen_on_validation'].values())][0]} lagged samples (chosen on validation); plain PCA keeps
   {b['pca']['components']} of 52 directions (90% of the variance).
 
@@ -153,6 +188,16 @@ up to 5% false alarms, scaled so that 1.0 is perfect.
 
 ![Detection per fault](reports/detection_per_fault.png)
 
+### The three almost invisible faults
+
+Runs (of 50) with a confirmed alarm after hour 8, next to the same rule on runs with no fault at all. p is the chance of
+a difference this large if the fault changed nothing (one-sided Fisher test).
+
+{hard_faults_table(c)}
+
+So fault 3 cannot be told from normal running. The TCN does pick up faults 9 and 15 more often than chance, but with so
+many alarms on normal runs under this rule, that is not useful detection.
+
 ### Deep models alone (before smoothing)
 
 | Model | Window chosen on validation | Detection rate, 17 faults (3 seeds) | False alarms |
@@ -167,6 +212,9 @@ up to 5% false alarms, scaled so that 1.0 is perfect.
 
 A temporal convolution classifier reads the last {dia['window_samples']} samples (90 minutes) and names one of 21 classes
 (normal or fault 1-20). Trained on faulty training runs 1-400, early stopping on runs 401-450, tested on 451-500.
+Faults in the training file start after only one hour, so each run is given real normal readings as history instead of
+a flat padding, and a quarter of the training windows come from the first 2 hours of a fault (both chosen on
+validation runs: they made early names much better).
 
 | Measure (test runs) | Value |
 |---|---|
@@ -180,41 +228,53 @@ PlantGuard only asks it "which fault?" after the detector has raised an alarm.
 
 ![Confusion matrix](reports/diagnosis_confusion.png)
 
-### At the moment of the alarm
+### After the alarm: how long to wait before naming the fault
 
-The numbers above score every faulty sample. What the operator actually sees is the name given after the detector's
-alarm is confirmed. Test runs with an alarm, 17 visible faults:
+The numbers above score every faulty sample. What the operator sees is the name given after the detector's alarm is
+confirmed (majority of the windows so far). "Wrong, no warning" uses the warning described in the next part.
 
-| Name given | Correct |
-|---|---|
-| At the alarm (one window) | {pct(nc['at_alarm']['mean_17_faults'])} |
-| 15 minutes after the alarm (5 windows, majority) | {pct(nc['after_15_min']['mean_17_faults'])} |
-| 1 hour after the alarm (20 windows, majority) | **{pct(nc['after_1_hour']['mean_17_faults'])}** |
+| Time since the alarm | Correct, validation | Correct, test | Wrong, no warning (test) |
+|---|---|---|---|
+{waiting_table(e2e)}
+
+Early names are often wrong, so the demo page and the operator note wait one hour before they name a fault; until then
+they only show the suspect sensors. After one hour the weakest fault is fault {worst_name[0]} ({pct(worst_name[1], 0)} correct).
 
 ### Faults it was never trained on
 
-A real plant will meet faults nobody labelled. If the classifier's average probability for the fault it names, over
-the hour after the alarm, is below {warn['cutoff_probability_chosen_on_validation']:.2f}, PlantGuard says "unfamiliar pattern" instead of naming one
-(cut-off chosen on validation runs 401-450 so that 10% of known-fault alarms there get the warning). With the main classifier, {pct(warn['known_fault_alarms_warned'])}
-of known-fault test alarms got the warning, and the rest were named correctly {pct(warn['named_correctly_when_not_warned'])} of the time.
+A real plant will meet faults nobody labelled. PlantGuard says "unfamiliar pattern" instead of naming a fault when
+either of two checks looks strange: the hour after the alarm is far from the alarms of known faults in the training runs
+(sensor means and spreads, whitened, mean distance to the 5 nearest), or the classifier is unsure of its name. Both
+cut-offs are equally strict, chosen on validation runs 401-450 so that together they warn on 10% of known-fault alarms
+there. On the test runs, {pct(warn['known_fault_alarms_warned'])} of known-fault alarms got the
+warning, and the rest were named correctly {pct(warn['named_correctly_when_not_warned'])} of the time.
+
+That average hides a concentration. Share of alarms with the warning: {', '.join(f"fault {f} {pct(v, 0)}" for f, v in often)};
+at most 5% for every other fault.
 
 To test it, the 17 visible faults were split into 4 groups and a classifier was trained without each group (same
-settings, cut-off chosen again on validation runs). On the test runs:
+settings, known alarms and cut-offs chosen again without that group). Each check alone is shown for comparison; the
+first version used only the classifier's confidence. On the test runs:
 
-| Left out | Alarms on left-out faults that got the warning | Known-fault alarms that got the warning |
-|---|---|---|
-""" + "\n".join(f"| faults {', '.join(map(str, g['left_out']))} | {pct(g['left_out_alarms_warned'])} | {pct(g['known_alarms_warned'])} |"
-                 for g in uns["groups"]) + f"""
-| **All groups** | **{pct(uns['left_out_alarms_warned'])}** | {pct(uns['known_alarms_warned'])} |
+| Left out | Never-seen alarms warned (both checks) | Distance alone | Classifier alone (first version) | Known alarms warned (both checks) |
+|---|---|---|---|---|
+""" + "\n".join(f"| faults {', '.join(map(str, g['left_out']))} | {pct(g['both']['left_out_alarms_warned'])} | "
+                 f"{pct(g['familiarity']['left_out_alarms_warned'])} | {pct(g['classifier confidence']['left_out_alarms_warned'])} | "
+                 f"{pct(g['both']['known_alarms_warned'])} |"
+                 for g in uns_all["groups"]) + f"""
+| **All groups** | **{pct(uns['left_out_alarms_warned'])}** | {pct(uns_all['familiarity']['left_out_alarms_warned'])} | {pct(old['left_out_alarms_warned'])} | {pct(uns['known_alarms_warned'])} |
+| All groups, validation (used for the choice) | {pct(uns_v['both']['left_out_alarms_warned'])} | {pct(uns_v['familiarity']['left_out_alarms_warned'])} | {pct(uns_v['classifier confidence']['left_out_alarms_warned'])} | {pct(uns_v['both']['known_alarms_warned'])} |
 
-So in {pct(uns['left_out_alarms_named_wrongly_without_warning'])} of alarms on a never-seen fault, PlantGuard still names a known fault without warning.
+So in {pct(uns['left_out_alarms_named_wrongly_without_warning'])} of alarms on a never-seen fault, PlantGuard still names a known fault without warning
+(classifier alone: {pct(old['left_out_alarms_named_wrongly_without_warning'])}). Using both was chosen on validation runs only, but after the distance check alone had
+been scored once on the test runs.
 The detector itself does not need labels, so it still raises the alarm for these faults.
 
 ## 3. Where to look first (root cause)
 
 The alarm comes from the detector above. To rank suspect sensors, PlantGuard can use the per-sensor surprise of the
 TCN or of dynamic PCA, and either take the sensors that deviate most ("largest") or the ones that left their normal
-band first ("first to move"). The pair was chosen on validation runs: **{ch['ranker']}, {method_words[ch['method']]}**.
+band first ("first to move", looking back at most 2 hours from the alarm). The pair was chosen on validation runs: **{ch['ranker']}, {method_words[ch['method']]}**.
 
 For the {len(rc_best['faults'])} faults whose description names one plant area, a run counts as a hit when one of the top 3 suspect
 sensors is in that area. Chance (3 random sensors) is shown for comparison. Test runs:
@@ -236,16 +296,15 @@ operator to the wrong area.
 
 ## 4. Operator note
 
-For {sum(counts[k] for k in ('model', 'template'))} alarms (3 test runs of each fault), the code collected the facts from the hour after the alarm and the local model
-`{notes['model']}` (Ollama, free) wrote the note. Each note was checked: every number must be in the facts and
-no other sensor may be named.
+Code writes the note from the hour after the alarm; nothing in it is generated freely. For {len(notes['notes'])} alarms (3 test runs of
+each fault; {notes['no_alarm']} runs had no alarm) the notes name {sum(moves.values())} suspect sensors: {moves['higher'] + moves['lower']} are clearly higher or lower than normal, {moves['swinging']} swing
+more than normal, and {moves['out of step']} sit near their usual level but stop moving with the other sensors as usual. The first version
+called every one of them higher or lower. Three of the notes:
 
-| Outcome | Notes |
-|---|---|
-| Model note passed the check and was used | {counts['model']} |
-| Model note failed the check, template used instead | {counts['template']} |
-| Runs without an alarm (no note) | {counts['no_alarm']} |
-| Problems in the notes finally shown | **{counts['final_note_problems']}** |
+{chr(10).join(f"- True fault {n['fault']}, run {n['run']}: *{n['note']}*" for n in samples)}
+
+The first version let a small local language model word the note. The review found that its check let wrong statements
+through. With the facts locked in code the model could only repeat one fixed sentence, so it was removed.
 
 ## 5. Published results, for context only
 
@@ -272,7 +331,6 @@ For a closer comparison with the first row, our detectors at 2% and 5% false ala
              f"| Naming the fault (17 faults), one hour after the alarm | {pct(nc['after_1_hour']['mean_17_faults'])} of alarms |\n"
              f"| Fault type never seen in training | flagged \"unfamiliar\" in {pct(uns['left_out_alarms_warned'], 0)} of alarms ({pct(uns['known_alarms_warned'], 0)} of known-fault alarms flagged) |\n"
              f"| Right plant area in the top 3 suspects | {pct(rc_headline, 0)} (chance {pct(rc_best['mean_chance_top3'], 0)}) |\n"
-             f"| Operator notes with a wrong number or sensor | {counts['final_note_problems']} of {counts['model'] + counts['template']} |\n"
              f"<!-- numbers:end -->")
     return results, block
 

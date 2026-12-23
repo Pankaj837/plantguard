@@ -25,3 +25,13 @@ def test_choices_were_made_on_validation():
     v = rc["validation"]
     assert v[ch["ranker"]][f"mean_hit_rate_{ch['method']}"] == max(
         v[r][f"mean_hit_rate_{m}"] for r in v for m in ("largest", "first_moved"))
+
+
+def test_hard_fault_table_columns_match_their_headers():
+    from src.plantguard.evaluate import load
+    from src.plantguard.make_results import hard_faults_table
+    c = load("compare")
+    pca = c["detectors"]["PCA"]["test_by_seed"][0]["faults"]
+    lines = hard_faults_table(c).splitlines()
+    assert lines[0].endswith("| Fault 3 | Fault 9 | Fault 15 |")
+    assert [int(x.split("(")[0]) for x in lines[2].split("|")[3:6]] == [pca[f]["runs_detected"] for f in ("3", "9", "15")]

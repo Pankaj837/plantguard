@@ -128,6 +128,21 @@ def runs(name: str, fault: int, run_ids) -> np.ndarray:
     return out
 
 
+def fill_bad(runs_: np.ndarray, normal: np.ndarray):
+    """(readings with every bad one replaced, mask of the bad ones). A reading is bad when it is missing, infinite or
+    larger than a million (every sensor here stays far below that). It is replaced by the sensor's last good value, or
+    by its `normal` value when there is none yet. Works on (T, 52) and (R, T, 52)."""
+    x = np.asarray(runs_)
+    with np.errstate(invalid="ignore"):
+        bad = ~(np.abs(x) < 1e6)
+    if not bad.any():
+        return x, bad
+    t = np.arange(x.shape[-2])[:, None]
+    last = np.maximum.accumulate(np.where(bad, -1, t), axis=-2)                    # -1: no good value so far
+    filled = np.take_along_axis(x, np.maximum(last, 0), axis=-2)
+    return np.where(last < 0, np.asarray(normal)[:N_SENSORS], filled).astype(x.dtype), bad
+
+
 def labels(kind: str) -> np.ndarray:
     """True where the fault is active, for one run of the given kind."""
     t = np.arange(1, RUN_LENGTH[kind] + 1)
