@@ -91,7 +91,7 @@ not the best two. The models run on them live, and a test checks that the answer
 
 ```bash
 pip install -r demo/requirements.txt          # Python 3.12
-streamlit run demo/streamlit_app.py
+streamlit run demo/streamlit_app.py --server.address 127.0.0.1
 ```
 
 Press "Replay from hour 7" and watch the alarm come up, or break a sensor and see what the note says.

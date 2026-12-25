@@ -53,3 +53,13 @@ def test_bundle_gives_the_same_answers_as_the_full_models(small):
             assert a == b, (f, r)
             named += b[1] is not None
     assert named > 30
+
+
+def test_hosted_demo_accepts_visitors():
+    """The full app listens on this computer only; the demo's own config must open it up, or a hosting site shows nothing."""
+    import tomllib
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    address = [tomllib.loads((root / p / ".streamlit/config.toml").read_text())["server"]["address"] for p in ("", "demo")]
+    assert address == ["127.0.0.1", "0.0.0.0"]

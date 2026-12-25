@@ -1,0 +1,3 @@
+# The hosted demo must accept visitors; the full app's config (repo root) stays on this computer only.
+[server]
+address = "0.0.0.0"
