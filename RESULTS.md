@@ -23,7 +23,8 @@ about 1% of normal samples raise an alarm; the false-alarm column checks that on
 | Dynamic PCA + TCN | 10 | **97.9%** | 97.7% - 98.0% | 83.4% | 0.82% | 0.5 | 27 min |
 
 - Chosen on validation runs: **TCN**.
-- "Typical delay" = median over faults of the median time from fault start to the confirmed alarm (3rd in a row).
+- "Typical delay" = median over faults of the median time from the first faulty reading to the confirmed alarm (3rd in a row).
+  The first faulty reading comes 3 minutes after the fault starts, so the time since the fault started is 3 minutes more.
 - Lags (or window) and smoothing were each capped at one hour. Together, a score depends on the last
   30 samples (1.5 hours) for the chosen detector, and at most 49 (2.5 hours) for any of them.
 - Faults 3, 9 and 15 are reported but left out of the main average, as is common for this benchmark: they change the

@@ -13,16 +13,18 @@ operator.** Built and measured on the Tennessee Eastman process, the standard pu
 |---|---|---|
 | Fault detection (17 visible faults, about 1% false alarms) | **98.1%** of faulty samples flagged (TCN) | **98.1%** (97.6% leaving out hours when the plant had already shut down) |
 | Plain PCA, same rules | 85.8% | 85.9% |
-| Typical time to a confirmed alarm | 27 min | 27 min |
+| Typical time to a confirmed alarm, from the first faulty reading | 27 min | 27 min |
 | Confirmed false alarms on normal running | 0.4 per day | 0.4 per day |
 | Naming the fault (17 faults), one hour after the alarm | 98.4% of alarms | 96.9% |
 | Fault type never seen in training | flagged "unfamiliar" in 76% of alarms (7% of known-fault alarms flagged) | 76% (10%) |
 | Right plant area in the top 3 suspects | 86% (chance 11%) | 86% |
 <!-- numbers:end -->
 
-Full tables, per-fault numbers, seed ranges and charts: [RESULTS.md](RESULTS.md).
+Full tables, per-fault numbers, seed ranges and charts: [RESULTS.md](RESULTS.md). Times to an alarm are counted from the
+first faulty reading, which comes 3 minutes after the fault starts. In the demo below the fault starts at 08:00, the first
+faulty reading is at 08:03 and the alarm is confirmed at 08:09: 6 minutes by that count, 9 minutes after the fault starts.
 
-![Demo: fault 4 replayed, alarm confirmed 9 minutes after the fault starts, reactor cooling suggested first](assets/demo.jpg)
+![Demo: fault 4 replayed, alarm confirmed at 08:09 (fault start 08:00), reactor cooling suggested first](assets/demo.jpg)
 
 ## What it does
 

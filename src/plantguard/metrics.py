@@ -6,7 +6,9 @@
 - False alarm rate (FAR): share of samples in normal test runs that raise an alarm.
 - Confirmed alarm: the 3rd sample in a row above the threshold (a common way to ignore single blips). That is the
   first moment PlantGuard can know about it, so every stage counts time from there.
-- Detection delay: minutes from the fault start to the confirmed alarm. A run without one counts as missed.
+- Detection delay: minutes from the first faulty reading to the confirmed alarm. A run without one counts as missed.
+  The fault starts just after a reading (hour 8 in the test runs) and the first faulty reading comes 3 minutes later,
+  so the time since the fault started is 3 minutes more; that is what the demo page's clock shows.
 - 95% ranges: bootstrap over whole test runs (runs are independent simulations; samples inside a run are not).
 """
 import numpy as np

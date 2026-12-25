@@ -159,7 +159,8 @@ about 1% of normal samples raise an alarm; the false-alarm column checks that on
 {detection_table(rows)}
 
 - Chosen on validation runs: **{c['best_on_validation']}**.
-- "Typical delay" = median over faults of the median time from fault start to the confirmed alarm (3rd in a row).
+- "Typical delay" = median over faults of the median time from the first faulty reading to the confirmed alarm (3rd in a row).
+  The first faulty reading comes 3 minutes after the fault starts, so the time since the fault started is 3 minutes more.
 - Lags (or window) and smoothing were each capped at one hour. Together, a score depends on the last
   {c['detectors'][best['name']]['memory_samples']} samples ({3 * c['detectors'][best['name']]['memory_samples'] / 60:.1f} hours) for the chosen detector, and at most {longest} ({3 * longest / 60:.1f} hours) for any of them.
 - Faults 3, 9 and 15 are reported but left out of the main average, as is common for this benchmark: they change the
@@ -333,7 +334,7 @@ For a closer comparison with the first row, our detectors at 2% and 5% false ala
              f"| | First test (50 runs per fault) | Second test (400 other unused runs per fault) |\n|---|---|---|\n"
              f"| Fault detection (17 visible faults, about 1% false alarms) | **{pct(best['mean'])}** of faulty samples flagged ({best['name']}) | **{pct(fm(best["name"], "d"))}** ({pct(fr["before_shutdown"][best["name"]]["mean_detection_rate_17_faults"])} leaving out hours when the plant had already shut down) |\n"
              f"| Plain PCA, same rules | {pct(next(r['mean'] for r in rows if r['name'] == 'PCA'))} | {pct(fm("PCA", "d"))} |\n"
-             f"| Typical time to a confirmed alarm | {mins(best['delay'])} | {mins(fm(best["name"], "t"))} |\n"
+             f"| Typical time to a confirmed alarm, from the first faulty reading | {mins(best['delay'])} | {mins(fm(best["name"], "t"))} |\n"
              f"| Confirmed false alarms on normal running | {best['per_day']:.1f} per day | {fm(best["name"], "a"):.1f} per day |\n"
              f"| Naming the fault (17 faults), one hour after the alarm | {pct(nc['after_1_hour']['mean_17_faults'])} of alarms | {pct(fr['naming']['named_correctly_mean_17_faults'])} |\n"
              f"| Fault type never seen in training | flagged \"unfamiliar\" in {pct(uns['left_out_alarms_warned'], 0)} of alarms ({pct(uns['known_alarms_warned'], 0)} of known-fault alarms flagged) | {pct(fr['naming']['left_out_alarms_warned'], 0)} ({pct(fr['naming']['known_alarms_warned'], 0)}) |\n"
