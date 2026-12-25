@@ -38,23 +38,23 @@ def facts(run, alarm, suspects, mean, std, likely_fault=None, confidence=None, h
         out["lone_sensor"] = SENSORS[lone][1]
     if frozen:
         out["frozen_sensors"] = [SENSORS[j][1] for j in frozen]
-    elif likely_fault and unfamiliar:
+    elif unfamiliar:                                   # also when the classifier names nothing at all
         out["unfamiliar_pattern"] = True
     elif likely_fault:
         name = FAULTS[likely_fault][0]
         out["likely_fault"] = (name if name != "Unknown"
                                else f"the pattern of simulated fault {likely_fault}, whose cause was never published")
-        out["share_of_recent_windows_agreeing_percent"] = round(100 * float(confidence))
+        out["share_of_windows_agreeing_percent"] = round(100 * float(confidence))
     return out
 
 
 def reading(r: dict) -> str:
-    """What one suspect sensor does, in words that are true for its numbers."""
+    """What one suspect sensor did in the first hour after the alarm (it may have changed since), in words true for its numbers."""
     if r["behaviour"] in ("higher", "lower"):
-        return f"{r['sensor']} is {r['behaviour']} than normal ({r['now']} vs {r['normal']} {r['unit']})"
+        return f"{r['sensor']} was {r['behaviour']} than normal ({r['now']} vs {r['normal']} {r['unit']})"
     if r["behaviour"] == "swinging":
-        return f"{r['sensor']} swings more than normal around its usual level ({r['normal']} {r['unit']})"
-    return f"{r['sensor']} is near its usual level ({r['normal']} {r['unit']}) but does not move with the other sensors as usual"
+        return f"{r['sensor']} swung more than normal around its usual level ({r['normal']} {r['unit']})"
+    return f"{r['sensor']} was near its usual level ({r['normal']} {r['unit']}) but did not move with the other sensors as usual"
 
 
 def write(f: dict) -> str:
@@ -66,9 +66,9 @@ def write(f: dict) -> str:
     elif "likely_fault" in f:
         name = f["likely_fault"]
         name = name[0].lower() + name[1:] if name[1].islower() else name            # but keep "D feed", "A/C feed"
-        out.append(f"Best match, not a certainty: {name} ({f['share_of_recent_windows_agreeing_percent']}% of recent windows agree).")
+        out.append(f"Best match, not a certainty: {name} ({f['share_of_windows_agreeing_percent']}% of the windows in that hour agree).")
     if "lone_sensor" in f:
         out.append(f"Only {f['lone_sensor']} disagrees with the other sensors: check that instrument too, it may be drifting.")
     if f["suspects"]:
-        out.append(f"Check first: {'; '.join(reading(r) for r in f['suspects'])}. Start with the {f['suspects'][0]['area']} area.")
+        out.append(f"Check first, from the first hour after the alarm: {'; '.join(reading(r) for r in f['suspects'])}. Start with the {f['suspects'][0]['area']} area.")
     return " ".join(out)

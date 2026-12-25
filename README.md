@@ -1,23 +1,30 @@
 # PlantGuard
 
 **Early fault detection, diagnosis and root-cause hints for a chemical plant, with a plain-language note for the
-operator.** Built and measured on the Tennessee Eastman process, the standard public benchmark for plant monitoring.
+operator.** A plant has dozens of sensors, and one fault can disturb many of them at once. PlantGuard says that something is
+wrong, what it probably is, and where to look first.
+
+### [Try the live demo](https://plantguard-demo.streamlit.app/) (nothing to install; it may need a minute to wake up)
+
+Built and measured on the Tennessee Eastman process, the standard public benchmark for plant monitoring.
 
 > This is a **simulation** benchmark, not a real plant. Every number below was measured on held-out simulation runs
-> that were not used for any design choice; the second test was run after everything was final.
+> that were not used to train or tune anything. Models, alarm level and cut-offs were final before the second test; it led to
+> two extra checks for broken sensors (RESULTS.md, section 5).
 
 ## Results
 
 <!-- numbers:start -->
 | | First test (50 runs per fault) | Second test (400 other unused runs per fault) |
 |---|---|---|
-| Fault detection (17 visible faults, about 1% false alarms) | **98.1%** of faulty samples flagged (TCN) | **98.1%** (97.6% leaving out hours when the plant had already shut down) |
+| Fault detection (17 visible faults, about 1% false alarms) | **98.1%** of faulty samples flagged (TCN) | **98.1%** |
 | Plain PCA, same rules | 85.8% | 85.9% |
+| Dynamic PCA, the strongest classical method | 95.6%; alarm after 52 min | 95.7%; 54 min |
 | Typical time to a confirmed alarm, from the first faulty reading | 27 min | 27 min |
 | Confirmed false alarms on normal running | 0.4 per day | 0.4 per day |
-| Naming the fault (17 faults), one hour after the alarm | 98.4% of alarms | 96.9% |
+| Fault name shown one hour after the alarm (17 faults) | right 92.7%, wrong 0.8%, otherwise none | right 89.1%, wrong 1.2% |
 | Fault type never seen in training | flagged "unfamiliar" in 76% of alarms (7% of known-fault alarms flagged) | 76% (10%) |
-| Right plant area in the top 3 suspects | 86% (chance 11%) | 86% |
+| Right plant area in the top 3 suspects | 86% (the 3 sensors furthest from normal: 41%; chance 11%) | 86% (41%), 200 runs per fault |
 <!-- numbers:end -->
 
 Full tables, per-fault numbers, seed ranges and charts: [RESULTS.md](RESULTS.md). Times to an alarm are counted from the
@@ -75,6 +82,8 @@ sensors (52, every 3 min)
 - **Diagnosis needs labelled faults.** The classifier only knows the faults it was trained on, and on its own it
   calls many normal samples a fault, so it is used only after an alarm. For a fault type it never saw, the "unfamiliar
   pattern" warning does not always fire (RESULTS.md); those alarms get a wrong name.
+- **A right name is sometimes held back.** When the pattern looks unfamiliar, no fault is named. Fault 4, the one the demo opens
+  with, is the weakest: its right name is shown in fewer than half of the runs (RESULTS.md, section 2).
 - **Root cause is a sanity score.** It is scored on 7 faults against the area named in the fault description, and
   fault 1 is missed by every method.
 - **A drifting sensor can still get a process-fault name** (about 1 in 4 of its alarms). The note then usually also says which
@@ -84,7 +93,7 @@ sensors (52, every 3 min)
 - **Operator notes carry facts, not judgement.** The facts match the sensors; nothing checks
   whether the first place to look is the wise one.
 
-## Try the demo in a minute
+## Run the demo on your own computer
 
 No data download and no GPU: `demo/bundle` (14 MB) holds the trained models and two test runs of every scenario, the first two and
 not the best two. The models run on them live, and a test checks that the answers equal those of the full version.
@@ -119,6 +128,7 @@ The download is checked against the published MD5 sums. The data files are read 
 | `src/plantguard/rootcause.py`, `note.py` | where to look, operator note |
 | `src/plantguard/curves.py`, `make_results.py` | threshold-free comparison; results documents from the reports |
 | `src/plantguard/instrument.py` | is it the plant, or one drifting instrument? |
+| `src/plantguard/checks.py` | what the operator really sees, paired test on the weak faults, simple rule for the root cause |
 | `src/plantguard/fresh.py` | second exam: unused runs, plant shutdowns, broken sensors |
 | `src/plantguard/app.py`, `bundle.py`, `demo/` | live replay demo, and the small copy of the models and runs it can work from |
 | `reports/` | every measured result (JSON) and charts |

@@ -4,7 +4,7 @@ Testing-file runs 1-400 (normal running and all 20 faults) were never used for t
 eight times as many runs as the first test. Nothing is fitted or chosen here; thresholds, smoothing, models and warning
 cut-offs are the ones already saved.
 
-  1. detection, false alarms and delay, for the headline detector (3 training seeds) and plain PCA
+  1. detection, false alarms and delay, for the headline detector (3 training seeds), dynamic PCA and plain PCA
   2. naming one hour after the alarm, the "unfamiliar" warning, and faults left out of training
   3. root-cause area
   4. broken sensors, which the project was never tested on: on NORMAL runs, one sensor freezes or slowly drifts away.
@@ -17,7 +17,8 @@ runs only; it is scored on normal runs 209-400, which part 4 had not used when t
 The check for a drifting instrument (instrument.py) came last: developed on validation runs 401-450, then scored here at
 three drift speeds and on real faults.
 
-Run:  python -m src.plantguard.fresh          (about 20 min on a laptop GPU; "fresh sensors" runs parts 4 and 5 only, "fresh drift" only the drift check)
+Run:  python -m src.plantguard.fresh          (about 20 min on a laptop GPU; "fresh sensors" runs parts 4 and 5 only, "fresh drift" only the drift check,
+"fresh classical" adds dynamic PCA)
 """
 import sys
 
@@ -33,6 +34,7 @@ from src.plantguard.tep import FAULT_AFTER, FAULTS, HARD_FAULTS, MEASURED, SENSO
 FRESH_RUNS = list(range(1, 401))
 PART = 50                                   # runs per pass, so the whole exam fits in 4 GB of memory
 BREAK_AT = 160                              # sample at which a sensor breaks (hour 8, like the faults)
+CLASSICAL = ("Dynamic PCA", "PCA")
 DRIFT_STD_PER_HOUR = 0.5                    # a drifting sensor walks away by this many normal standard deviations an hour
 
 
@@ -183,13 +185,16 @@ def without_shutdowns(detectors) -> dict:
     return out
 
 
+def classical(c, name):
+    return Smoothed(candidates()[name], c["detectors"][name]["smoothing_chosen_on_validation"])
+
+
 def second_half(rc, c, name, det, out):
     out["broken_sensors_first_look"] = broken_sensors(rc, 1, 4)
     out["broken_sensors"] = broken_sensors(rc, 209, 3)
     out["frozen_check"] = frozen_false_flags(rc)
     out["drift_check"] = drifting(rc)
-    pca = Smoothed(candidates()["PCA"], c["detectors"]["PCA"]["smoothing_chosen_on_validation"])
-    out["before_shutdown"] = without_shutdowns({name: det, "PCA": pca})
+    out["before_shutdown"] = without_shutdowns({name: det} | {n: classical(c, n) for n in CLASSICAL})
     save("fresh", out)
 
 
@@ -197,6 +202,11 @@ def main():
     if sys.argv[1:] == ["drift"]:
         out = load("fresh")
         out["drift_check"] = drifting(chosen())
+        return save("fresh", out)
+    if sys.argv[1:] == ["classical"]:                  # dynamic PCA joined later; its settings are the ones in compare.json
+        out, det = load("fresh"), classical(load("compare"), "Dynamic PCA")
+        out["detectors"]["Dynamic PCA"] = [exam(det)]
+        out["before_shutdown"]["Dynamic PCA"] = without_shutdowns({"Dynamic PCA": det})["Dynamic PCA"]
         return save("fresh", out)
     if sys.argv[1:] == ["sensors"]:                    # parts 4 and 5 only
         rc, c = chosen(), load("compare")
@@ -207,7 +217,7 @@ def main():
     c = load("compare")
     name, det = headline()
     out = {"runs": [FRESH_RUNS[0], FRESH_RUNS[-1]], "detector": name, "detectors": {}}
-    for label, seeds in ((name, SEEDS), ("PCA", (0,))):
+    for label, seeds in ((name, SEEDS), *((n, (0,)) for n in CLASSICAL)):
         k = c["detectors"][label]["smoothing_chosen_on_validation"]
         out["detectors"][label] = [exam(Smoothed(candidates(s)[label], k)) for s in seeds]
         print(label, [e["summary"] | e["normal"] for e in out["detectors"][label]], flush=True)

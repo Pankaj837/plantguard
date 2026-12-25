@@ -3,7 +3,7 @@ import pytest
 
 from src.plantguard.evaluate import REPORTS, ROOT
 
-NEEDED = ["baselines", "deep", "compare", "diagnosis", "rootcause", "notes", "endtoend", "curves", "fresh"]
+NEEDED = ["baselines", "deep", "compare", "diagnosis", "rootcause", "notes", "endtoend", "curves", "fresh", "checks"]
 pytestmark = pytest.mark.skipif(not all((REPORTS / f"{n}.json").exists() for n in NEEDED),
                                 reason="reports not built yet (run setup/run_all.sh)")
 
@@ -30,8 +30,19 @@ def test_choices_were_made_on_validation():
 def test_hard_fault_table_columns_match_their_headers():
     from src.plantguard.evaluate import load
     from src.plantguard.make_results import hard_faults_table
-    c = load("compare")
-    pca = c["detectors"]["PCA"]["test_by_seed"][0]["faults"]
-    lines = hard_faults_table(c).splitlines()
+    pca = load("compare")["detectors"]["PCA"]["test_by_seed"][0]["faults"]
+    lines = hard_faults_table(load("checks")["paired"]).splitlines()
     assert lines[0].endswith("| Fault 3 | Fault 9 | Fault 15 |")
     assert [int(x.split("(")[0]) for x in lines[2].split("|")[3:6]] == [pca[f]["runs_detected"] for f in ("3", "9", "15")]
+
+
+def test_paired_counts_agree_with_the_comparison():
+    """checks.json was scored separately: its alarm counts must equal those in compare.json for every detector and seed."""
+    from src.plantguard.evaluate import load
+    c, paired = load("compare")["detectors"], load("checks")["paired"]
+    for name, seeds in paired.items():
+        for row, t in zip(seeds, c[name]["test_by_seed"], strict=True):
+            for f, r in row.items():
+                assert r["with"] == t["faults"][f]["runs_detected"]
+                assert r["without"] == t["normal"]["runs_with_3_in_a_row_after_hour_8"]
+                assert r["with"] - r["without"] == r["only_with"] - r["only_without"]

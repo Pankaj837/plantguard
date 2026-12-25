@@ -132,15 +132,15 @@ def test_every_scored_fault_area_has_sensors():
         assert len(sensor_index(area)) >= 2
 
 
-FACTS = {"alarm_time": "08:12", "likely_fault": "Reactor cooling water inlet temperature", "share_of_recent_windows_agreeing_percent": 94,
+FACTS = {"alarm_time": "08:12", "likely_fault": "Reactor cooling water inlet temperature", "share_of_windows_agreeing_percent": 94,
          "suspects": [{"sensor": "Reactor temperature", "area": "reactor", "unit": "deg C", "now": 122.9,
                        "normal": 120.4, "behaviour": "higher", "spread_from_normal": 6.1}]}
 
 
 def test_template_note_only_uses_fact_numbers():
     assert note.write(FACTS) == (
-        "Alarm at 08:12. Best match, not a certainty: reactor cooling water inlet temperature (94% of recent windows agree). "
-        "Check first: Reactor temperature is higher than normal (122.9 vs 120.4 deg C). Start with the reactor area.")
+        "Alarm at 08:12. Best match, not a certainty: reactor cooling water inlet temperature (94% of the windows in that hour agree). "
+        "Check first, from the first hour after the alarm: Reactor temperature was higher than normal (122.9 vs 120.4 deg C). Start with the reactor area.")
 
 
 def test_note_never_says_higher_or_lower_for_a_sensor_at_its_normal_level():
@@ -151,7 +151,7 @@ def test_note_never_says_higher_or_lower_for_a_sensor_at_its_normal_level():
     f = note.facts(run, 10, [0, 1, 2], mean, std)
     assert [r["behaviour"] for r in f["suspects"]] == ["higher", "swinging", "out of step"]
     text = note.write(f)
-    assert text.count("than normal (") == 1 and "swings more than normal around" in text and "does not move with" in text
+    assert text.count("than normal (") == 1 and "swung more than normal around" in text and "did not move with" in text
 
 
 def test_fault_names_keep_their_capital_letter():
@@ -217,6 +217,8 @@ def test_low_agreement_names_no_fault():
     assert "likely_fault" in sure and not sure.get("unfamiliar_pattern")
     assert unsure["unfamiliar_pattern"] and "likely_fault" not in unsure
     assert "No known fault matches well" in note.write(unsure)
+    nothing = note.facts(run, 10, [0, 1, 2], mean, std, likely_fault=None, unfamiliar=True)       # the classifier says "normal"
+    assert "No known fault matches well" in note.write(nothing)
 
 
 def test_facts_survive_a_missing_reading_and_refuse_a_bad_index():

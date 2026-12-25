@@ -43,9 +43,9 @@
           }
         ],
         "likely_fault": "A/C feed ratio in stream 4 (B composition constant)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:15. Best match, not a certainty: A/C feed ratio in stream 4 (B composition constant) (100% of recent windows agree). Check first: Compressor work is lower than normal (330.19 vs 341.42 kW); Stripper pressure is higher than normal (3169.95 vs 3102.09 kPa); Compressor recycle valve is lower than normal (20.06 vs 22.22 %). Start with the compressor area."
+      "note": "Alarm at 08:15. Best match, not a certainty: A/C feed ratio in stream 4 (B composition constant) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Compressor work was lower than normal (330.19 vs 341.42 kW); Stripper pressure was higher than normal (3169.95 vs 3102.09 kPa); Compressor recycle valve was lower than normal (20.06 vs 22.22 %). Start with the compressor area."
     },
     {
       "fault": 1,
@@ -83,9 +83,9 @@
           }
         ],
         "likely_fault": "A/C feed ratio in stream 4 (B composition constant)",
-        "share_of_recent_windows_agreeing_percent": 60
+        "share_of_windows_agreeing_percent": 60
       },
-      "note": "Alarm at 08:15. Best match, not a certainty: A/C feed ratio in stream 4 (B composition constant) (60% of recent windows agree). Check first: Compressor work is lower than normal (330.61 vs 341.42 kW); Stripper pressure is higher than normal (3167.75 vs 3102.09 kPa); Compressor recycle valve is lower than normal (20.06 vs 22.22 %). Start with the compressor area."
+      "note": "Alarm at 08:15. Best match, not a certainty: A/C feed ratio in stream 4 (B composition constant) (60% of the windows in that hour agree). Check first, from the first hour after the alarm: Compressor work was lower than normal (330.61 vs 341.42 kW); Stripper pressure was higher than normal (3167.75 vs 3102.09 kPa); Compressor recycle valve was lower than normal (20.06 vs 22.22 %). Start with the compressor area."
     },
     {
       "fault": 1,
@@ -124,7 +124,7 @@
         ],
         "unfamiliar_pattern": true
       },
-      "note": "Alarm at 08:12. No known fault matches well: treat it as a new kind of problem. Check first: Compressor work is lower than normal (330.76 vs 341.42 kW); Stripper pressure is higher than normal (3184.37 vs 3102.09 kPa); Compressor recycle valve is lower than normal (20.51 vs 22.22 %). Start with the compressor area."
+      "note": "Alarm at 08:12. No known fault matches well: treat it as a new kind of problem. Check first, from the first hour after the alarm: Compressor work was lower than normal (330.76 vs 341.42 kW); Stripper pressure was higher than normal (3184.37 vs 3102.09 kPa); Compressor recycle valve was lower than normal (20.51 vs 22.22 %). Start with the compressor area."
     },
     {
       "fault": 2,
@@ -162,9 +162,9 @@
           }
         ],
         "likely_fault": "B composition in stream 4 (A/C ratio constant)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:39. Best match, not a certainty: B composition in stream 4 (A/C ratio constant) (100% of recent windows agree). Check first: Purge gas analysis: C is lower than normal (23.33 vs 23.98 mol %); A and C feed (stream 4) is near its usual level (9.35 kscmh) but does not move with the other sensors as usual; D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual. Start with the purge analysis area."
+      "note": "Alarm at 08:39. Best match, not a certainty: B composition in stream 4 (A/C ratio constant) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Purge gas analysis: C was lower than normal (23.33 vs 23.98 mol %); A and C feed (stream 4) was near its usual level (9.35 kscmh) but did not move with the other sensors as usual; D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual. Start with the purge analysis area."
     },
     {
       "fault": 2,
@@ -202,9 +202,9 @@
           }
         ],
         "likely_fault": "B composition in stream 4 (A/C ratio constant)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:42. Best match, not a certainty: B composition in stream 4 (A/C ratio constant) (100% of recent windows agree). Check first: D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; Purge gas analysis: B is higher than normal (14.61 vs 13.82 mol %); D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual. Start with the feed D area."
+      "note": "Alarm at 08:42. Best match, not a certainty: B composition in stream 4 (A/C ratio constant) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; Purge gas analysis: B was higher than normal (14.61 vs 13.82 mol %); D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual. Start with the feed D area."
     },
     {
       "fault": 2,
@@ -242,9 +242,9 @@
           }
         ],
         "likely_fault": "B composition in stream 4 (A/C ratio constant)",
-        "share_of_recent_windows_agreeing_percent": 80
+        "share_of_windows_agreeing_percent": 80
       },
-      "note": "Alarm at 08:30. Best match, not a certainty: B composition in stream 4 (A/C ratio constant) (80% of recent windows agree). Check first: Purge gas analysis: C is higher than normal (24.37 vs 23.98 mol %); D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual. Start with the purge analysis area."
+      "note": "Alarm at 08:30. Best match, not a certainty: B composition in stream 4 (A/C ratio constant) (80% of the windows in that hour agree). Check first, from the first hour after the alarm: Purge gas analysis: C was higher than normal (24.37 vs 23.98 mol %); D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual. Start with the purge analysis area."
     },
     {
       "fault": 3,
@@ -282,9 +282,9 @@
           }
         ],
         "likely_fault": "D feed temperature (stream 2)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 35:33. Best match, not a certainty: D feed temperature (stream 2) (100% of recent windows agree). Check first: D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual; E feed (stream 3) is near its usual level (4508.75 kg/h) but does not move with the other sensors as usual; Product analysis: E is lower than normal (0.79 vs 0.84 mol %). Start with the feed D area."
+      "note": "Alarm at 35:33. Best match, not a certainty: D feed temperature (stream 2) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual; E feed (stream 3) was near its usual level (4508.75 kg/h) but did not move with the other sensors as usual; Product analysis: E was lower than normal (0.79 vs 0.84 mol %). Start with the feed D area."
     },
     {
       "fault": 3,
@@ -322,9 +322,9 @@
           }
         ],
         "likely_fault": "D feed temperature (stream 2)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 21:39. Best match, not a certainty: D feed temperature (stream 2) (100% of recent windows agree). Check first: D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual; D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; A and C feed (stream 4) is near its usual level (9.35 kscmh) but does not move with the other sensors as usual. Start with the feed D area."
+      "note": "Alarm at 21:39. Best match, not a certainty: D feed temperature (stream 2) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual; D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; A and C feed (stream 4) was near its usual level (9.35 kscmh) but did not move with the other sensors as usual. Start with the feed D area."
     },
     {
       "fault": 3,
@@ -362,9 +362,9 @@
           }
         ],
         "likely_fault": "D feed temperature (stream 2)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 12:27. Best match, not a certainty: D feed temperature (stream 2) (100% of recent windows agree). Check first: Product analysis: F swings more than normal around its usual level (0.1 mol %); E feed (stream 3) is near its usual level (4508.75 kg/h) but does not move with the other sensors as usual; A and C feed (stream 4) is near its usual level (9.35 kscmh) but does not move with the other sensors as usual. Start with the product analysis area."
+      "note": "Alarm at 12:27. Best match, not a certainty: D feed temperature (stream 2) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Product analysis: F swung more than normal around its usual level (0.1 mol %); E feed (stream 3) was near its usual level (4508.75 kg/h) but did not move with the other sensors as usual; A and C feed (stream 4) was near its usual level (9.35 kscmh) but did not move with the other sensors as usual. Start with the product analysis area."
     },
     {
       "fault": 4,
@@ -402,9 +402,9 @@
           }
         ],
         "likely_fault": "Reactor cooling water inlet temperature",
-        "share_of_recent_windows_agreeing_percent": 85
+        "share_of_windows_agreeing_percent": 85
       },
-      "note": "Alarm at 08:09. Best match, not a certainty: reactor cooling water inlet temperature (85% of recent windows agree). Check first: Reactor cooling water flow valve is higher than normal (45.02 vs 41.1 %); Reactor temperature is near its usual level (120.16 deg C) but does not move with the other sensors as usual; Reactor cooling water outlet temperature is near its usual level (94.6 deg C) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 08:09. Best match, not a certainty: reactor cooling water inlet temperature (85% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water flow valve was higher than normal (45.02 vs 41.1 %); Reactor temperature was near its usual level (120.16 deg C) but did not move with the other sensors as usual; Reactor cooling water outlet temperature was near its usual level (94.6 deg C) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 4,
@@ -443,7 +443,7 @@
         ],
         "unfamiliar_pattern": true
       },
-      "note": "Alarm at 08:09. No known fault matches well: treat it as a new kind of problem. Check first: Reactor cooling water flow valve is higher than normal (45.0 vs 41.1 %); Reactor temperature is near its usual level (120.16 deg C) but does not move with the other sensors as usual; Reactor cooling water outlet temperature is near its usual level (94.6 deg C) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 08:09. No known fault matches well: treat it as a new kind of problem. Check first, from the first hour after the alarm: Reactor cooling water flow valve was higher than normal (45.0 vs 41.1 %); Reactor temperature was near its usual level (120.16 deg C) but did not move with the other sensors as usual; Reactor cooling water outlet temperature was near its usual level (94.6 deg C) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 4,
@@ -482,7 +482,7 @@
         ],
         "unfamiliar_pattern": true
       },
-      "note": "Alarm at 08:09. No known fault matches well: treat it as a new kind of problem. Check first: Reactor cooling water flow valve is higher than normal (44.99 vs 41.1 %); Reactor temperature is near its usual level (120.16 deg C) but does not move with the other sensors as usual; Reactor cooling water outlet temperature is near its usual level (94.6 deg C) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 08:09. No known fault matches well: treat it as a new kind of problem. Check first, from the first hour after the alarm: Reactor cooling water flow valve was higher than normal (44.99 vs 41.1 %); Reactor temperature was near its usual level (120.16 deg C) but did not move with the other sensors as usual; Reactor cooling water outlet temperature was near its usual level (94.6 deg C) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 5,
@@ -520,9 +520,9 @@
           }
         ],
         "likely_fault": "Condenser cooling water inlet temperature",
-        "share_of_recent_windows_agreeing_percent": 90
+        "share_of_windows_agreeing_percent": 90
       },
-      "note": "Alarm at 08:12. Best match, not a certainty: condenser cooling water inlet temperature (90% of recent windows agree). Check first: Separator temperature is higher than normal (81.56 vs 80.08 deg C); Condenser cooling water outlet temperature is higher than normal (78.0 vs 77.26 deg C); A and C feed (stream 4) is lower than normal (9.06 vs 9.35 kscmh). Start with the separator area."
+      "note": "Alarm at 08:12. Best match, not a certainty: condenser cooling water inlet temperature (90% of the windows in that hour agree). Check first, from the first hour after the alarm: Separator temperature was higher than normal (81.56 vs 80.08 deg C); Condenser cooling water outlet temperature was higher than normal (78.0 vs 77.26 deg C); A and C feed (stream 4) was lower than normal (9.06 vs 9.35 kscmh). Start with the separator area."
     },
     {
       "fault": 5,
@@ -560,9 +560,9 @@
           }
         ],
         "likely_fault": "Condenser cooling water inlet temperature",
-        "share_of_recent_windows_agreeing_percent": 80
+        "share_of_windows_agreeing_percent": 80
       },
-      "note": "Alarm at 08:12. Best match, not a certainty: condenser cooling water inlet temperature (80% of recent windows agree). Check first: Separator temperature is higher than normal (81.58 vs 80.08 deg C); Condenser cooling water outlet temperature is higher than normal (77.99 vs 77.26 deg C); A and C feed (stream 4) is lower than normal (9.03 vs 9.35 kscmh). Start with the separator area."
+      "note": "Alarm at 08:12. Best match, not a certainty: condenser cooling water inlet temperature (80% of the windows in that hour agree). Check first, from the first hour after the alarm: Separator temperature was higher than normal (81.58 vs 80.08 deg C); Condenser cooling water outlet temperature was higher than normal (77.99 vs 77.26 deg C); A and C feed (stream 4) was lower than normal (9.03 vs 9.35 kscmh). Start with the separator area."
     },
     {
       "fault": 5,
@@ -600,9 +600,9 @@
           }
         ],
         "likely_fault": "Condenser cooling water inlet temperature",
-        "share_of_recent_windows_agreeing_percent": 70
+        "share_of_windows_agreeing_percent": 70
       },
-      "note": "Alarm at 08:09. Best match, not a certainty: condenser cooling water inlet temperature (70% of recent windows agree). Check first: Separator temperature is higher than normal (81.13 vs 80.08 deg C); Condenser cooling water outlet temperature is higher than normal (77.84 vs 77.26 deg C); A and C feed (stream 4) is lower than normal (9.0 vs 9.35 kscmh). Start with the separator area."
+      "note": "Alarm at 08:09. Best match, not a certainty: condenser cooling water inlet temperature (70% of the windows in that hour agree). Check first, from the first hour after the alarm: Separator temperature was higher than normal (81.13 vs 80.08 deg C); Condenser cooling water outlet temperature was higher than normal (77.84 vs 77.26 deg C); A and C feed (stream 4) was lower than normal (9.0 vs 9.35 kscmh). Start with the separator area."
     },
     {
       "fault": 6,
@@ -640,9 +640,9 @@
           }
         ],
         "likely_fault": "A feed loss (stream 1)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:09. Best match, not a certainty: A feed loss (stream 1) (100% of recent windows agree). Check first: A feed flow valve (stream 1) is higher than normal (76.37 vs 24.64 %); A feed (stream 1) is lower than normal (0.0 vs 0.25 kscmh); Compressor work is lower than normal (328.73 vs 341.42 kW). Start with the feed A area."
+      "note": "Alarm at 08:09. Best match, not a certainty: A feed loss (stream 1) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: A feed flow valve (stream 1) was higher than normal (76.37 vs 24.64 %); A feed (stream 1) was lower than normal (0.0 vs 0.25 kscmh); Compressor work was lower than normal (328.73 vs 341.42 kW). Start with the feed A area."
     },
     {
       "fault": 6,
@@ -680,9 +680,9 @@
           }
         ],
         "likely_fault": "A feed loss (stream 1)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:09. Best match, not a certainty: A feed loss (stream 1) (100% of recent windows agree). Check first: A feed flow valve (stream 1) is higher than normal (73.86 vs 24.64 %); A feed (stream 1) is lower than normal (0.0 vs 0.25 kscmh); Compressor work is lower than normal (329.43 vs 341.42 kW). Start with the feed A area."
+      "note": "Alarm at 08:09. Best match, not a certainty: A feed loss (stream 1) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: A feed flow valve (stream 1) was higher than normal (73.86 vs 24.64 %); A feed (stream 1) was lower than normal (0.0 vs 0.25 kscmh); Compressor work was lower than normal (329.43 vs 341.42 kW). Start with the feed A area."
     },
     {
       "fault": 6,
@@ -720,9 +720,9 @@
           }
         ],
         "likely_fault": "A feed loss (stream 1)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:09. Best match, not a certainty: A feed loss (stream 1) (100% of recent windows agree). Check first: A feed flow valve (stream 1) is higher than normal (64.4 vs 24.64 %); A feed (stream 1) is lower than normal (0.0 vs 0.25 kscmh); Compressor work is lower than normal (331.33 vs 341.42 kW). Start with the feed A area."
+      "note": "Alarm at 08:09. Best match, not a certainty: A feed loss (stream 1) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: A feed flow valve (stream 1) was higher than normal (64.4 vs 24.64 %); A feed (stream 1) was lower than normal (0.0 vs 0.25 kscmh); Compressor work was lower than normal (331.33 vs 341.42 kW). Start with the feed A area."
     },
     {
       "fault": 7,
@@ -760,9 +760,9 @@
           }
         ],
         "likely_fault": "C header pressure loss, less A+C feed available (stream 4)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:09. Best match, not a certainty: C header pressure loss, less A+C feed available (stream 4) (100% of recent windows agree). Check first: A and C feed (stream 4) is lower than normal (8.94 vs 9.35 kscmh); Stripper pressure is lower than normal (3013.22 vs 3102.09 kPa); A and C feed flow valve (stream 4) is higher than normal (72.98 vs 61.3 %). Start with the feed A+C area."
+      "note": "Alarm at 08:09. Best match, not a certainty: C header pressure loss, less A+C feed available (stream 4) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: A and C feed (stream 4) was lower than normal (8.94 vs 9.35 kscmh); Stripper pressure was lower than normal (3013.22 vs 3102.09 kPa); A and C feed flow valve (stream 4) was higher than normal (72.98 vs 61.3 %). Start with the feed A+C area."
     },
     {
       "fault": 7,
@@ -800,9 +800,9 @@
           }
         ],
         "likely_fault": "C header pressure loss, less A+C feed available (stream 4)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:09. Best match, not a certainty: C header pressure loss, less A+C feed available (stream 4) (100% of recent windows agree). Check first: A and C feed (stream 4) is lower than normal (8.92 vs 9.35 kscmh); Stripper pressure is lower than normal (3011.29 vs 3102.09 kPa); A and C feed flow valve (stream 4) is higher than normal (73.34 vs 61.3 %). Start with the feed A+C area."
+      "note": "Alarm at 08:09. Best match, not a certainty: C header pressure loss, less A+C feed available (stream 4) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: A and C feed (stream 4) was lower than normal (8.92 vs 9.35 kscmh); Stripper pressure was lower than normal (3011.29 vs 3102.09 kPa); A and C feed flow valve (stream 4) was higher than normal (73.34 vs 61.3 %). Start with the feed A+C area."
     },
     {
       "fault": 7,
@@ -840,9 +840,9 @@
           }
         ],
         "likely_fault": "C header pressure loss, less A+C feed available (stream 4)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:09. Best match, not a certainty: C header pressure loss, less A+C feed available (stream 4) (100% of recent windows agree). Check first: A and C feed (stream 4) is lower than normal (8.88 vs 9.35 kscmh); Stripper pressure is lower than normal (3029.11 vs 3102.09 kPa); A and C feed flow valve (stream 4) is higher than normal (73.37 vs 61.3 %). Start with the feed A+C area."
+      "note": "Alarm at 08:09. Best match, not a certainty: C header pressure loss, less A+C feed available (stream 4) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: A and C feed (stream 4) was lower than normal (8.88 vs 9.35 kscmh); Stripper pressure was lower than normal (3029.11 vs 3102.09 kPa); A and C feed flow valve (stream 4) was higher than normal (73.37 vs 61.3 %). Start with the feed A+C area."
     },
     {
       "fault": 8,
@@ -880,9 +880,9 @@
           }
         ],
         "likely_fault": "A, B, C feed composition (stream 4)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:51. Best match, not a certainty: A, B, C feed composition (stream 4) (100% of recent windows agree). Check first: Compressor work is lower than normal (335.72 vs 341.42 kW); Stripper pressure is higher than normal (3137.11 vs 3102.09 kPa); Compressor recycle valve is lower than normal (21.13 vs 22.22 %). Start with the compressor area."
+      "note": "Alarm at 08:51. Best match, not a certainty: A, B, C feed composition (stream 4) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Compressor work was lower than normal (335.72 vs 341.42 kW); Stripper pressure was higher than normal (3137.11 vs 3102.09 kPa); Compressor recycle valve was lower than normal (21.13 vs 22.22 %). Start with the compressor area."
     },
     {
       "fault": 8,
@@ -920,9 +920,9 @@
           }
         ],
         "likely_fault": "A, B, C feed composition (stream 4)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:42. Best match, not a certainty: A, B, C feed composition (stream 4) (100% of recent windows agree). Check first: Compressor work swings more than normal around its usual level (341.42 kW); Stripper pressure swings more than normal around its usual level (3102.09 kPa); Compressor recycle valve swings more than normal around its usual level (22.22 %). Start with the compressor area."
+      "note": "Alarm at 08:42. Best match, not a certainty: A, B, C feed composition (stream 4) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Compressor work swung more than normal around its usual level (341.42 kW); Stripper pressure swung more than normal around its usual level (3102.09 kPa); Compressor recycle valve swung more than normal around its usual level (22.22 %). Start with the compressor area."
     },
     {
       "fault": 8,
@@ -960,9 +960,9 @@
           }
         ],
         "likely_fault": "A, B, C feed composition (stream 4)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:48. Best match, not a certainty: A, B, C feed composition (stream 4) (100% of recent windows agree). Check first: Compressor work is higher than normal (344.39 vs 341.42 kW); Stripper pressure is lower than normal (3076.04 vs 3102.09 kPa); Compressor recycle valve is near its usual level (22.22 %) but does not move with the other sensors as usual. Start with the compressor area."
+      "note": "Alarm at 08:48. Best match, not a certainty: A, B, C feed composition (stream 4) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Compressor work was higher than normal (344.39 vs 341.42 kW); Stripper pressure was lower than normal (3076.04 vs 3102.09 kPa); Compressor recycle valve was near its usual level (22.22 %) but did not move with the other sensors as usual. Start with the compressor area."
     },
     {
       "fault": 9,
@@ -1000,9 +1000,9 @@
           }
         ],
         "likely_fault": "D feed temperature (stream 2)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 33:57. Best match, not a certainty: D feed temperature (stream 2) (100% of recent windows agree). Check first: Product analysis: D is near its usual level (0.02 mol %) but does not move with the other sensors as usual; D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; A and C feed (stream 4) is near its usual level (9.35 kscmh) but does not move with the other sensors as usual. Start with the product analysis area."
+      "note": "Alarm at 33:57. Best match, not a certainty: D feed temperature (stream 2) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Product analysis: D was near its usual level (0.02 mol %) but did not move with the other sensors as usual; D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; A and C feed (stream 4) was near its usual level (9.35 kscmh) but did not move with the other sensors as usual. Start with the product analysis area."
     },
     {
       "fault": 9,
@@ -1040,9 +1040,9 @@
           }
         ],
         "likely_fault": "D feed temperature (stream 2)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 21:39. Best match, not a certainty: D feed temperature (stream 2) (100% of recent windows agree). Check first: D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual; D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; A and C feed (stream 4) is near its usual level (9.35 kscmh) but does not move with the other sensors as usual. Start with the feed D area."
+      "note": "Alarm at 21:39. Best match, not a certainty: D feed temperature (stream 2) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual; D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; A and C feed (stream 4) was near its usual level (9.35 kscmh) but did not move with the other sensors as usual. Start with the feed D area."
     },
     {
       "fault": 9,
@@ -1081,7 +1081,7 @@
         ],
         "unfamiliar_pattern": true
       },
-      "note": "Alarm at 12:00. No known fault matches well: treat it as a new kind of problem. Check first: Product analysis: F is lower than normal (0.09 vs 0.1 mol %); E feed (stream 3) is near its usual level (4508.75 kg/h) but does not move with the other sensors as usual; E feed flow valve (stream 3) is near its usual level (53.97 %) but does not move with the other sensors as usual. Start with the product analysis area."
+      "note": "Alarm at 12:00. No known fault matches well: treat it as a new kind of problem. Check first, from the first hour after the alarm: Product analysis: F was lower than normal (0.09 vs 0.1 mol %); E feed (stream 3) was near its usual level (4508.75 kg/h) but did not move with the other sensors as usual; E feed flow valve (stream 3) was near its usual level (53.97 %) but did not move with the other sensors as usual. Start with the product analysis area."
     },
     {
       "fault": 10,
@@ -1119,9 +1119,9 @@
           }
         ],
         "likely_fault": "C feed temperature (stream 4)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:54. Best match, not a certainty: C feed temperature (stream 4) (100% of recent windows agree). Check first: Stripper temperature swings more than normal around its usual level (65.81 deg C); A and C feed (stream 4) is near its usual level (9.35 kscmh) but does not move with the other sensors as usual; E feed flow valve (stream 3) is near its usual level (53.97 %) but does not move with the other sensors as usual. Start with the stripper area."
+      "note": "Alarm at 08:54. Best match, not a certainty: C feed temperature (stream 4) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Stripper temperature swung more than normal around its usual level (65.81 deg C); A and C feed (stream 4) was near its usual level (9.35 kscmh) but did not move with the other sensors as usual; E feed flow valve (stream 3) was near its usual level (53.97 %) but did not move with the other sensors as usual. Start with the stripper area."
     },
     {
       "fault": 10,
@@ -1159,9 +1159,9 @@
           }
         ],
         "likely_fault": "C feed temperature (stream 4)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 10:00. Best match, not a certainty: C feed temperature (stream 4) (100% of recent windows agree). Check first: Stripper temperature is higher than normal (67.22 vs 65.81 deg C); Stripper steam flow is near its usual level (232.17 kg/h) but does not move with the other sensors as usual; D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual. Start with the stripper area."
+      "note": "Alarm at 10:00. Best match, not a certainty: C feed temperature (stream 4) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Stripper temperature was higher than normal (67.22 vs 65.81 deg C); Stripper steam flow was near its usual level (232.17 kg/h) but did not move with the other sensors as usual; D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual. Start with the stripper area."
     },
     {
       "fault": 10,
@@ -1199,9 +1199,9 @@
           }
         ],
         "likely_fault": "C feed temperature (stream 4)",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 09:27. Best match, not a certainty: C feed temperature (stream 4) (100% of recent windows agree). Check first: Stripper temperature is higher than normal (66.62 vs 65.81 deg C); Stripper steam flow is near its usual level (232.17 kg/h) but does not move with the other sensors as usual; D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual. Start with the stripper area."
+      "note": "Alarm at 09:27. Best match, not a certainty: C feed temperature (stream 4) (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Stripper temperature was higher than normal (66.62 vs 65.81 deg C); Stripper steam flow was near its usual level (232.17 kg/h) but did not move with the other sensors as usual; D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual. Start with the stripper area."
     },
     {
       "fault": 11,
@@ -1239,9 +1239,9 @@
           }
         ],
         "likely_fault": "Reactor cooling water inlet temperature",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:24. Best match, not a certainty: reactor cooling water inlet temperature (100% of recent windows agree). Check first: Reactor cooling water flow valve is lower than normal (39.76 vs 41.1 %); Reactor temperature is near its usual level (120.16 deg C) but does not move with the other sensors as usual; Reactor cooling water outlet temperature is near its usual level (94.6 deg C) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 08:24. Best match, not a certainty: reactor cooling water inlet temperature (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water flow valve was lower than normal (39.76 vs 41.1 %); Reactor temperature was near its usual level (120.16 deg C) but did not move with the other sensors as usual; Reactor cooling water outlet temperature was near its usual level (94.6 deg C) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 11,
@@ -1279,9 +1279,9 @@
           }
         ],
         "likely_fault": "Reactor cooling water inlet temperature",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:54. Best match, not a certainty: reactor cooling water inlet temperature (100% of recent windows agree). Check first: Reactor cooling water flow valve is higher than normal (41.91 vs 41.1 %); Reactor temperature is near its usual level (120.16 deg C) but does not move with the other sensors as usual; D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 08:54. Best match, not a certainty: reactor cooling water inlet temperature (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water flow valve was higher than normal (41.91 vs 41.1 %); Reactor temperature was near its usual level (120.16 deg C) but did not move with the other sensors as usual; D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 11,
@@ -1319,9 +1319,9 @@
           }
         ],
         "likely_fault": "Reactor cooling water inlet temperature",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:15. Best match, not a certainty: reactor cooling water inlet temperature (100% of recent windows agree). Check first: Reactor cooling water flow valve is higher than normal (43.58 vs 41.1 %); Reactor temperature is higher than normal (120.42 vs 120.16 deg C); Reactor cooling water outlet temperature is near its usual level (94.6 deg C) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 08:15. Best match, not a certainty: reactor cooling water inlet temperature (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water flow valve was higher than normal (43.58 vs 41.1 %); Reactor temperature was higher than normal (120.42 vs 120.16 deg C); Reactor cooling water outlet temperature was near its usual level (94.6 deg C) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 12,
@@ -1360,7 +1360,7 @@
         ],
         "unfamiliar_pattern": true
       },
-      "note": "Alarm at 08:30. No known fault matches well: treat it as a new kind of problem. Check first: Separator temperature is higher than normal (81.45 vs 80.08 deg C); Condenser cooling water outlet temperature is higher than normal (77.87 vs 77.26 deg C); A and C feed (stream 4) is lower than normal (9.09 vs 9.35 kscmh). Start with the separator area."
+      "note": "Alarm at 08:30. No known fault matches well: treat it as a new kind of problem. Check first, from the first hour after the alarm: Separator temperature was higher than normal (81.45 vs 80.08 deg C); Condenser cooling water outlet temperature was higher than normal (77.87 vs 77.26 deg C); A and C feed (stream 4) was lower than normal (9.09 vs 9.35 kscmh). Start with the separator area."
     },
     {
       "fault": 12,
@@ -1398,9 +1398,9 @@
           }
         ],
         "likely_fault": "Condenser cooling water inlet temperature",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:30. Best match, not a certainty: condenser cooling water inlet temperature (100% of recent windows agree). Check first: Separator temperature is higher than normal (80.64 vs 80.08 deg C); Condenser cooling water outlet temperature swings more than normal around its usual level (77.26 deg C); Reactor cooling water outlet temperature is higher than normal (94.84 vs 94.6 deg C). Start with the separator area."
+      "note": "Alarm at 08:30. Best match, not a certainty: condenser cooling water inlet temperature (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Separator temperature was higher than normal (80.64 vs 80.08 deg C); Condenser cooling water outlet temperature swung more than normal around its usual level (77.26 deg C); Reactor cooling water outlet temperature was higher than normal (94.84 vs 94.6 deg C). Start with the separator area."
     },
     {
       "fault": 12,
@@ -1438,9 +1438,9 @@
           }
         ],
         "likely_fault": "Condenser cooling water inlet temperature",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:18. Best match, not a certainty: condenser cooling water inlet temperature (100% of recent windows agree). Check first: Separator temperature is lower than normal (79.53 vs 80.08 deg C); Condenser cooling water outlet temperature is lower than normal (76.68 vs 77.26 deg C); Reactor cooling water outlet temperature is higher than normal (94.77 vs 94.6 deg C). Start with the separator area."
+      "note": "Alarm at 08:18. Best match, not a certainty: condenser cooling water inlet temperature (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Separator temperature was lower than normal (79.53 vs 80.08 deg C); Condenser cooling water outlet temperature was lower than normal (76.68 vs 77.26 deg C); Reactor cooling water outlet temperature was higher than normal (94.77 vs 94.6 deg C). Start with the separator area."
     },
     {
       "fault": 13,
@@ -1478,9 +1478,9 @@
           }
         ],
         "likely_fault": "Reaction kinetics",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 10:27. Best match, not a certainty: reaction kinetics (100% of recent windows agree). Check first: Stripper pressure is higher than normal (3162.38 vs 3102.09 kPa); Reactor cooling water outlet temperature is higher than normal (94.92 vs 94.6 deg C); D feed (stream 2) is higher than normal (3703.81 vs 3663.76 kg/h). Start with the stripper area."
+      "note": "Alarm at 10:27. Best match, not a certainty: reaction kinetics (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Stripper pressure was higher than normal (3162.38 vs 3102.09 kPa); Reactor cooling water outlet temperature was higher than normal (94.92 vs 94.6 deg C); D feed (stream 2) was higher than normal (3703.81 vs 3663.76 kg/h). Start with the stripper area."
     },
     {
       "fault": 13,
@@ -1518,9 +1518,9 @@
           }
         ],
         "likely_fault": "Reaction kinetics",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 11:12. Best match, not a certainty: reaction kinetics (100% of recent windows agree). Check first: Stripper pressure is higher than normal (3125.68 vs 3102.09 kPa); D feed flow valve (stream 2) is higher than normal (63.74 vs 63.05 %); D feed (stream 2) is higher than normal (3700.23 vs 3663.76 kg/h). Start with the stripper area."
+      "note": "Alarm at 11:12. Best match, not a certainty: reaction kinetics (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Stripper pressure was higher than normal (3125.68 vs 3102.09 kPa); D feed flow valve (stream 2) was higher than normal (63.74 vs 63.05 %); D feed (stream 2) was higher than normal (3700.23 vs 3663.76 kg/h). Start with the stripper area."
     },
     {
       "fault": 13,
@@ -1558,9 +1558,9 @@
           }
         ],
         "likely_fault": "Reaction kinetics",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 09:57. Best match, not a certainty: reaction kinetics (100% of recent windows agree). Check first: Stripper pressure is higher than normal (3136.76 vs 3102.09 kPa); D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual. Start with the stripper area."
+      "note": "Alarm at 09:57. Best match, not a certainty: reaction kinetics (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Stripper pressure was higher than normal (3136.76 vs 3102.09 kPa); D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual. Start with the stripper area."
     },
     {
       "fault": 14,
@@ -1598,9 +1598,9 @@
           }
         ],
         "likely_fault": "Reactor cooling water valve",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:12. Best match, not a certainty: reactor cooling water valve (100% of recent windows agree). Check first: Reactor cooling water outlet temperature swings more than normal around its usual level (94.6 deg C); Reactor cooling water flow valve swings more than normal around its usual level (41.1 %); Condenser cooling water outlet temperature is near its usual level (77.26 deg C) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 08:12. Best match, not a certainty: reactor cooling water valve (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water outlet temperature swung more than normal around its usual level (94.6 deg C); Reactor cooling water flow valve swung more than normal around its usual level (41.1 %); Condenser cooling water outlet temperature was near its usual level (77.26 deg C) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 14,
@@ -1638,9 +1638,9 @@
           }
         ],
         "likely_fault": "Reactor cooling water valve",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:12. Best match, not a certainty: reactor cooling water valve (100% of recent windows agree). Check first: Reactor cooling water outlet temperature swings more than normal around its usual level (94.6 deg C); Reactor cooling water flow valve swings more than normal around its usual level (41.1 %); Condenser cooling water outlet temperature is near its usual level (77.26 deg C) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 08:12. Best match, not a certainty: reactor cooling water valve (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water outlet temperature swung more than normal around its usual level (94.6 deg C); Reactor cooling water flow valve swung more than normal around its usual level (41.1 %); Condenser cooling water outlet temperature was near its usual level (77.26 deg C) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 14,
@@ -1678,9 +1678,9 @@
           }
         ],
         "likely_fault": "Reactor cooling water valve",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:09. Best match, not a certainty: reactor cooling water valve (100% of recent windows agree). Check first: Reactor cooling water outlet temperature swings more than normal around its usual level (94.6 deg C); Reactor cooling water flow valve swings more than normal around its usual level (41.1 %); D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 08:09. Best match, not a certainty: reactor cooling water valve (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water outlet temperature swung more than normal around its usual level (94.6 deg C); Reactor cooling water flow valve swung more than normal around its usual level (41.1 %); D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 15,
@@ -1719,7 +1719,7 @@
         ],
         "unfamiliar_pattern": true
       },
-      "note": "Alarm at 35:24. No known fault matches well: treat it as a new kind of problem. Check first: Product analysis: E is lower than normal (0.79 vs 0.84 mol %); E feed (stream 3) is near its usual level (4508.75 kg/h) but does not move with the other sensors as usual; D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual. Start with the product analysis area."
+      "note": "Alarm at 35:24. No known fault matches well: treat it as a new kind of problem. Check first, from the first hour after the alarm: Product analysis: E was lower than normal (0.79 vs 0.84 mol %); E feed (stream 3) was near its usual level (4508.75 kg/h) but did not move with the other sensors as usual; D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual. Start with the product analysis area."
     },
     {
       "fault": 15,
@@ -1757,9 +1757,9 @@
           }
         ],
         "likely_fault": "Condenser cooling water valve",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 42:48. Best match, not a certainty: condenser cooling water valve (100% of recent windows agree). Check first: D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual; E feed (stream 3) is near its usual level (4508.75 kg/h) but does not move with the other sensors as usual; D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual. Start with the feed D area."
+      "note": "Alarm at 42:48. Best match, not a certainty: condenser cooling water valve (100% of the windows in that hour agree). Check first, from the first hour after the alarm: D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual; E feed (stream 3) was near its usual level (4508.75 kg/h) but did not move with the other sensors as usual; D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual. Start with the feed D area."
     },
     {
       "fault": 15,
@@ -1798,7 +1798,7 @@
         ],
         "unfamiliar_pattern": true
       },
-      "note": "Alarm at 12:00. No known fault matches well: treat it as a new kind of problem. Check first: Product analysis: F is lower than normal (0.09 vs 0.1 mol %); E feed (stream 3) is near its usual level (4508.75 kg/h) but does not move with the other sensors as usual; E feed flow valve (stream 3) is near its usual level (53.97 %) but does not move with the other sensors as usual. Start with the product analysis area."
+      "note": "Alarm at 12:00. No known fault matches well: treat it as a new kind of problem. Check first, from the first hour after the alarm: Product analysis: F was lower than normal (0.09 vs 0.1 mol %); E feed (stream 3) was near its usual level (4508.75 kg/h) but did not move with the other sensors as usual; E feed flow valve (stream 3) was near its usual level (53.97 %) but did not move with the other sensors as usual. Start with the product analysis area."
     },
     {
       "fault": 16,
@@ -1836,9 +1836,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 16, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:24. Best match, not a certainty: the pattern of simulated fault 16, whose cause was never published (100% of recent windows agree). Check first: Stripper steam valve is lower than normal (44.88 vs 47.96 %); Stripper steam flow is near its usual level (232.17 kg/h) but does not move with the other sensors as usual; Stripper temperature is near its usual level (65.81 deg C) but does not move with the other sensors as usual. Start with the stripper area."
+      "note": "Alarm at 08:24. Best match, not a certainty: the pattern of simulated fault 16, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Stripper steam valve was lower than normal (44.88 vs 47.96 %); Stripper steam flow was near its usual level (232.17 kg/h) but did not move with the other sensors as usual; Stripper temperature was near its usual level (65.81 deg C) but did not move with the other sensors as usual. Start with the stripper area."
     },
     {
       "fault": 16,
@@ -1876,9 +1876,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 16, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:48. Best match, not a certainty: the pattern of simulated fault 16, whose cause was never published (100% of recent windows agree). Check first: Stripper steam valve is higher than normal (51.82 vs 47.96 %); D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual. Start with the stripper area."
+      "note": "Alarm at 08:48. Best match, not a certainty: the pattern of simulated fault 16, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Stripper steam valve was higher than normal (51.82 vs 47.96 %); D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual. Start with the stripper area."
     },
     {
       "fault": 16,
@@ -1916,9 +1916,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 16, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:36. Best match, not a certainty: the pattern of simulated fault 16, whose cause was never published (100% of recent windows agree). Check first: Stripper steam valve is near its usual level (47.96 %) but does not move with the other sensors as usual; Stripper steam flow is lower than normal (203.11 vs 232.17 kg/h); D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual. Start with the stripper area."
+      "note": "Alarm at 08:36. Best match, not a certainty: the pattern of simulated fault 16, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Stripper steam valve was near its usual level (47.96 %) but did not move with the other sensors as usual; Stripper steam flow was lower than normal (203.11 vs 232.17 kg/h); D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual. Start with the stripper area."
     },
     {
       "fault": 17,
@@ -1956,9 +1956,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 17, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 10:54. Best match, not a certainty: the pattern of simulated fault 17, whose cause was never published (100% of recent windows agree). Check first: Reactor cooling water outlet temperature is lower than normal (93.2 vs 94.6 deg C); D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 10:54. Best match, not a certainty: the pattern of simulated fault 17, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water outlet temperature was lower than normal (93.2 vs 94.6 deg C); D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 17,
@@ -1996,9 +1996,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 17, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 09:12. Best match, not a certainty: the pattern of simulated fault 17, whose cause was never published (100% of recent windows agree). Check first: Reactor cooling water outlet temperature is lower than normal (90.11 vs 94.6 deg C); D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual; Reactor feed analysis: D is near its usual level (6.88 mol %) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 09:12. Best match, not a certainty: the pattern of simulated fault 17, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water outlet temperature was lower than normal (90.11 vs 94.6 deg C); D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual; Reactor feed analysis: D was near its usual level (6.88 mol %) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 17,
@@ -2036,9 +2036,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 17, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:42. Best match, not a certainty: the pattern of simulated fault 17, whose cause was never published (100% of recent windows agree). Check first: Reactor cooling water outlet temperature is lower than normal (92.86 vs 94.6 deg C); D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual. Start with the reactor cooling area."
+      "note": "Alarm at 08:42. Best match, not a certainty: the pattern of simulated fault 17, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water outlet temperature was lower than normal (92.86 vs 94.6 deg C); D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual. Start with the reactor cooling area."
     },
     {
       "fault": 18,
@@ -2076,9 +2076,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 18, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 10:09. Best match, not a certainty: the pattern of simulated fault 18, whose cause was never published (100% of recent windows agree). Check first: Condenser cooling water outlet temperature is lower than normal (75.58 vs 77.26 deg C); Separator temperature is higher than normal (80.83 vs 80.08 deg C); A and C feed (stream 4) is near its usual level (9.35 kscmh) but does not move with the other sensors as usual. Start with the condenser cooling area."
+      "note": "Alarm at 10:09. Best match, not a certainty: the pattern of simulated fault 18, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Condenser cooling water outlet temperature was lower than normal (75.58 vs 77.26 deg C); Separator temperature was higher than normal (80.83 vs 80.08 deg C); A and C feed (stream 4) was near its usual level (9.35 kscmh) but did not move with the other sensors as usual. Start with the condenser cooling area."
     },
     {
       "fault": 18,
@@ -2116,9 +2116,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 18, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 09:27. Best match, not a certainty: the pattern of simulated fault 18, whose cause was never published (100% of recent windows agree). Check first: Condenser cooling water outlet temperature is lower than normal (73.4 vs 77.26 deg C); Separator temperature is higher than normal (81.77 vs 80.08 deg C); Stripper temperature is higher than normal (67.06 vs 65.81 deg C). Start with the condenser cooling area."
+      "note": "Alarm at 09:27. Best match, not a certainty: the pattern of simulated fault 18, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Condenser cooling water outlet temperature was lower than normal (73.4 vs 77.26 deg C); Separator temperature was higher than normal (81.77 vs 80.08 deg C); Stripper temperature was higher than normal (67.06 vs 65.81 deg C). Start with the condenser cooling area."
     },
     {
       "fault": 18,
@@ -2156,9 +2156,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 18, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 10:12. Best match, not a certainty: the pattern of simulated fault 18, whose cause was never published (100% of recent windows agree). Check first: Condenser cooling water outlet temperature is lower than normal (74.03 vs 77.26 deg C); Separator temperature is higher than normal (81.32 vs 80.08 deg C); D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual. Start with the condenser cooling area."
+      "note": "Alarm at 10:12. Best match, not a certainty: the pattern of simulated fault 18, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Condenser cooling water outlet temperature was lower than normal (74.03 vs 77.26 deg C); Separator temperature was higher than normal (81.32 vs 80.08 deg C); D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual. Start with the condenser cooling area."
     },
     {
       "fault": 19,
@@ -2196,9 +2196,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 19, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:36. Best match, not a certainty: the pattern of simulated fault 19, whose cause was never published (100% of recent windows agree). Check first: Compressor recycle valve is near its usual level (22.22 %) but does not move with the other sensors as usual; Reactor cooling water flow valve is near its usual level (41.1 %) but does not move with the other sensors as usual; Reactor cooling water outlet temperature is near its usual level (94.6 deg C) but does not move with the other sensors as usual. Start with the compressor area."
+      "note": "Alarm at 08:36. Best match, not a certainty: the pattern of simulated fault 19, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Compressor recycle valve was near its usual level (22.22 %) but did not move with the other sensors as usual; Reactor cooling water flow valve was near its usual level (41.1 %) but did not move with the other sensors as usual; Reactor cooling water outlet temperature was near its usual level (94.6 deg C) but did not move with the other sensors as usual. Start with the compressor area."
     },
     {
       "fault": 19,
@@ -2236,9 +2236,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 19, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:33. Best match, not a certainty: the pattern of simulated fault 19, whose cause was never published (100% of recent windows agree). Check first: Compressor recycle valve is near its usual level (22.22 %) but does not move with the other sensors as usual; D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; Reactor cooling water flow valve swings more than normal around its usual level (41.1 %). Start with the compressor area."
+      "note": "Alarm at 08:33. Best match, not a certainty: the pattern of simulated fault 19, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Compressor recycle valve was near its usual level (22.22 %) but did not move with the other sensors as usual; D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; Reactor cooling water flow valve swung more than normal around its usual level (41.1 %). Start with the compressor area."
     },
     {
       "fault": 19,
@@ -2276,9 +2276,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 19, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 08:21. Best match, not a certainty: the pattern of simulated fault 19, whose cause was never published (100% of recent windows agree). Check first: Compressor recycle valve is near its usual level (22.22 %) but does not move with the other sensors as usual; Reactor cooling water flow valve is near its usual level (41.1 %) but does not move with the other sensors as usual; D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual. Start with the compressor area."
+      "note": "Alarm at 08:21. Best match, not a certainty: the pattern of simulated fault 19, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Compressor recycle valve was near its usual level (22.22 %) but did not move with the other sensors as usual; Reactor cooling water flow valve was near its usual level (41.1 %) but did not move with the other sensors as usual; D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual. Start with the compressor area."
     },
     {
       "fault": 20,
@@ -2316,9 +2316,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 20, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 10:36. Best match, not a certainty: the pattern of simulated fault 20, whose cause was never published (100% of recent windows agree). Check first: Compressor recycle valve is lower than normal (19.84 vs 22.22 %); Compressor work is lower than normal (337.01 vs 341.42 kW); Separator temperature swings more than normal around its usual level (80.08 deg C). Start with the compressor area."
+      "note": "Alarm at 10:36. Best match, not a certainty: the pattern of simulated fault 20, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Compressor recycle valve was lower than normal (19.84 vs 22.22 %); Compressor work was lower than normal (337.01 vs 341.42 kW); Separator temperature swung more than normal around its usual level (80.08 deg C). Start with the compressor area."
     },
     {
       "fault": 20,
@@ -2356,9 +2356,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 20, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 09:51. Best match, not a certainty: the pattern of simulated fault 20, whose cause was never published (100% of recent windows agree). Check first: Compressor recycle valve is lower than normal (19.65 vs 22.22 %); Separator temperature is near its usual level (80.08 deg C) but does not move with the other sensors as usual; D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual. Start with the compressor area."
+      "note": "Alarm at 09:51. Best match, not a certainty: the pattern of simulated fault 20, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Compressor recycle valve was lower than normal (19.65 vs 22.22 %); Separator temperature was near its usual level (80.08 deg C) but did not move with the other sensors as usual; D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual. Start with the compressor area."
     },
     {
       "fault": 20,
@@ -2396,9 +2396,9 @@
           }
         ],
         "likely_fault": "the pattern of simulated fault 20, whose cause was never published",
-        "share_of_recent_windows_agreeing_percent": 100
+        "share_of_windows_agreeing_percent": 100
       },
-      "note": "Alarm at 10:03. Best match, not a certainty: the pattern of simulated fault 20, whose cause was never published (100% of recent windows agree). Check first: Compressor recycle valve is lower than normal (18.59 vs 22.22 %); Compressor work is lower than normal (333.22 vs 341.42 kW); Separator temperature swings more than normal around its usual level (80.08 deg C). Start with the compressor area."
+      "note": "Alarm at 10:03. Best match, not a certainty: the pattern of simulated fault 20, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Compressor recycle valve was lower than normal (18.59 vs 22.22 %); Compressor work was lower than normal (333.22 vs 341.42 kW); Separator temperature swung more than normal around its usual level (80.08 deg C). Start with the compressor area."
     }
   ]
 }

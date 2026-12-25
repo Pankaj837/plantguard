@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from scipy.stats import fisher_exact  # noqa: E402
+from scipy.stats import binomtest  # noqa: E402
 
 from src.plantguard.evaluate import REPORTS, ROOT, load  # noqa: E402
 from src.plantguard.tep import FAULTS, HARD_FAULTS  # noqa: E402
@@ -97,19 +97,24 @@ def diagnosis_chart(d):
     plt.close(fig)
 
 
-def hard_faults_table(c):
-    """Faults 3, 9, 15: runs with a confirmed alarm against the same rule on runs with no fault (all seeds)."""
+def hard_faults_table(paired):
+    """Faults 3, 9, 15: runs with a confirmed alarm next to the normal run with the same number (all seeds)."""
     lines = ["| Detector, seed | No fault | Fault 3 | Fault 9 | Fault 15 |", "|---|---|---|---|---|"]
-    for name, d in c["detectors"].items():
-        for seed, t in enumerate(d["test_by_seed"]):
-            none = t["normal"]["runs_with_3_in_a_row_after_hour_8"]
+    for name, seeds in paired.items():
+        for seed, row in enumerate(seeds):
             cells = []
             for f in sorted(HARD_FAULTS):              # a set: its own order is 9, 3, 15
-                n = t["faults"][str(f)]["runs_detected"]
-                p = fisher_exact([[n, 50 - n], [none, 50 - none]], "greater")[1]
-                cells.append(f"{n} (p = {p:.3f})" if p >= 0.001 else f"{n} (p < 0.001)")
-            lines.append(f"| {name}{f', seed {seed}' if len(d['test_by_seed']) > 1 else ''} | {none} | " + " | ".join(cells) + " |")
+                r = row[str(f)]
+                p = pair_test(r)
+                cells.append(f"{r['with']} (+{r['only_with']} -{r['only_without']}, p {'< 0.001' if p < 0.001 else f'= {p:.3f}'})")
+            lines.append(f"| {name}{f', seed {seed}' if len(seeds) > 1 else ''} | {row['3']['without']} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
+
+
+def pair_test(r):
+    """Exact one-sided sign test (McNemar) on the pairs where only one of the two runs raised an alarm."""
+    n = r["only_with"] + r["only_without"]
+    return float(binomtest(r["only_with"], n, alternative="greater").pvalue) if n else 1.0
 
 
 def waiting_table(e2e):
@@ -123,10 +128,15 @@ def build():
     """(RESULTS.md text, README numbers block), from reports/*.json only."""
     c, rows = headline()
     b, deep, dia, rc, notes = load("baselines"), load("deep"), load("diagnosis"), load("rootcause"), load("notes")
-    e2e, cur = load("endtoend"), load("curves")
+    e2e, cur, chk = load("endtoend"), load("curves"), load("checks")
+    seen, simple = chk["shown"], chk["simple_rule"]
     nc, warn, uns_all = e2e["named_correctly"], e2e["warning"], e2e["unseen_faults"]
     uns, old, uns_v = uns_all["both"], uns_all["classifier confidence"], uns_all["validation"]
     best = next(r for r in rows if r["name"] == c["best_on_validation"])
+    none = [r["3"]["without"] for r in chk["paired"]["TCN"]]
+    tcn_none = f"{min(none)} to {max(none)}"
+    dpca = next(r for r in rows if r["name"] == "Dynamic PCA")
+    hidden = sorted(seen["second"]["per_fault"].items(), key=lambda kv: kv[1]["right_name"])[:3]
     longest = max(d["memory_samples"] for d in c["detectors"].values())
     hard = [t["faults"][str(f)]["detection_rate"] for d in c["detectors"].values() for t in d["test_by_seed"] for f in HARD_FAULTS]
     warned = sorted(((v, int(f)) for f, v in warn["warned_per_fault"].items()), reverse=True)
@@ -191,13 +201,15 @@ up to 5% false alarms, scaled so that 1.0 is perfect.
 
 ### The three almost invisible faults
 
-Runs (of 50) with a confirmed alarm after hour 8, next to the same rule on runs with no fault at all. p is the chance of
-a difference this large if the fault changed nothing (one-sided Fisher test).
+Runs (of 50) with a confirmed alarm after hour 8, next to the same rule on runs with no fault at all. In this data set run N of
+every fault repeats the random noise of normal run N, so the runs are compared in pairs: "+" counts runs that alarm only
+with the fault, "-" runs that alarm only without it. p is the chance of a difference this large if the fault changed nothing
+(exact one-sided sign test on those pairs; an earlier version wrongly treated the two groups as independent).
 
-{hard_faults_table(c)}
+{hard_faults_table(chk["paired"])}
 
-So fault 3 cannot be told from normal running. The TCN does pick up faults 9 and 15 more often than chance, but with so
-many alarms on normal runs under this rule, that is not useful detection.
+So the TCN does react to all three: clearly to faults 9 and 15, only slightly to fault 3. But the same rule also raises an alarm in
+{tcn_none} of 50 runs with no fault at all, so for an operator this is not useful detection.
 
 ### Deep models alone (before smoothing)
 
@@ -237,6 +249,16 @@ confirmed (majority of the windows so far). "Wrong, no warning" uses the warning
 | Time since the alarm | Correct, validation | Correct, test | Wrong, no warning (test) |
 |---|---|---|---|
 {waiting_table(e2e)}
+
+A correct name is not always shown: it is held back when the pattern looks unfamiliar or a sensor looks frozen. What the operator
+really reads one hour after the alarm (mean of the 17 faults):
+
+| | Right name | Wrong name | No name, with the reason |
+|---|---|---|---|
+| First test (50 runs per fault) | **{pct(seen['first']['right_name'])}** | {pct(seen['first']['wrong_name'])} | {pct(seen['first']['no_name'])} |
+| Second test (400 runs per fault) | **{pct(seen['second']['right_name'])}** | {pct(seen['second']['wrong_name'])} | {pct(seen['second']['no_name'])} |
+
+Right name shown least often in the second test: {', '.join(f"fault {f} {pct(v['right_name'], 0)} (wrong name {pct(v['wrong_name'], 0)})" for f, v in hidden)}.
 
 Early names are often wrong, so the demo page and the operator note wait one hour before they name a fault; until then
 they only show the suspect sensors. After one hour the weakest fault is fault {worst_name[0]} ({pct(worst_name[1], 0)} correct).
@@ -292,14 +314,15 @@ sensors is in that area. Chance (3 random sensors) is shown for comparison. Test
 The "expected area" comes from the fault's own description (Downs and Vogel 1993), not from labelled data, so this is a
 sanity score, not a full root-cause benchmark. The remaining {20 - len(rc_best['faults'])} faults have no single expected area and are not scored.
 With only {len(rc_best['faults'])} faults and 50 runs each, differences of a few points between the columns are not meaningful.
+A much simpler rule, the 3 sensors whose hourly mean is furthest from normal, scores {pct(simple['first']['mean'], 0)} on the same runs.
 Fault 1 is a miss for every method: none puts a feed A+C sensor in its top 3, so for this fault the note points the
 operator to the wrong area.
 
 ## 4. Operator note
 
 Code writes the note from the hour after the alarm; nothing in it is generated freely. For {len(notes['notes'])} alarms (3 test runs of
-each fault; {notes['no_alarm']} runs had no alarm) the notes name {sum(moves.values())} suspect sensors: {moves['higher'] + moves['lower']} are clearly higher or lower than normal, {moves['swinging']} swing
-more than normal, and {moves['out of step']} sit near their usual level but stop moving with the other sensors as usual. The first version
+each fault; {notes['no_alarm']} runs had no alarm) the notes name {sum(moves.values())} suspect sensors: {moves['higher'] + moves['lower']} were clearly higher or lower than normal, {moves['swinging']} swung
+more than normal, and {moves['out of step']} sat near their usual level but stopped moving with the other sensors as usual. The first version
 called every one of them higher or lower. Three of the notes:
 
 {chr(10).join(f"- True fault {n['fault']}, run {n['run']}: *{n['note']}*" for n in samples)}
@@ -332,13 +355,14 @@ For a closer comparison with the first row, our detectors at 2% and 5% false ala
 
     block = (f"<!-- numbers:start -->\n"
              f"| | First test (50 runs per fault) | Second test (400 other unused runs per fault) |\n|---|---|---|\n"
-             f"| Fault detection (17 visible faults, about 1% false alarms) | **{pct(best['mean'])}** of faulty samples flagged ({best['name']}) | **{pct(fm(best["name"], "d"))}** ({pct(fr["before_shutdown"][best["name"]]["mean_detection_rate_17_faults"])} leaving out hours when the plant had already shut down) |\n"
+             f"| Fault detection (17 visible faults, about 1% false alarms) | **{pct(best['mean'])}** of faulty samples flagged ({best['name']}) | **{pct(fm(best["name"], "d"))}** |\n"
              f"| Plain PCA, same rules | {pct(next(r['mean'] for r in rows if r['name'] == 'PCA'))} | {pct(fm("PCA", "d"))} |\n"
+             f"| Dynamic PCA, the strongest classical method | {pct(dpca['mean'])}; alarm after {mins(dpca['delay'])} | {pct(fm("Dynamic PCA", "d"))}; {mins(fm("Dynamic PCA", "t"))} |\n"
              f"| Typical time to a confirmed alarm, from the first faulty reading | {mins(best['delay'])} | {mins(fm(best["name"], "t"))} |\n"
              f"| Confirmed false alarms on normal running | {best['per_day']:.1f} per day | {fm(best["name"], "a"):.1f} per day |\n"
-             f"| Naming the fault (17 faults), one hour after the alarm | {pct(nc['after_1_hour']['mean_17_faults'])} of alarms | {pct(fr['naming']['named_correctly_mean_17_faults'])} |\n"
+             f"| Fault name shown one hour after the alarm (17 faults) | right {pct(seen['first']['right_name'])}, wrong {pct(seen['first']['wrong_name'])}, otherwise none | right {pct(seen['second']['right_name'])}, wrong {pct(seen['second']['wrong_name'])} |\n"
              f"| Fault type never seen in training | flagged \"unfamiliar\" in {pct(uns['left_out_alarms_warned'], 0)} of alarms ({pct(uns['known_alarms_warned'], 0)} of known-fault alarms flagged) | {pct(fr['naming']['left_out_alarms_warned'], 0)} ({pct(fr['naming']['known_alarms_warned'], 0)}) |\n"
-             f"| Right plant area in the top 3 suspects | {pct(rc_headline, 0)} (chance {pct(rc_best['mean_chance_top3'], 0)}) | {pct(fr['rootcause']['hit_rate'], 0)} |\n"
+             f"| Right plant area in the top 3 suspects | {pct(rc_headline, 0)} (the 3 sensors furthest from normal: {pct(simple['first']['mean'], 0)}; chance {pct(rc_best['mean_chance_top3'], 0)}) | {pct(fr['rootcause']['hit_rate'], 0)} ({pct(simple['second']['mean'], 0)}), {fr['rootcause']['runs_per_fault']} runs per fault |\n"
              f"<!-- numbers:end -->")
     return results, block
 
@@ -364,7 +388,8 @@ def fresh_section(fr: dict, name: str) -> str:
     return f"""## 5. Second exam: runs nobody had looked at, and broken sensors
 
 Testing-file runs 1-400 had never been used for anything: eight times as many runs as the first test. Models, alarm level,
-smoothing and cut-offs stayed exactly as they were.
+smoothing and cut-offs stayed exactly as they were. All faults share the same 400 noise patterns (see section 1), so this is
+400 independent runs seen under each fault, not thousands of unrelated ones.
 
 | Detector | Detection rate, 17 visible faults | The same, without shutdown hours | False alarms (samples) | Confirmed false alarms per day |
 |---|---|---|---|---|

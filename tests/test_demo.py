@@ -63,3 +63,20 @@ def test_hosted_demo_accepts_visitors():
     root = Path(__file__).resolve().parents[1]
     address = [tomllib.loads((root / p / ".streamlit/config.toml").read_text())["server"]["address"] for p in ("", "demo")]
     assert address == ["127.0.0.1", "0.0.0.0"]
+
+
+@pytest.mark.parametrize("scenario", [0, "frozen", "drifting", 3, 4, 12, 18])
+def test_page_says_something_consistent(scenario):
+    """Draws the real page. Normal: nothing to check. An hour after an alarm: always a "Likely fault" part."""
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+    page = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "demo/streamlit_app.py"), default_timeout=120).run()
+    page.selectbox(key="scenario").set_value(scenario)
+    for run_id in bundle.RUNS:
+        page.selectbox[1].set_value(run_id)
+        page.slider(key="hours").set_value(16.0).run()
+        assert not page.exception
+        heads, alarmed = [h.value for h in page.subheader], bool(page.error)
+        assert ("Likely fault" in heads) == ("Top suspect sensors" in heads) == alarmed
+        assert any("Nothing to check" in i.value for i in page.info) != alarmed

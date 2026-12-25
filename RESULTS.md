@@ -77,25 +77,27 @@ up to 5% false alarms, scaled so that 1.0 is perfect.
 
 ### The three almost invisible faults
 
-Runs (of 50) with a confirmed alarm after hour 8, next to the same rule on runs with no fault at all. p is the chance of
-a difference this large if the fault changed nothing (one-sided Fisher test).
+Runs (of 50) with a confirmed alarm after hour 8, next to the same rule on runs with no fault at all. In this data set run N of
+every fault repeats the random noise of normal run N, so the runs are compared in pairs: "+" counts runs that alarm only
+with the fault, "-" runs that alarm only without it. p is the chance of a difference this large if the fault changed nothing
+(exact one-sided sign test on those pairs; an earlier version wrongly treated the two groups as independent).
 
 | Detector, seed | No fault | Fault 3 | Fault 9 | Fault 15 |
 |---|---|---|---|---|
-| PCA | 16 | 16 (p = 0.585) | 17 (p = 0.500) | 26 (p = 0.034) |
-| Dynamic PCA | 24 | 26 (p = 0.421) | 26 (p = 0.421) | 33 (p = 0.053) |
-| TCN, seed 0 | 18 | 24 (p = 0.156) | 33 (p = 0.002) | 32 (p = 0.004) |
-| TCN, seed 1 | 21 | 27 (p = 0.158) | 37 (p = 0.001) | 39 (p < 0.001) |
-| TCN, seed 2 | 23 | 28 (p = 0.212) | 41 (p < 0.001) | 38 (p = 0.002) |
-| LSTM autoencoder, seed 0 | 10 | 14 (p = 0.241) | 12 (p = 0.405) | 20 (p = 0.024) |
-| LSTM autoencoder, seed 1 | 7 | 8 (p = 0.500) | 10 (p = 0.298) | 16 (p = 0.028) |
-| LSTM autoencoder, seed 2 | 13 | 14 (p = 0.500) | 18 (p = 0.194) | 20 (p = 0.101) |
-| Dynamic PCA + TCN, seed 0 | 22 | 24 (p = 0.421) | 28 (p = 0.159) | 33 (p = 0.022) |
-| Dynamic PCA + TCN, seed 1 | 24 | 28 (p = 0.274) | 32 (p = 0.079) | 35 (p = 0.021) |
-| Dynamic PCA + TCN, seed 2 | 27 | 28 (p = 0.500) | 33 (p = 0.154) | 35 (p = 0.074) |
+| PCA | 16 | 16 (+0 -0, p = 1.000) | 17 (+1 -0, p = 0.500) | 26 (+10 -0, p < 0.001) |
+| Dynamic PCA | 24 | 26 (+2 -0, p = 0.250) | 26 (+2 -0, p = 0.250) | 33 (+10 -1, p = 0.006) |
+| TCN, seed 0 | 18 | 24 (+6 -0, p = 0.016) | 33 (+15 -0, p < 0.001) | 32 (+14 -0, p < 0.001) |
+| TCN, seed 1 | 21 | 27 (+6 -0, p = 0.016) | 37 (+16 -0, p < 0.001) | 39 (+18 -0, p < 0.001) |
+| TCN, seed 2 | 23 | 28 (+6 -1, p = 0.062) | 41 (+18 -0, p < 0.001) | 38 (+15 -0, p < 0.001) |
+| LSTM autoencoder, seed 0 | 10 | 14 (+4 -0, p = 0.062) | 12 (+2 -0, p = 0.250) | 20 (+10 -0, p < 0.001) |
+| LSTM autoencoder, seed 1 | 7 | 8 (+1 -0, p = 0.500) | 10 (+3 -0, p = 0.125) | 16 (+10 -1, p = 0.006) |
+| LSTM autoencoder, seed 2 | 13 | 14 (+2 -1, p = 0.500) | 18 (+5 -0, p = 0.031) | 20 (+9 -2, p = 0.033) |
+| Dynamic PCA + TCN, seed 0 | 22 | 24 (+3 -1, p = 0.312) | 28 (+6 -0, p = 0.016) | 33 (+11 -0, p < 0.001) |
+| Dynamic PCA + TCN, seed 1 | 24 | 28 (+4 -0, p = 0.062) | 32 (+9 -1, p = 0.011) | 35 (+11 -0, p < 0.001) |
+| Dynamic PCA + TCN, seed 2 | 27 | 28 (+2 -1, p = 0.500) | 33 (+6 -0, p = 0.016) | 35 (+8 -0, p = 0.004) |
 
-So fault 3 cannot be told from normal running. The TCN does pick up faults 9 and 15 more often than chance, but with so
-many alarms on normal runs under this rule, that is not useful detection.
+So the TCN does react to all three: clearly to faults 9 and 15, only slightly to fault 3. But the same rule also raises an alarm in
+18 to 23 of 50 runs with no fault at all, so for an operator this is not useful detection.
 
 ### Deep models alone (before smoothing)
 
@@ -135,6 +137,16 @@ confirmed (majority of the windows so far). "Wrong, no warning" uses the warning
 | 15 minutes (5 windows) | 86.9% | 86.6% | 9.5% |
 | 30 minutes (10 windows) | 91.4% | 92.9% | 3.4% |
 | **1 hour (20 windows), used** | 97.6% | 98.4% | 0.8% |
+
+A correct name is not always shown: it is held back when the pattern looks unfamiliar or a sensor looks frozen. What the operator
+really reads one hour after the alarm (mean of the 17 faults):
+
+| | Right name | Wrong name | No name, with the reason |
+|---|---|---|---|
+| First test (50 runs per fault) | **92.7%** | 0.8% | 6.5% |
+| Second test (400 runs per fault) | **89.1%** | 1.2% | 9.7% |
+
+Right name shown least often in the second test: fault 4 38% (wrong name 15%), fault 1 74% (wrong name 4%), fault 12 85% (wrong name 0%).
 
 Early names are often wrong, so the demo page and the operator note wait one hour before they name a fault; until then
 they only show the suspect sensors. After one hour the weakest fault is fault 4 (82% correct).
@@ -193,19 +205,20 @@ sensors is in that area. Chance (3 random sensors) is shown for comparison. Test
 The "expected area" comes from the fault's own description (Downs and Vogel 1993), not from labelled data, so this is a
 sanity score, not a full root-cause benchmark. The remaining 13 faults have no single expected area and are not scored.
 With only 7 faults and 50 runs each, differences of a few points between the columns are not meaningful.
+A much simpler rule, the 3 sensors whose hourly mean is furthest from normal, scores 41% on the same runs.
 Fault 1 is a miss for every method: none puts a feed A+C sensor in its top 3, so for this fault the note points the
 operator to the wrong area.
 
 ## 4. Operator note
 
 Code writes the note from the hour after the alarm; nothing in it is generated freely. For 60 alarms (3 test runs of
-each fault; 0 runs had no alarm) the notes name 180 suspect sensors: 90 are clearly higher or lower than normal, 15 swing
-more than normal, and 75 sit near their usual level but stop moving with the other sensors as usual. The first version
+each fault; 0 runs had no alarm) the notes name 180 suspect sensors: 90 were clearly higher or lower than normal, 15 swung
+more than normal, and 75 sat near their usual level but stopped moving with the other sensors as usual. The first version
 called every one of them higher or lower. Three of the notes:
 
-- True fault 4, run 451: *Alarm at 08:09. Best match, not a certainty: reactor cooling water inlet temperature (85% of recent windows agree). Check first: Reactor cooling water flow valve is higher than normal (45.02 vs 41.1 %); Reactor temperature is near its usual level (120.16 deg C) but does not move with the other sensors as usual; Reactor cooling water outlet temperature is near its usual level (94.6 deg C) but does not move with the other sensors as usual. Start with the reactor cooling area.*
-- True fault 14, run 451: *Alarm at 08:12. Best match, not a certainty: reactor cooling water valve (100% of recent windows agree). Check first: Reactor cooling water outlet temperature swings more than normal around its usual level (94.6 deg C); Reactor cooling water flow valve swings more than normal around its usual level (41.1 %); Condenser cooling water outlet temperature is near its usual level (77.26 deg C) but does not move with the other sensors as usual. Start with the reactor cooling area.*
-- True fault 17, run 451: *Alarm at 10:54. Best match, not a certainty: the pattern of simulated fault 17, whose cause was never published (100% of recent windows agree). Check first: Reactor cooling water outlet temperature is lower than normal (93.2 vs 94.6 deg C); D feed flow valve (stream 2) is near its usual level (63.05 %) but does not move with the other sensors as usual; D feed (stream 2) is near its usual level (3663.76 kg/h) but does not move with the other sensors as usual. Start with the reactor cooling area.*
+- True fault 4, run 451: *Alarm at 08:09. Best match, not a certainty: reactor cooling water inlet temperature (85% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water flow valve was higher than normal (45.02 vs 41.1 %); Reactor temperature was near its usual level (120.16 deg C) but did not move with the other sensors as usual; Reactor cooling water outlet temperature was near its usual level (94.6 deg C) but did not move with the other sensors as usual. Start with the reactor cooling area.*
+- True fault 14, run 451: *Alarm at 08:12. Best match, not a certainty: reactor cooling water valve (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water outlet temperature swung more than normal around its usual level (94.6 deg C); Reactor cooling water flow valve swung more than normal around its usual level (41.1 %); Condenser cooling water outlet temperature was near its usual level (77.26 deg C) but did not move with the other sensors as usual. Start with the reactor cooling area.*
+- True fault 17, run 451: *Alarm at 10:54. Best match, not a certainty: the pattern of simulated fault 17, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water outlet temperature was lower than normal (93.2 vs 94.6 deg C); D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual. Start with the reactor cooling area.*
 
 The first version let a small local language model word the note. The review found that its check let wrong statements
 through. With the facts locked in code the model could only repeat one fixed sentence, so it was removed.
@@ -213,12 +226,14 @@ through. With the facts locked in code the model could only repeat one fixed sen
 ## 5. Second exam: runs nobody had looked at, and broken sensors
 
 Testing-file runs 1-400 had never been used for anything: eight times as many runs as the first test. Models, alarm level,
-smoothing and cut-offs stayed exactly as they were.
+smoothing and cut-offs stayed exactly as they were. All faults share the same 400 noise patterns (see section 1), so this is
+400 independent runs seen under each fault, not thousands of unrelated ones.
 
 | Detector | Detection rate, 17 visible faults | The same, without shutdown hours | False alarms (samples) | Confirmed false alarms per day |
 |---|---|---|---|---|
 | TCN | 98.1% | 97.6% | 0.92% | 0.4 |
 | PCA | 85.9% | 85.3% | 0.82% | 0.3 |
+| Dynamic PCA | 95.7% | 94.9% | 1.09% | 0.4 |
 
 - **Naming one hour after the alarm:** 96.9% of 6,800 alarms. Weakest: fault 1 87%, fault 4 76%.
 - **"Unfamiliar" warning:** given on 76% of alarms from faults left out of training and 10% of known-fault alarms.
