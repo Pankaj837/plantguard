@@ -16,5 +16,6 @@ $PY -m src.plantguard.run_rootcause
 $PY -m src.plantguard.endtoend
 $PY -m src.plantguard.run_notes
 $PY -m src.plantguard.fresh
+$PY -m src.plantguard.bundle
 $PY -m src.plantguard.make_results
 $PY -m pytest -q

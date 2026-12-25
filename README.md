@@ -82,6 +82,18 @@ sensors (52, every 3 min)
 - **Operator notes carry facts, not judgement.** The facts match the sensors; nothing checks
   whether the first place to look is the wise one.
 
+## Try the demo in a minute
+
+No data download and no GPU: `demo/bundle` (14 MB) holds the trained models and two test runs of every scenario, the first two and
+not the best two. The models run on them live, and a test checks that the answers equal those of the full version.
+
+```bash
+pip install -r demo/requirements.txt          # Python 3.12
+streamlit run demo/streamlit_app.py
+```
+
+Press "Replay from hour 7" and watch the alarm come up, or break a sensor and see what the note says.
+
 ## Run it
 
 Needs Linux or WSL with Python 3.12; a GPU helps for the deep models but is not required.
@@ -106,7 +118,7 @@ The download is checked against the published MD5 sums. The data files are read 
 | `src/plantguard/curves.py`, `make_results.py` | threshold-free comparison; results documents from the reports |
 | `src/plantguard/instrument.py` | is it the plant, or one drifting instrument? |
 | `src/plantguard/fresh.py` | second exam: unused runs, plant shutdowns, broken sensors |
-| `src/plantguard/app.py` | live replay demo |
+| `src/plantguard/app.py`, `bundle.py`, `demo/` | live replay demo, and the small copy of the models and runs it can work from |
 | `reports/` | every measured result (JSON) and charts |
 | `tests/` | unit tests (no data needed) and data tests (skipped without the data) |
 

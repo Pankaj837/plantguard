@@ -61,11 +61,11 @@ class Instrument:
         return j if a[0] > self.limit_all and share[j] <= 1 else None
 
     @classmethod
-    def ready(cls):
+    def ready(cls, path=PATH):
         """The fitted check; fitted and saved on first use."""
         names = ("mean", "std", "center", "cov", "limit_all", "limits")
-        if not PATH.exists():
+        if not path.exists():
             m = cls.fit(normal_train(), runs(FF_TEST, 0, VAL_RUNS))
-            np.savez(PATH, **{n: getattr(m, n) for n in names})
-        z = np.load(PATH)
+            np.savez(path, **{n: getattr(m, n) for n in names})
+        z = np.load(path)
         return cls(*(z[n] for n in names))

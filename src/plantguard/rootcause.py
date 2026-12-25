@@ -30,9 +30,13 @@ def chance(area: str, top: int = TOP) -> float:
 
 class RootCause:
     """`detector` raises the alarm; `ranker` (default: the same detector) supplies per-sensor surprise;
-    `method` is "largest" or "first_moved"."""
-    def __init__(self, detector, ranker=None, method="largest"):
+    `method` is "largest" or "first_moved"; `limits`: saved threshold, sensor_band and still_limit (bundle.py), else they
+    are worked out from the normal validation runs."""
+    def __init__(self, detector, ranker=None, method="largest", limits=None):
         self.detector, self.ranker, self.method = detector, ranker or detector, method
+        if limits is not None:
+            self.threshold, self.sensor_band, self.still_limit = float(limits["threshold"]), limits["sensor_band"], limits["still_limit"]
+            return
         normal = runs(FF_TEST, 0, VAL_RUNS)
         self.threshold = metrics.threshold(detector.score(normal))
         c = self.ranker.contributions(normal).reshape(-1, len(SENSORS))
