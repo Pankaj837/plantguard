@@ -12,7 +12,7 @@ from src.plantguard.diagnose import Diagnoser
 from src.plantguard.endtoend import WAIT, unfamiliar, warning
 from src.plantguard.evaluate import F_TEST, FF_TEST, TEST_RUNS
 from src.plantguard.run_rootcause import chosen
-from src.plantguard.tep import FAULT_AFTER, FAULTS, SAMPLE_MINUTES, SENSORS, fill_bad, runs
+from src.plantguard.tep import FAULT_AFTER, FAULTS, SAMPLE_MINUTES, SENSORS, fill_bad, runs, still
 
 st.set_page_config(page_title="PlantGuard", layout="wide")
 
@@ -51,6 +51,12 @@ t_hours = np.arange(1, now + 1) * SAMPLE_MINUTES / 60
 
 for j in np.flatnonzero(bad.any(0)):
     st.warning(f"Sensor fault: {SENSORS[j][1]} had {int(bad[:, j].sum())} unusable readings; its last good value is used instead.")
+frozen, stopped = rc.frozen(seen)
+frozen = [j for j in frozen if not bad[-1, j]]                  # missing readings are already reported above
+for j in frozen:
+    st.warning(f"Sensor fault: {SENSORS[j][1]} has shown exactly the same value for {still(seen)[-1, j] * SAMPLE_MINUTES} minutes.")
+if stopped:
+    st.warning("All main measurements have stopped changing: the plant has shut down or the data feed has stopped.")
 left, right = st.columns([3, 2])
 with left:
     if alarm is None:
@@ -76,13 +82,16 @@ with right:
         ready = now - alarm >= WAIT                             # naming a fault sooner is often wrong (RESULTS.md)
         likely, conf, prob = dia.assess(seen, alarm) if ready else (None, None, None)
         facts = note.facts(seen, alarm, largest, det.mean, det.std, likely, conf,
-                           unfamiliar=ready and unfamiliar(fam, cut, seen, alarm, det, prob))
+                           unfamiliar=ready and unfamiliar(fam, cut, seen, alarm, det, prob), frozen=frozen)
         st.subheader("Check first" if ready else "Check first (early look)")
         for r in facts["suspects"]:
             st.write(f"**{r['area']}**: {note.reading(r)}")
         if not ready:
             st.subheader("Likely fault")
             st.write(f"Named one hour after the alarm, at {note.clock(alarm + WAIT)}. Earlier guesses are often wrong.")
+        elif frozen:
+            st.subheader("Likely fault")
+            st.write("Not named: a sensor looks frozen, so check that instrument first.")
         elif facts.get("unfamiliar_pattern"):
             st.subheader("Likely fault")
             st.write("Unfamiliar pattern: no known fault matches well. Treat it as a new kind of problem.")

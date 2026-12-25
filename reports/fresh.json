@@ -1,0 +1,1574 @@
+{
+  "runs": [
+    1,
+    400
+  ],
+  "detector": "TCN",
+  "detectors": {
+    "TCN": [
+      {
+        "threshold": 1.2207070241421463,
+        "normal": {
+          "false_alarm_rate": 0.009239583333333334,
+          "false_alarm_rate_95": [
+            0.008028385416666667,
+            0.010495182291666665
+          ],
+          "confirmed_false_alarms_per_day": 0.40125,
+          "confirmed_false_alarms_per_day_95": [
+            0.35125,
+            0.45125
+          ]
+        },
+        "faults": {
+          "1": {
+            "detection_rate": 0.9977468750000003,
+            "detection_rate_95": [
+              0.9976906250000002,
+              0.9978031250000002
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 12.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "2": {
+            "detection_rate": 0.9880312500000001,
+            "detection_rate_95": [
+              0.9877562500000002,
+              0.9883
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 36.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "3": {
+            "detection_rate": 0.013199999999999998,
+            "detection_rate_95": [
+              0.01159375,
+              0.01485
+            ],
+            "runs_detected": 220,
+            "runs": 400,
+            "median_delay_min": 964.5,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "4": {
+            "detection_rate": 0.9998625000000001,
+            "detection_rate_95": [
+              0.999825,
+              0.999896875
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 6.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "5": {
+            "detection_rate": 0.9992781250000001,
+            "detection_rate_95": [
+              0.9992155468749999,
+              0.999337578125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 9.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "6": {
+            "detection_rate": 1.0,
+            "detection_rate_95": [
+              1.0,
+              1.0
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 6.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "7": {
+            "detection_rate": 1.0,
+            "detection_rate_95": [
+              1.0,
+              1.0
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 6.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "8": {
+            "detection_rate": 0.980625,
+            "detection_rate_95": [
+              0.9798748437499999,
+              0.981328203125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 51.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "9": {
+            "detection_rate": 0.01901875,
+            "detection_rate_95": [
+              0.017043671875000003,
+              0.021100078125000005
+            ],
+            "runs_detected": 275,
+            "runs": 400,
+            "median_delay_min": 831.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "10": {
+            "detection_rate": 0.9635906249999999,
+            "detection_rate_95": [
+              0.9615187500000002,
+              0.965409765625
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 69.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "11": {
+            "detection_rate": 0.9897125,
+            "detection_rate_95": [
+              0.9890968749999999,
+              0.99031265625
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 27.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "12": {
+            "detection_rate": 0.991615625,
+            "detection_rate_95": [
+              0.99124375,
+              0.9919813281250001
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 24.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "13": {
+            "detection_rate": 0.9554250000000002,
+            "detection_rate_95": [
+              0.9533153906249999,
+              0.957525390625
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 105.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "14": {
+            "detection_rate": 0.998625,
+            "detection_rate_95": [
+              0.998534375,
+              0.9987125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 9.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "15": {
+            "detection_rate": 0.024340625000000005,
+            "detection_rate_95": [
+              0.022009062500000003,
+              0.02690015625
+            ],
+            "runs_detected": 308,
+            "runs": 400,
+            "median_delay_min": 892.5,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "16": {
+            "detection_rate": 0.983275,
+            "detection_rate_95": [
+              0.982409375,
+              0.9841437500000001
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 39.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "17": {
+            "detection_rate": 0.961328125,
+            "detection_rate_95": [
+              0.9591435156250001,
+              0.96339703125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 90.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "18": {
+            "detection_rate": 0.941359375,
+            "detection_rate_95": [
+              0.938461953125,
+              0.944231953125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 132.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "19": {
+            "detection_rate": 0.9934625,
+            "detection_rate_95": [
+              0.9931686718750001,
+              0.99375
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 21.0,
+            "pre_fault_alarm_rate": 0.00378125
+          },
+          "20": {
+            "detection_rate": 0.95233125,
+            "detection_rate_95": [
+              0.950465625,
+              0.9542253125000001
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 111.0,
+            "pre_fault_alarm_rate": 0.00378125
+          }
+        },
+        "summary": {
+          "mean_detection_rate_17_faults": 0.982133455882353,
+          "mean_detection_rate_all_20": 0.83764140625,
+          "false_alarm_rate": 0.009239583333333334,
+          "median_of_median_delays_min": 27.0
+        }
+      },
+      {
+        "threshold": 1.217446436941624,
+        "normal": {
+          "false_alarm_rate": 0.009263020833333333,
+          "false_alarm_rate_95": [
+            0.008072916666666667,
+            0.010492317708333334
+          ],
+          "confirmed_false_alarms_per_day": 0.4125,
+          "confirmed_false_alarms_per_day_95": [
+            0.36125,
+            0.4625
+          ]
+        },
+        "faults": {
+          "1": {
+            "detection_rate": 0.9977687500000002,
+            "detection_rate_95": [
+              0.9977125000000001,
+              0.9978250000000003
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 12.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "2": {
+            "detection_rate": 0.988075,
+            "detection_rate_95": [
+              0.9878093749999999,
+              0.988343828125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 36.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "3": {
+            "detection_rate": 0.013684375,
+            "detection_rate_95": [
+              0.01209046875,
+              0.015290781250000001
+            ],
+            "runs_detected": 237,
+            "runs": 400,
+            "median_delay_min": 954.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "4": {
+            "detection_rate": 0.9998625000000001,
+            "detection_rate_95": [
+              0.9998218750000001,
+              0.999896875
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 6.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "5": {
+            "detection_rate": 0.9966468749999998,
+            "detection_rate_95": [
+              0.9960905468749999,
+              0.9971562499999999
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 9.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "6": {
+            "detection_rate": 1.0,
+            "detection_rate_95": [
+              1.0,
+              1.0
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 6.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "7": {
+            "detection_rate": 1.0,
+            "detection_rate_95": [
+              1.0,
+              1.0
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 6.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "8": {
+            "detection_rate": 0.980715625,
+            "detection_rate_95": [
+              0.9799749218749999,
+              0.98138765625
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 51.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "9": {
+            "detection_rate": 0.020478125,
+            "detection_rate_95": [
+              0.018406250000000002,
+              0.022609921874999994
+            ],
+            "runs_detected": 290,
+            "runs": 400,
+            "median_delay_min": 898.5,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "10": {
+            "detection_rate": 0.9640968749999999,
+            "detection_rate_95": [
+              0.962078046875,
+              0.965903203125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 69.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "11": {
+            "detection_rate": 0.9897343749999998,
+            "detection_rate_95": [
+              0.9890967968749999,
+              0.99033125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 27.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "12": {
+            "detection_rate": 0.9916218750000002,
+            "detection_rate_95": [
+              0.99124375,
+              0.9920000781249999
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 24.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "13": {
+            "detection_rate": 0.95561875,
+            "detection_rate_95": [
+              0.9534494531250001,
+              0.957731328125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 105.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "14": {
+            "detection_rate": 0.998621875,
+            "detection_rate_95": [
+              0.9985250000000001,
+              0.9987125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 9.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "15": {
+            "detection_rate": 0.023909374999999997,
+            "detection_rate_95": [
+              0.021721171874999997,
+              0.026213437499999995
+            ],
+            "runs_detected": 314,
+            "runs": 400,
+            "median_delay_min": 880.5,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "16": {
+            "detection_rate": 0.9833500000000001,
+            "detection_rate_95": [
+              0.982456171875,
+              0.9842281249999999
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 39.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "17": {
+            "detection_rate": 0.9613125000000001,
+            "detection_rate_95": [
+              0.959152890625,
+              0.96338765625
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 90.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "18": {
+            "detection_rate": 0.941209375,
+            "detection_rate_95": [
+              0.938255859375,
+              0.9440814843750001
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 133.5,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "19": {
+            "detection_rate": 0.9935312499999999,
+            "detection_rate_95": [
+              0.9932218750000001,
+              0.993815625
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 21.0,
+            "pre_fault_alarm_rate": 0.00484375
+          },
+          "20": {
+            "detection_rate": 0.9521968749999999,
+            "detection_rate_95": [
+              0.95025625,
+              0.954075078125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 111.0,
+            "pre_fault_alarm_rate": 0.00484375
+          }
+        },
+        "summary": {
+          "mean_detection_rate_17_faults": 0.9820213235294116,
+          "mean_detection_rate_all_20": 0.83762171875,
+          "false_alarm_rate": 0.009263020833333333,
+          "median_of_median_delays_min": 27.0
+        }
+      },
+      {
+        "threshold": 1.2088025234043598,
+        "normal": {
+          "false_alarm_rate": 0.009127604166666668,
+          "false_alarm_rate_95": [
+            0.007992122395833332,
+            0.010354296874999998
+          ],
+          "confirmed_false_alarms_per_day": 0.44375,
+          "confirmed_false_alarms_per_day_95": [
+            0.38996875000000003,
+            0.5025
+          ]
+        },
+        "faults": {
+          "1": {
+            "detection_rate": 0.9978062500000001,
+            "detection_rate_95": [
+              0.9977500000000002,
+              0.9978625000000002
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 12.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "2": {
+            "detection_rate": 0.98828125,
+            "detection_rate_95": [
+              0.988024921875,
+              0.9885469531250002
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 36.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "3": {
+            "detection_rate": 0.014606250000000001,
+            "detection_rate_95": [
+              0.012946875000000002,
+              0.016313046874999997
+            ],
+            "runs_detected": 247,
+            "runs": 400,
+            "median_delay_min": 885.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "4": {
+            "detection_rate": 0.9999187500000001,
+            "detection_rate_95": [
+              0.9998875000000002,
+              0.99995
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 6.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "5": {
+            "detection_rate": 0.9487468750000001,
+            "detection_rate_95": [
+              0.945974296875,
+              0.95156328125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 9.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "6": {
+            "detection_rate": 1.0,
+            "detection_rate_95": [
+              1.0,
+              1.0
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 6.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "7": {
+            "detection_rate": 1.0,
+            "detection_rate_95": [
+              1.0,
+              1.0
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 6.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "8": {
+            "detection_rate": 0.9807625000000002,
+            "detection_rate_95": [
+              0.9800249218749999,
+              0.981418828125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 49.5,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "9": {
+            "detection_rate": 0.022456250000000004,
+            "detection_rate_95": [
+              0.020437421875,
+              0.024559765625
+            ],
+            "runs_detected": 320,
+            "runs": 400,
+            "median_delay_min": 822.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "10": {
+            "detection_rate": 0.96418125,
+            "detection_rate_95": [
+              0.962218515625,
+              0.965890703125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 69.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "11": {
+            "detection_rate": 0.9900718749999998,
+            "detection_rate_95": [
+              0.9894875000000001,
+              0.9906689843750001
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 27.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "12": {
+            "detection_rate": 0.9916624999999999,
+            "detection_rate_95": [
+              0.991287421875,
+              0.9920375
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 24.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "13": {
+            "detection_rate": 0.955784375,
+            "detection_rate_95": [
+              0.953634296875,
+              0.957918984375
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 105.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "14": {
+            "detection_rate": 0.9986937499999999,
+            "detection_rate_95": [
+              0.9986031249999999,
+              0.99878125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 9.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "15": {
+            "detection_rate": 0.026546875,
+            "detection_rate_95": [
+              0.024275,
+              0.028972109374999996
+            ],
+            "runs_detected": 324,
+            "runs": 400,
+            "median_delay_min": 730.5,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "16": {
+            "detection_rate": 0.9835968749999999,
+            "detection_rate_95": [
+              0.982721875,
+              0.984443984375
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 39.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "17": {
+            "detection_rate": 0.96136875,
+            "detection_rate_95": [
+              0.9592434375,
+              0.963453203125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 90.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "18": {
+            "detection_rate": 0.941475,
+            "detection_rate_95": [
+              0.93851859375,
+              0.9443282031250001
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 130.5,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "19": {
+            "detection_rate": 0.993796875,
+            "detection_rate_95": [
+              0.993493671875,
+              0.9940719531250001
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 21.0,
+            "pre_fault_alarm_rate": 0.00478125
+          },
+          "20": {
+            "detection_rate": 0.9526187500000001,
+            "detection_rate_95": [
+              0.950706171875,
+              0.9544968749999999
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 111.0,
+            "pre_fault_alarm_rate": 0.00478125
+          }
+        },
+        "summary": {
+          "mean_detection_rate_17_faults": 0.9793391544117647,
+          "mean_detection_rate_all_20": 0.8356187499999999,
+          "false_alarm_rate": 0.009127604166666668,
+          "median_of_median_delays_min": 27.0
+        }
+      }
+    ],
+    "PCA": [
+      {
+        "threshold": 0.7789427981491955,
+        "normal": {
+          "false_alarm_rate": 0.008229166666666666,
+          "false_alarm_rate_95": [
+            0.006768033854166666,
+            0.009862044270833334
+          ],
+          "confirmed_false_alarms_per_day": 0.31,
+          "confirmed_false_alarms_per_day_95": [
+            0.26375,
+            0.36125
+          ]
+        },
+        "faults": {
+          "1": {
+            "detection_rate": 0.9944937500000001,
+            "detection_rate_95": [
+              0.9943781250000001,
+              0.994615625
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 21.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "2": {
+            "detection_rate": 0.98295,
+            "detection_rate_95": [
+              0.9827217968749999,
+              0.9832
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 48.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "3": {
+            "detection_rate": 0.00936875,
+            "detection_rate_95": [
+              0.007790546875,
+              0.01112234375
+            ],
+            "runs_detected": 158,
+            "runs": 400,
+            "median_delay_min": 1062.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "4": {
+            "detection_rate": 0.998090625,
+            "detection_rate_95": [
+              0.997937421875,
+              0.9982374999999999
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 12.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "5": {
+            "detection_rate": 0.30165,
+            "detection_rate_95": [
+              0.296815390625,
+              0.306831328125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 15.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "6": {
+            "detection_rate": 1.0,
+            "detection_rate_95": [
+              1.0,
+              1.0
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 6.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "7": {
+            "detection_rate": 0.9992124999999998,
+            "detection_rate_95": [
+              0.9991531249999999,
+              0.9992687499999999
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 9.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "8": {
+            "detection_rate": 0.972196875,
+            "detection_rate_95": [
+              0.971212421875,
+              0.9731000781250001
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 69.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "9": {
+            "detection_rate": 0.010431249999999998,
+            "detection_rate_95": [
+              0.008699140625,
+              0.012328828124999996
+            ],
+            "runs_detected": 167,
+            "runs": 400,
+            "median_delay_min": 1047.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "10": {
+            "detection_rate": 0.6930124999999998,
+            "detection_rate_95": [
+              0.6816364062499999,
+              0.7042908593750001
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 150.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "11": {
+            "detection_rate": 0.979221875,
+            "detection_rate_95": [
+              0.9780250000000001,
+              0.9803688281249999
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 33.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "12": {
+            "detection_rate": 0.9875812500000001,
+            "detection_rate_95": [
+              0.986996796875,
+              0.9881468749999999
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 33.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "13": {
+            "detection_rate": 0.94718125,
+            "detection_rate_95": [
+              0.944896171875,
+              0.949390625
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 126.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "14": {
+            "detection_rate": 0.9976937500000002,
+            "detection_rate_95": [
+              0.9975937500000001,
+              0.99779375
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 12.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "15": {
+            "detection_rate": 0.013159375,
+            "detection_rate_95": [
+              0.011162499999999999,
+              0.015344140624999995
+            ],
+            "runs_detected": 190,
+            "runs": 400,
+            "median_delay_min": 984.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "16": {
+            "detection_rate": 0.56063125,
+            "detection_rate_95": [
+              0.550865546875,
+              0.570809609375
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 112.5,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "17": {
+            "detection_rate": 0.957196875,
+            "detection_rate_95": [
+              0.9550400000000001,
+              0.959313125
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 99.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "18": {
+            "detection_rate": 0.9331,
+            "detection_rate_95": [
+              0.92997140625,
+              0.9360689062499999
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 151.5,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "19": {
+            "detection_rate": 0.48456875,
+            "detection_rate_95": [
+              0.47515921874999995,
+              0.49470117187499996
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 69.0,
+            "pre_fault_alarm_rate": 0.003328125
+          },
+          "20": {
+            "detection_rate": 0.822140625,
+            "detection_rate_95": [
+              0.8193340625,
+              0.8252474218749999
+            ],
+            "runs_detected": 400,
+            "runs": 400,
+            "median_delay_min": 141.0,
+            "pre_fault_alarm_rate": 0.003328125
+          }
+        },
+        "summary": {
+          "mean_detection_rate_17_faults": 0.8594659926470588,
+          "mean_detection_rate_all_20": 0.7321940624999999,
+          "false_alarm_rate": 0.008229166666666666,
+          "median_of_median_delays_min": 48.0
+        }
+      }
+    ]
+  },
+  "naming": {
+    "per_fault": {
+      "1": {
+        "alarms": 400,
+        "named_correctly": 0.8675
+      },
+      "2": {
+        "alarms": 400,
+        "named_correctly": 1.0
+      },
+      "4": {
+        "alarms": 400,
+        "named_correctly": 0.7575
+      },
+      "5": {
+        "alarms": 400,
+        "named_correctly": 0.985
+      },
+      "6": {
+        "alarms": 400,
+        "named_correctly": 1.0
+      },
+      "7": {
+        "alarms": 400,
+        "named_correctly": 1.0
+      },
+      "8": {
+        "alarms": 400,
+        "named_correctly": 0.995
+      },
+      "10": {
+        "alarms": 400,
+        "named_correctly": 1.0
+      },
+      "11": {
+        "alarms": 400,
+        "named_correctly": 0.9975
+      },
+      "12": {
+        "alarms": 400,
+        "named_correctly": 0.9925
+      },
+      "13": {
+        "alarms": 400,
+        "named_correctly": 0.9675
+      },
+      "14": {
+        "alarms": 400,
+        "named_correctly": 1.0
+      },
+      "16": {
+        "alarms": 400,
+        "named_correctly": 1.0
+      },
+      "17": {
+        "alarms": 400,
+        "named_correctly": 0.98
+      },
+      "18": {
+        "alarms": 400,
+        "named_correctly": 0.96
+      },
+      "19": {
+        "alarms": 400,
+        "named_correctly": 1.0
+      },
+      "20": {
+        "alarms": 400,
+        "named_correctly": 0.9775
+      }
+    },
+    "named_correctly_mean_17_faults": 0.9694117647058824,
+    "known_alarms_warned": 0.09661764705882353,
+    "left_out_alarms_warned": 0.7614705882352941,
+    "alarms": 6800
+  },
+  "rootcause": {
+    "runs_per_fault": 200,
+    "hit_rate": 0.8571428571428571,
+    "chance": 0.1131221719457014,
+    "per_fault": {
+      "1": 0.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 1.0,
+      "11": 1.0,
+      "14": 1.0
+    }
+  },
+  "broken_sensors": {
+    "normal_runs": [
+      209,
+      364
+    ],
+    "runs_each": 156,
+    "hours_watched": 40.0,
+    "drift_std_per_hour": 0.5,
+    "nothing broken": {
+      "runs_with_alarm": 69,
+      "alarms_blamed_on_a_process_fault_before_the_frozen_check": 6,
+      "alarms_blamed_on_a_process_fault": 6,
+      "broken_sensor_among_top_3_suspects": 0,
+      "alarms_per_sensor": {
+        "xmeas_1": 2,
+        "xmeas_2": 1,
+        "xmeas_3": 2,
+        "xmeas_4": 1,
+        "xmeas_5": 1,
+        "xmeas_6": 1,
+        "xmeas_7": 3,
+        "xmeas_8": 2,
+        "xmeas_9": 0,
+        "xmeas_10": 2,
+        "xmeas_11": 2,
+        "xmeas_12": 0,
+        "xmeas_13": 3,
+        "xmeas_14": 1,
+        "xmeas_15": 1,
+        "xmeas_16": 3,
+        "xmeas_17": 1,
+        "xmeas_18": 0,
+        "xmeas_19": 1,
+        "xmeas_20": 2,
+        "xmeas_21": 1,
+        "xmeas_22": 1,
+        "xmeas_23": 1,
+        "xmeas_24": 1,
+        "xmeas_25": 1,
+        "xmeas_26": 2,
+        "xmeas_27": 0,
+        "xmeas_28": 1,
+        "xmeas_29": 2,
+        "xmeas_30": 2,
+        "xmeas_31": 2,
+        "xmeas_32": 2,
+        "xmeas_33": 2,
+        "xmeas_34": 0,
+        "xmeas_35": 2,
+        "xmeas_36": 2,
+        "xmeas_37": 0,
+        "xmeas_38": 1,
+        "xmeas_39": 1,
+        "xmeas_40": 3,
+        "xmeas_41": 1,
+        "xmv_1": 0,
+        "xmv_2": 1,
+        "xmv_3": 1,
+        "xmv_4": 0,
+        "xmv_5": 1,
+        "xmv_6": 2,
+        "xmv_7": 1,
+        "xmv_8": 1,
+        "xmv_9": 2,
+        "xmv_10": 3,
+        "xmv_11": 0
+      }
+    },
+    "frozen": {
+      "runs_with_alarm": 119,
+      "alarms_blamed_on_a_process_fault_before_the_frozen_check": 22,
+      "alarms_blamed_on_a_process_fault": 8,
+      "broken_sensor_among_top_3_suspects": 61,
+      "alarms_per_sensor": {
+        "xmeas_1": 3,
+        "xmeas_2": 3,
+        "xmeas_3": 3,
+        "xmeas_4": 1,
+        "xmeas_5": 0,
+        "xmeas_6": 1,
+        "xmeas_7": 3,
+        "xmeas_8": 2,
+        "xmeas_9": 1,
+        "xmeas_10": 3,
+        "xmeas_11": 3,
+        "xmeas_12": 3,
+        "xmeas_13": 3,
+        "xmeas_14": 1,
+        "xmeas_15": 3,
+        "xmeas_16": 3,
+        "xmeas_17": 3,
+        "xmeas_18": 3,
+        "xmeas_19": 3,
+        "xmeas_20": 3,
+        "xmeas_21": 3,
+        "xmeas_22": 3,
+        "xmeas_23": 3,
+        "xmeas_24": 1,
+        "xmeas_25": 2,
+        "xmeas_26": 3,
+        "xmeas_27": 3,
+        "xmeas_28": 1,
+        "xmeas_29": 2,
+        "xmeas_30": 3,
+        "xmeas_31": 3,
+        "xmeas_32": 2,
+        "xmeas_33": 2,
+        "xmeas_34": 0,
+        "xmeas_35": 1,
+        "xmeas_36": 1,
+        "xmeas_37": 0,
+        "xmeas_38": 3,
+        "xmeas_39": 0,
+        "xmeas_40": 3,
+        "xmeas_41": 1,
+        "xmv_1": 3,
+        "xmv_2": 3,
+        "xmv_3": 3,
+        "xmv_4": 1,
+        "xmv_5": 3,
+        "xmv_6": 3,
+        "xmv_7": 3,
+        "xmv_8": 3,
+        "xmv_9": 3,
+        "xmv_10": 3,
+        "xmv_11": 3
+      },
+      "measurements_flagged_within_an_hour": 1.0
+    },
+    "drifting": {
+      "runs_with_alarm": 156,
+      "alarms_blamed_on_a_process_fault_before_the_frozen_check": 36,
+      "alarms_blamed_on_a_process_fault": 36,
+      "broken_sensor_among_top_3_suspects": 84,
+      "alarms_per_sensor": {
+        "xmeas_1": 3,
+        "xmeas_2": 3,
+        "xmeas_3": 3,
+        "xmeas_4": 3,
+        "xmeas_5": 3,
+        "xmeas_6": 3,
+        "xmeas_7": 3,
+        "xmeas_8": 3,
+        "xmeas_9": 3,
+        "xmeas_10": 3,
+        "xmeas_11": 3,
+        "xmeas_12": 3,
+        "xmeas_13": 3,
+        "xmeas_14": 3,
+        "xmeas_15": 3,
+        "xmeas_16": 3,
+        "xmeas_17": 3,
+        "xmeas_18": 3,
+        "xmeas_19": 3,
+        "xmeas_20": 3,
+        "xmeas_21": 3,
+        "xmeas_22": 3,
+        "xmeas_23": 3,
+        "xmeas_24": 3,
+        "xmeas_25": 3,
+        "xmeas_26": 3,
+        "xmeas_27": 3,
+        "xmeas_28": 3,
+        "xmeas_29": 3,
+        "xmeas_30": 3,
+        "xmeas_31": 3,
+        "xmeas_32": 3,
+        "xmeas_33": 3,
+        "xmeas_34": 3,
+        "xmeas_35": 3,
+        "xmeas_36": 3,
+        "xmeas_37": 3,
+        "xmeas_38": 3,
+        "xmeas_39": 3,
+        "xmeas_40": 3,
+        "xmeas_41": 3,
+        "xmv_1": 3,
+        "xmv_2": 3,
+        "xmv_3": 3,
+        "xmv_4": 3,
+        "xmv_5": 3,
+        "xmv_6": 3,
+        "xmv_7": 3,
+        "xmv_8": 3,
+        "xmv_9": 3,
+        "xmv_10": 3,
+        "xmv_11": 3
+      }
+    }
+  },
+  "broken_sensors_first_look": {
+    "normal_runs": [
+      1,
+      208
+    ],
+    "runs_each": 208,
+    "hours_watched": 40.0,
+    "drift_std_per_hour": 0.5,
+    "nothing broken": {
+      "runs_with_alarm": 102,
+      "alarms_blamed_on_a_process_fault_before_the_frozen_check": 7,
+      "alarms_blamed_on_a_process_fault": 7,
+      "broken_sensor_among_top_3_suspects": 4,
+      "alarms_per_sensor": {
+        "xmeas_1": 2,
+        "xmeas_2": 2,
+        "xmeas_3": 2,
+        "xmeas_4": 2,
+        "xmeas_5": 3,
+        "xmeas_6": 3,
+        "xmeas_7": 2,
+        "xmeas_8": 3,
+        "xmeas_9": 0,
+        "xmeas_10": 2,
+        "xmeas_11": 1,
+        "xmeas_12": 2,
+        "xmeas_13": 2,
+        "xmeas_14": 2,
+        "xmeas_15": 0,
+        "xmeas_16": 2,
+        "xmeas_17": 3,
+        "xmeas_18": 2,
+        "xmeas_19": 3,
+        "xmeas_20": 1,
+        "xmeas_21": 3,
+        "xmeas_22": 3,
+        "xmeas_23": 2,
+        "xmeas_24": 3,
+        "xmeas_25": 1,
+        "xmeas_26": 2,
+        "xmeas_27": 2,
+        "xmeas_28": 1,
+        "xmeas_29": 3,
+        "xmeas_30": 4,
+        "xmeas_31": 1,
+        "xmeas_32": 2,
+        "xmeas_33": 2,
+        "xmeas_34": 3,
+        "xmeas_35": 1,
+        "xmeas_36": 1,
+        "xmeas_37": 4,
+        "xmeas_38": 1,
+        "xmeas_39": 1,
+        "xmeas_40": 1,
+        "xmeas_41": 2,
+        "xmv_1": 1,
+        "xmv_2": 1,
+        "xmv_3": 1,
+        "xmv_4": 2,
+        "xmv_5": 3,
+        "xmv_6": 1,
+        "xmv_7": 3,
+        "xmv_8": 1,
+        "xmv_9": 3,
+        "xmv_10": 2,
+        "xmv_11": 2
+      }
+    },
+    "frozen": {
+      "runs_with_alarm": 160,
+      "alarms_blamed_on_a_process_fault_before_the_frozen_check": 24,
+      "alarms_blamed_on_a_process_fault": 8,
+      "broken_sensor_among_top_3_suspects": 87,
+      "alarms_per_sensor": {
+        "xmeas_1": 4,
+        "xmeas_2": 4,
+        "xmeas_3": 4,
+        "xmeas_4": 4,
+        "xmeas_5": 3,
+        "xmeas_6": 3,
+        "xmeas_7": 4,
+        "xmeas_8": 3,
+        "xmeas_9": 1,
+        "xmeas_10": 4,
+        "xmeas_11": 4,
+        "xmeas_12": 4,
+        "xmeas_13": 4,
+        "xmeas_14": 2,
+        "xmeas_15": 3,
+        "xmeas_16": 4,
+        "xmeas_17": 4,
+        "xmeas_18": 4,
+        "xmeas_19": 4,
+        "xmeas_20": 4,
+        "xmeas_21": 4,
+        "xmeas_22": 4,
+        "xmeas_23": 4,
+        "xmeas_24": 2,
+        "xmeas_25": 1,
+        "xmeas_26": 4,
+        "xmeas_27": 4,
+        "xmeas_28": 1,
+        "xmeas_29": 4,
+        "xmeas_30": 4,
+        "xmeas_31": 2,
+        "xmeas_32": 0,
+        "xmeas_33": 2,
+        "xmeas_34": 3,
+        "xmeas_35": 1,
+        "xmeas_36": 1,
+        "xmeas_37": 1,
+        "xmeas_38": 4,
+        "xmeas_39": 0,
+        "xmeas_40": 1,
+        "xmeas_41": 1,
+        "xmv_1": 4,
+        "xmv_2": 4,
+        "xmv_3": 4,
+        "xmv_4": 2,
+        "xmv_5": 4,
+        "xmv_6": 4,
+        "xmv_7": 4,
+        "xmv_8": 3,
+        "xmv_9": 4,
+        "xmv_10": 4,
+        "xmv_11": 4
+      },
+      "measurements_flagged_within_an_hour": 1.0
+    },
+    "drifting": {
+      "runs_with_alarm": 208,
+      "alarms_blamed_on_a_process_fault_before_the_frozen_check": 46,
+      "alarms_blamed_on_a_process_fault": 46,
+      "broken_sensor_among_top_3_suspects": 102,
+      "alarms_per_sensor": {
+        "xmeas_1": 4,
+        "xmeas_2": 4,
+        "xmeas_3": 4,
+        "xmeas_4": 4,
+        "xmeas_5": 4,
+        "xmeas_6": 4,
+        "xmeas_7": 4,
+        "xmeas_8": 4,
+        "xmeas_9": 4,
+        "xmeas_10": 4,
+        "xmeas_11": 4,
+        "xmeas_12": 4,
+        "xmeas_13": 4,
+        "xmeas_14": 4,
+        "xmeas_15": 4,
+        "xmeas_16": 4,
+        "xmeas_17": 4,
+        "xmeas_18": 4,
+        "xmeas_19": 4,
+        "xmeas_20": 4,
+        "xmeas_21": 4,
+        "xmeas_22": 4,
+        "xmeas_23": 4,
+        "xmeas_24": 4,
+        "xmeas_25": 4,
+        "xmeas_26": 4,
+        "xmeas_27": 4,
+        "xmeas_28": 4,
+        "xmeas_29": 4,
+        "xmeas_30": 4,
+        "xmeas_31": 4,
+        "xmeas_32": 4,
+        "xmeas_33": 4,
+        "xmeas_34": 4,
+        "xmeas_35": 4,
+        "xmeas_36": 4,
+        "xmeas_37": 4,
+        "xmeas_38": 4,
+        "xmeas_39": 4,
+        "xmeas_40": 4,
+        "xmeas_41": 4,
+        "xmv_1": 4,
+        "xmv_2": 4,
+        "xmv_3": 4,
+        "xmv_4": 4,
+        "xmv_5": 4,
+        "xmv_6": 4,
+        "xmv_7": 4,
+        "xmv_8": 4,
+        "xmv_9": 4,
+        "xmv_10": 4,
+        "xmv_11": 4
+      }
+    }
+  },
+  "frozen_check": {
+    "normal_hourly_checks": 18800,
+    "normal_flagged": 5.319148936170213e-05,
+    "fault_alarms_flagged": {
+      "1": 0.0,
+      "2": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0,
+      "10": 0.0,
+      "11": 0.0,
+      "12": 0.0,
+      "13": 0.0,
+      "14": 0.0,
+      "16": 0.0,
+      "17": 0.0,
+      "18": 0.0,
+      "19": 0.0,
+      "20": 0.0
+    }
+  },
+  "before_shutdown": {
+    "runs_with_shutdown": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 400,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 84,
+      "13": 32,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 390,
+      "19": 0,
+      "20": 0
+    },
+    "share_of_faulty_samples_after_shutdown": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.8520812499999999,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0,
+      "10": 0.0,
+      "11": 0.0,
+      "12": 0.0868875,
+      "13": 0.031834375,
+      "14": 0.0,
+      "15": 0.0,
+      "16": 0.0,
+      "17": 0.0,
+      "18": 0.567525,
+      "19": 0.0,
+      "20": 0.0
+    },
+    "TCN": {
+      "per_fault": {
+        "1": 0.9977468750000003,
+        "2": 0.9880312500000001,
+        "3": 0.013199999999999998,
+        "4": 0.9998625000000001,
+        "5": 0.9992781250000001,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 0.980625,
+        "9": 0.01901875,
+        "10": 0.9635906249999999,
+        "11": 0.9897125,
+        "12": 0.9897300097929557,
+        "13": 0.952801901793565,
+        "14": 0.998625,
+        "15": 0.024340625000000005,
+        "16": 0.983275,
+        "17": 0.961328125,
+        "18": 0.8485229114797787,
+        "19": 0.9934625,
+        "20": 0.95233125
+      },
+      "mean_detection_rate_17_faults": 0.9764072690038998
+    },
+    "PCA": {
+      "per_fault": {
+        "1": 0.9944937500000001,
+        "2": 0.98295,
+        "3": 0.00936875,
+        "4": 0.998090625,
+        "5": 0.30165,
+        "6": 1.0,
+        "7": 0.9992124999999998,
+        "8": 0.972196875,
+        "9": 0.010431249999999998,
+        "10": 0.6930124999999998,
+        "11": 0.979221875,
+        "12": 0.9846046565625889,
+        "13": 0.9441116197660944,
+        "14": 0.9976937500000002,
+        "15": 0.013159375,
+        "16": 0.56063125,
+        "17": 0.957196875,
+        "18": 0.8262746204110385,
+        "19": 0.48456875,
+        "20": 0.822140625
+      },
+      "mean_detection_rate_17_faults": 0.8528264865729248
+    }
+  }
+}

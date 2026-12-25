@@ -16,7 +16,7 @@ import numpy as np
 
 from src.plantguard import metrics
 from src.plantguard.evaluate import F_TEST, FF_TEST, TEST_RUNS, VAL_RUNS
-from src.plantguard.tep import FAULT_AFTER, FAULT_AREA, FAULTS, SENSORS, fill_bad, runs, sensor_index
+from src.plantguard.tep import CONTINUOUS, FAULT_AFTER, FAULT_AREA, FAULTS, MEASURED, SENSORS, fill_bad, runs, sensor_index, still
 
 HOUR = 20                                         # samples in one hour (3 minutes each)
 LOOK_BACK = 40                                    # samples before the alarm searched by "first_moved"
@@ -37,6 +37,16 @@ class RootCause:
         self.threshold = metrics.threshold(detector.score(normal))
         c = self.ranker.contributions(normal).reshape(-1, len(SENSORS))
         self.sensor_band = np.quantile(c, 0.99, axis=0)
+        self.still_limit = 2 * np.max([still(r).max(0) for r in normal], axis=0)     # twice the longest pause in normal running
+
+    def frozen(self, run):
+        """(sensors that look frozen now, whether everything stopped at once). A measurement is frozen when it has shown
+        exactly the same value for twice as long as it ever did in normal validation runs. When half of the continuous
+        measurements or more stop together it is the plant or the data feed, not one instrument."""
+        long = still(run)[-1] >= self.still_limit
+        if long[:CONTINUOUS].sum() >= CONTINUOUS / 2:
+            return [], True
+        return [int(j) for j in np.flatnonzero(long[:MEASURED])], False
 
     def alarm(self, run, start=FAULT_AFTER["testing"]):
         """Index of the first confirmed alarm from `start` on, or None."""

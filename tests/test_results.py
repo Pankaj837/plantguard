@@ -3,7 +3,7 @@ import pytest
 
 from src.plantguard.evaluate import REPORTS, ROOT
 
-NEEDED = ["baselines", "deep", "compare", "diagnosis", "rootcause", "notes", "endtoend", "curves"]
+NEEDED = ["baselines", "deep", "compare", "diagnosis", "rootcause", "notes", "endtoend", "curves", "fresh"]
 pytestmark = pytest.mark.skipif(not all((REPORTS / f"{n}.json").exists() for n in NEEDED),
                                 reason="reports not built yet (run setup/run_all.sh)")
 

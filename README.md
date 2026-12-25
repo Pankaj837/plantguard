@@ -4,20 +4,20 @@
 operator.** Built and measured on the Tennessee Eastman process, the standard public benchmark for plant monitoring.
 
 > This is a **simulation** benchmark, not a real plant. Every number below was measured on held-out simulation runs
-> that were not used for any design choice.
+> that were not used for any design choice; the second test was run after everything was final.
 
 ## Results
 
 <!-- numbers:start -->
-| | Result on held-out test runs |
-|---|---|
-| Fault detection (17 visible faults, about 1% false alarms) | **98.1%** of faulty samples flagged (TCN) |
-| Plain PCA, same rules | 85.8% |
-| Typical time to a confirmed alarm | 27 min |
-| Confirmed false alarms on normal running | 0.4 per day |
-| Naming the fault (17 faults), one hour after the alarm | 98.4% of alarms |
-| Fault type never seen in training | flagged "unfamiliar" in 76% of alarms (7% of known-fault alarms flagged) |
-| Right plant area in the top 3 suspects | 86% (chance 11%) |
+| | First test (50 runs per fault) | Second test (400 other unused runs per fault) |
+|---|---|---|
+| Fault detection (17 visible faults, about 1% false alarms) | **98.1%** of faulty samples flagged (TCN) | **98.1%** (97.6% leaving out hours when the plant had already shut down) |
+| Plain PCA, same rules | 85.8% | 85.9% |
+| Typical time to a confirmed alarm | 27 min | 27 min |
+| Confirmed false alarms on normal running | 0.4 per day | 0.4 per day |
+| Naming the fault (17 faults), one hour after the alarm | 98.4% of alarms | 96.9% |
+| Fault type never seen in training | flagged "unfamiliar" in 76% of alarms (7% of known-fault alarms flagged) | 76% (10%) |
+| Right plant area in the top 3 suspects | 86% (chance 11%) | 86% |
 <!-- numbers:end -->
 
 Full tables, per-fault numbers, seed ranges and charts: [RESULTS.md](RESULTS.md).
@@ -50,7 +50,8 @@ sensors (52, every 3 min)
    the top three sensors do, and where to start. A language model was tried for the wording and removed: free to word the
    facts it could get them wrong, and with the facts locked it added nothing.
 5. **Demo.** A Streamlit page replays a test run as if it were live. A missing or impossible reading is replaced by the
-   sensor's last good value and shown as a sensor fault; an alarm that goes quiet for an hour is cleared.
+   sensor's last good value and shown as a sensor fault; a frozen measurement is reported as a possible instrument
+   fault instead of being given a process-fault name; an alarm that goes quiet for an hour is cleared.
 
 ## How it is kept honest
 
@@ -73,6 +74,7 @@ sensors (52, every 3 min)
   pattern" warning does not always fire (RESULTS.md); those alarms get a wrong name.
 - **Root cause is a sanity score.** It is scored on 7 faults against the area named in the fault description, and
   fault 1 is missed by every method.
+- **A slowly drifting sensor still fools it**: about 1 in 4 of its alarms get the name of a process fault (RESULTS.md, section 5).
 - **Smoothing trades speed for fewer misses.** Averaging the last hour adds delay; the delay is reported for every
   detector.
 - **Operator notes carry facts, not judgement.** The facts match the sensors; nothing checks
@@ -100,6 +102,7 @@ The download is checked against the published MD5 sums. The data files are read 
 | `src/plantguard/diagnose.py`, `endtoend.py` | which fault, named at alarm time, and the never-seen-fault test |
 | `src/plantguard/rootcause.py`, `note.py` | where to look, operator note |
 | `src/plantguard/curves.py`, `make_results.py` | threshold-free comparison; results documents from the reports |
+| `src/plantguard/fresh.py` | second exam: unused runs, plant shutdowns, broken sensors |
 | `src/plantguard/app.py` | live replay demo |
 | `reports/` | every measured result (JSON) and charts |
 | `tests/` | unit tests (no data needed) and data tests (skipped without the data) |

@@ -235,3 +235,43 @@ def test_warning_cutoffs_keep_known_alarms_within_the_limit():
         assert 0.08 < np.mean([strange(cut, a, b) for a, b in zip(d, p)]) <= WARN_SHARE + 1 / 850
     both = cutoffs(d, p)["both"]
     assert strange(both, 11, 1.0) and strange(both, 0, -0.1) and not strange(both, 0, 1.0)
+
+
+def test_still_counts_repeats_and_finds_a_shutdown():
+    from src.plantguard.tep import still, stop_sample
+    run = np.random.default_rng(0).normal(size=(100, 52))
+    assert still(run).max() == 1 and stop_sample(run) is None
+    run[60:, 3] = run[59, 3]
+    assert still(run)[59, 3] == 1 and still(run)[-1, 3] == 41 and stop_sample(run) is None
+    run[50:] = run[49]
+    assert stop_sample(run) == 50 and (run[50:] == run[49]).all()
+
+
+def test_frozen_measurement_is_reported_but_not_a_resting_valve_or_a_stopped_plant():
+    from src.plantguard.rootcause import RootCause
+    rc = RootCause.__new__(RootCause)
+    rc.still_limit = np.full(52, 10)
+    run = np.random.default_rng(0).normal(size=(100, 52))
+    assert rc.frozen(run) == ([], False)
+    run[80:, [6, 45]] = run[79, [6, 45]]                    # a measurement and a valve signal
+    assert rc.frozen(run) == ([6], False)
+    assert rc.frozen(run[:85]) == ([], False)               # not yet long enough
+    run[80:] = run[79]
+    assert rc.frozen(run) == ([], True)
+
+
+def test_note_sends_the_operator_to_a_frozen_instrument_and_names_no_fault():
+    mean, std = np.zeros(52), np.ones(52)
+    f = note.facts(np.zeros((60, 52)), 10, [0, 1, 2], mean, std, likely_fault=4, confidence=0.9, frozen=[6])
+    text = note.write(f)
+    assert "likely_fault" not in f and "Reactor pressure stopped changing" in text and "cooling" not in text
+
+
+def test_broken_changes_one_sensor_only_after_it_breaks():
+    from src.plantguard.fresh import BREAK_AT, broken
+    run = np.random.default_rng(0).normal(size=(300, 52))
+    for how in ("frozen", "drifting"):
+        r = broken(run, 7, how, np.ones(52))
+        assert (r[:BREAK_AT] == run[:BREAK_AT]).all() and (np.delete(r, 7, 1) == np.delete(run, 7, 1)).all()
+    assert (broken(run, 7, "frozen", np.ones(52))[BREAK_AT:, 7] == run[BREAK_AT - 1, 7]).all()
+    assert np.isclose((broken(run, 7, "drifting", np.ones(52)) - run)[BREAK_AT + 19, 7], 0.5)      # after one hour

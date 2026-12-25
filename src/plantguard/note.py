@@ -13,9 +13,11 @@ def clock(sample_index: int) -> str:
     return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
 
-def facts(run, alarm, suspects, mean, std, likely_fault=None, confidence=None, hour=20, unfamiliar=False) -> dict:
+def facts(run, alarm, suspects, mean, std, likely_fault=None, confidence=None, hour=20, unfamiliar=False,
+          frozen=()) -> dict:
     """run: (T, 52) raw sensor values; suspects: sensor indices, best first; mean/std: normal operation.
-    `unfamiliar`: the classifier is unsure (see endtoend.py), so no fault is named."""
+    `unfamiliar`: the classifier is unsure (see endtoend.py), so no fault is named.
+    `frozen`: measurements that have stopped changing (RootCause.frozen); then the instrument comes first and no fault is named."""
     if not 0 <= alarm < len(run):
         raise ValueError(f"alarm index {alarm} is outside the run ({len(run)} samples)")
     hour_after = fill_bad(run, mean)[0][alarm:alarm + hour]
@@ -31,7 +33,9 @@ def facts(run, alarm, suspects, mean, std, likely_fault=None, confidence=None, h
                      "now": round(float(seg[j]), 2) + 0.0, "normal": round(float(mean[j]), 2),
                      "behaviour": behaviour, "spread_from_normal": round(abs(float(z)), 1)})
     out = {"alarm_time": clock(alarm + 1), "suspects": rows}
-    if likely_fault and unfamiliar:
+    if frozen:
+        out["frozen_sensors"] = [SENSORS[j][1] for j in frozen]
+    elif likely_fault and unfamiliar:
         out["unfamiliar_pattern"] = True
     elif likely_fault:
         name = FAULTS[likely_fault][0]
@@ -52,7 +56,9 @@ def reading(r: dict) -> str:
 
 def write(f: dict) -> str:
     out = [f"Alarm at {f['alarm_time']}."]
-    if f.get("unfamiliar_pattern"):
+    if f.get("frozen_sensors"):
+        out.append(f"Possible instrument fault: {', '.join(f['frozen_sensors'])} stopped changing. Check the instrument before the process.")
+    elif f.get("unfamiliar_pattern"):
         out.append("No known fault matches well: treat it as a new kind of problem.")
     elif "likely_fault" in f:
         name = f["likely_fault"]

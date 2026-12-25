@@ -143,6 +143,25 @@ def fill_bad(runs_: np.ndarray, normal: np.ndarray):
     return np.where(last < 0, np.asarray(normal)[:N_SENSORS], filled).astype(x.dtype), bad
 
 
+MEASURED = 41                       # the first 41 columns are measurements, the other 11 are valve positions
+CONTINUOUS = 22                     # of these, the first 22 are read at every sample; the analysers update more slowly
+
+
+def still(run: np.ndarray) -> np.ndarray:
+    """(T, 52) -> for every sample and sensor, for how many samples in a row it has shown exactly this value."""
+    same = np.zeros(run.shape, bool)
+    same[1:] = run[1:] == run[:-1]
+    t = np.arange(len(run))[:, None]
+    return t - np.maximum.accumulate(np.where(same, 0, t), axis=0) + 1
+
+
+def stop_sample(run: np.ndarray, at_least: int = 20):
+    """First sample from which all continuous measurements stay exactly the same until the end of the run (the simulated
+    plant has shut down and its last values are repeated), or None."""
+    n = int(still(run)[-1, :CONTINUOUS].min())
+    return len(run) - n + 1 if n > at_least else None
+
+
 def labels(kind: str) -> np.ndarray:
     """True where the fault is active, for one run of the given kind."""
     t = np.arange(1, RUN_LENGTH[kind] + 1)

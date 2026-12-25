@@ -209,7 +209,40 @@ called every one of them higher or lower. Three of the notes:
 The first version let a small local language model word the note. The review found that its check let wrong statements
 through. With the facts locked in code the model could only repeat one fixed sentence, so it was removed.
 
-## 5. Published results, for context only
+## 5. Second exam: runs nobody had looked at, and broken sensors
+
+Testing-file runs 1-400 had never been used for anything: eight times as many runs as the first test. Models, alarm level,
+smoothing and cut-offs stayed exactly as they were.
+
+| Detector | Detection rate, 17 visible faults | The same, without shutdown hours | False alarms (samples) | Confirmed false alarms per day |
+|---|---|---|---|---|
+| TCN | 98.1% | 97.6% | 0.92% | 0.4 |
+| PCA | 85.9% | 85.3% | 0.82% | 0.3 |
+
+- **Naming one hour after the alarm:** 96.9% of 6,800 alarms. Weakest: fault 1 87%, fault 4 76%.
+- **"Unfamiliar" warning:** given on 76% of alarms from faults left out of training and 10% of known-fault alarms.
+- **Right plant area in the top 3 suspects:** 86% (chance 11%; 200 runs per fault).
+
+**Shutdown hours.** In some faulty runs the simulated plant trips, and the file repeats its last values until the end
+(runs out of 400: fault 6 400, fault 12 84, fault 13 32, fault 18 390). Those hours are easy to flag, so the third column leaves them out. The
+single-seed TCN drops from 98.2% to 97.6%, mostly because of fault 18 (85% without them).
+
+**Broken sensors.** Normal runs in which one sensor (each of the 52 in turn) freezes, or drifts by 0.5 normal standard deviations per
+hour, watched for 40 hours:
+
+| One sensor is | Runs with an alarm | Alarms given a process-fault name, first version | Now | Broken sensor among the top 3 suspects |
+|---|---|---|---|---|
+| nothing broken | 69 of 156 | 6 | 6 | 0 |
+| frozen | 119 of 156 | 22 | 8 | 61 |
+| drifting | 156 of 156 | 36 | 36 | 84 |
+
+The first version sometimes gave a dead instrument the name of a process fault. Now a measurement that shows exactly the same
+value for twice as long as it ever did in normal validation runs is reported as a possible instrument fault, and no process fault is
+named. It caught 100% of frozen measurements within an hour, spoke up in 1 of 18,800 hourly checks of normal runs, and hid the
+name of 0% of real fault alarms. Frozen valve signals are not checked, because a valve can rest at its limit.
+A slowly **drifting** sensor is still a weak spot: it always raises an alarm in the end, and 23% of those alarms get the name of a process fault.
+
+## 6. Published results, for context only
 
 These numbers are copied from the papers (open arXiv or open-access versions), not reproduced here. The setups differ,
 so they are **not** a fair league table: most use the older single-run TEP set (one test run per fault, which includes

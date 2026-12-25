@@ -306,7 +306,7 @@ called every one of them higher or lower. Three of the notes:
 The first version let a small local language model word the note. The review found that its check let wrong statements
 through. With the facts locked in code the model could only repeat one fixed sentence, so it was removed.
 
-## 5. Published results, for context only
+{fresh_section(load("fresh"), best["name"])}## 6. Published results, for context only
 
 These numbers are copied from the papers (open arXiv or open-access versions), not reproduced here. The setups differ,
 so they are **not** a fair league table: most use the older single-run TEP set (one test run per fault, which includes
@@ -322,17 +322,71 @@ For a closer comparison with the first row, our detectors at 2% and 5% false ala
                  f"{pct(d['detection_rate_17_faults'][d['false_alarm_rate'].index(0.05)])} at 5% (17 faults)"
                  for n, d in cur.items()) + """
 """
+    fr = load("fresh")
+
+    def fm(name, what):                                  # mean over seeds on the second test (median for the delay)
+        get = {"d": lambda r: r["summary"]["mean_detection_rate_17_faults"], "t": lambda r: r["summary"]["median_of_median_delays_min"],
+               "a": lambda r: r["normal"]["confirmed_false_alarms_per_day"]}[what]
+        return float((np.median if what == "t" else np.mean)([get(r) for r in fr["detectors"][name]]))
+
     block = (f"<!-- numbers:start -->\n"
-             f"| | Result on held-out test runs |\n|---|---|\n"
-             f"| Fault detection (17 visible faults, about 1% false alarms) | **{pct(best['mean'])}** of faulty samples flagged ({best['name']}) |\n"
-             f"| Plain PCA, same rules | {pct(next(r['mean'] for r in rows if r['name'] == 'PCA'))} |\n"
-             f"| Typical time to a confirmed alarm | {mins(best['delay'])} |\n"
-             f"| Confirmed false alarms on normal running | {best['per_day']:.1f} per day |\n"
-             f"| Naming the fault (17 faults), one hour after the alarm | {pct(nc['after_1_hour']['mean_17_faults'])} of alarms |\n"
-             f"| Fault type never seen in training | flagged \"unfamiliar\" in {pct(uns['left_out_alarms_warned'], 0)} of alarms ({pct(uns['known_alarms_warned'], 0)} of known-fault alarms flagged) |\n"
-             f"| Right plant area in the top 3 suspects | {pct(rc_headline, 0)} (chance {pct(rc_best['mean_chance_top3'], 0)}) |\n"
+             f"| | First test (50 runs per fault) | Second test (400 other unused runs per fault) |\n|---|---|---|\n"
+             f"| Fault detection (17 visible faults, about 1% false alarms) | **{pct(best['mean'])}** of faulty samples flagged ({best['name']}) | **{pct(fm(best["name"], "d"))}** ({pct(fr["before_shutdown"][best["name"]]["mean_detection_rate_17_faults"])} leaving out hours when the plant had already shut down) |\n"
+             f"| Plain PCA, same rules | {pct(next(r['mean'] for r in rows if r['name'] == 'PCA'))} | {pct(fm("PCA", "d"))} |\n"
+             f"| Typical time to a confirmed alarm | {mins(best['delay'])} | {mins(fm(best["name"], "t"))} |\n"
+             f"| Confirmed false alarms on normal running | {best['per_day']:.1f} per day | {fm(best["name"], "a"):.1f} per day |\n"
+             f"| Naming the fault (17 faults), one hour after the alarm | {pct(nc['after_1_hour']['mean_17_faults'])} of alarms | {pct(fr['naming']['named_correctly_mean_17_faults'])} |\n"
+             f"| Fault type never seen in training | flagged \"unfamiliar\" in {pct(uns['left_out_alarms_warned'], 0)} of alarms ({pct(uns['known_alarms_warned'], 0)} of known-fault alarms flagged) | {pct(fr['naming']['left_out_alarms_warned'], 0)} ({pct(fr['naming']['known_alarms_warned'], 0)}) |\n"
+             f"| Right plant area in the top 3 suspects | {pct(rc_headline, 0)} (chance {pct(rc_best['mean_chance_top3'], 0)}) | {pct(fr['rootcause']['hit_rate'], 0)} |\n"
              f"<!-- numbers:end -->")
     return results, block
+
+
+def fresh_section(fr: dict, name: str) -> str:
+    d, nm, b, bs, fc = fr["detectors"], fr["naming"], fr["broken_sensors"], fr["before_shutdown"], fr["frozen_check"]
+
+    def mean(rows, get):
+        return float(np.mean([get(r) for r in rows]))
+
+    rows = "\n".join(f"| {n} | {pct(mean(v, lambda r: r['summary']['mean_detection_rate_17_faults']))} | {pct(bs[n]['mean_detection_rate_17_faults'])} | "
+                     f"{pct(mean(v, lambda r: r['normal']['false_alarm_rate']), 2)} | {mean(v, lambda r: r['normal']['confirmed_false_alarms_per_day']):.1f} |"
+                     for n, v in d.items())
+    stops = {f: n for f, n in bs["runs_with_shutdown"].items() if n}
+    low = [f"fault {f} {pct(v['named_correctly'], 0)}" for f, v in nm["per_fault"].items() if v["named_correctly"] < 0.95]
+    cases = "\n".join(f"| {how} | {b[how]['runs_with_alarm']} of {b['runs_each']} | {b[how]['alarms_blamed_on_a_process_fault_before_the_frozen_check']} | "
+                      f"{b[how]['alarms_blamed_on_a_process_fault']} | {b[how]['broken_sensor_among_top_3_suspects']} |"
+                      for how in ("nothing broken", "frozen", "drifting"))
+    return f"""## 5. Second exam: runs nobody had looked at, and broken sensors
+
+Testing-file runs 1-400 had never been used for anything: eight times as many runs as the first test. Models, alarm level,
+smoothing and cut-offs stayed exactly as they were.
+
+| Detector | Detection rate, 17 visible faults | The same, without shutdown hours | False alarms (samples) | Confirmed false alarms per day |
+|---|---|---|---|---|
+{rows}
+
+- **Naming one hour after the alarm:** {pct(nm['named_correctly_mean_17_faults'])} of {nm['alarms']:,} alarms. Weakest: {', '.join(low)}.
+- **"Unfamiliar" warning:** given on {pct(nm['left_out_alarms_warned'], 0)} of alarms from faults left out of training and {pct(nm['known_alarms_warned'], 0)} of known-fault alarms.
+- **Right plant area in the top 3 suspects:** {pct(fr['rootcause']['hit_rate'], 0)} (chance {pct(fr['rootcause']['chance'], 0)}; {fr['rootcause']['runs_per_fault']} runs per fault).
+
+**Shutdown hours.** In some faulty runs the simulated plant trips, and the file repeats its last values until the end
+(runs out of 400: {', '.join(f'fault {f} {n}' for f, n in stops.items())}). Those hours are easy to flag, so the third column leaves them out. The
+single-seed {name} drops from {pct(d[name][0]['summary']['mean_detection_rate_17_faults'])} to {pct(bs[name]['mean_detection_rate_17_faults'])}, mostly because of fault 18 ({pct(bs[name]['per_fault']['18'], 0)} without them).
+
+**Broken sensors.** Normal runs in which one sensor (each of the 52 in turn) freezes, or drifts by {b['drift_std_per_hour']} normal standard deviations per
+hour, watched for {b['hours_watched']:.0f} hours:
+
+| One sensor is | Runs with an alarm | Alarms given a process-fault name, first version | Now | Broken sensor among the top 3 suspects |
+|---|---|---|---|---|
+{cases}
+
+The first version sometimes gave a dead instrument the name of a process fault. Now a measurement that shows exactly the same
+value for twice as long as it ever did in normal validation runs is reported as a possible instrument fault, and no process fault is
+named. It caught {pct(b['frozen']['measurements_flagged_within_an_hour'], 0)} of frozen measurements within an hour, spoke up in {round(fc['normal_flagged'] * fc['normal_hourly_checks'])} of {fc['normal_hourly_checks']:,} hourly checks of normal runs, and hid the
+name of {pct(max(fc['fault_alarms_flagged'].values()), 0)} of real fault alarms. Frozen valve signals are not checked, because a valve can rest at its limit.
+A slowly **drifting** sensor is still a weak spot: it always raises an alarm in the end, and {pct(b['drifting']['alarms_blamed_on_a_process_fault'] / b['drifting']['runs_with_alarm'], 0)} of those alarms get the name of a process fault.
+
+"""
 
 
 def readme_block(text: str) -> str:
