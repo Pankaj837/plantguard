@@ -51,7 +51,8 @@ sensors (52, every 3 min)
    facts it could get them wrong, and with the facts locked it added nothing.
 5. **Demo.** A Streamlit page replays a test run as if it were live. A missing or impossible reading is replaced by the
    sensor's last good value and shown as a sensor fault; a frozen measurement is reported as a possible instrument
-   fault instead of being given a process-fault name; an alarm that goes quiet for an hour is cleared.
+   fault instead of being given a process-fault name; when one instrument alone disagrees with all the others, the note says it may
+   be drifting; an alarm that goes quiet for an hour is cleared.
 
 ## How it is kept honest
 
@@ -74,7 +75,8 @@ sensors (52, every 3 min)
   pattern" warning does not always fire (RESULTS.md); those alarms get a wrong name.
 - **Root cause is a sanity score.** It is scored on 7 faults against the area named in the fault description, and
   fault 1 is missed by every method.
-- **A slowly drifting sensor still fools it**: about 1 in 4 of its alarms get the name of a process fault (RESULTS.md, section 5).
+- **A drifting sensor can still get a process-fault name** (about 1 in 4 of its alarms). The note then usually also says which
+  instrument to check, but it does not decide between the two (RESULTS.md, section 5).
 - **Smoothing trades speed for fewer misses.** Averaging the last hour adds delay; the delay is reported for every
   detector.
 - **Operator notes carry facts, not judgement.** The facts match the sensors; nothing checks
@@ -102,6 +104,7 @@ The download is checked against the published MD5 sums. The data files are read 
 | `src/plantguard/diagnose.py`, `endtoend.py` | which fault, named at alarm time, and the never-seen-fault test |
 | `src/plantguard/rootcause.py`, `note.py` | where to look, operator note |
 | `src/plantguard/curves.py`, `make_results.py` | threshold-free comparison; results documents from the reports |
+| `src/plantguard/instrument.py` | is it the plant, or one drifting instrument? |
 | `src/plantguard/fresh.py` | second exam: unused runs, plant shutdowns, broken sensors |
 | `src/plantguard/app.py` | live replay demo |
 | `reports/` | every measured result (JSON) and charts |

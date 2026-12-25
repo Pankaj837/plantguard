@@ -275,3 +275,27 @@ def test_broken_changes_one_sensor_only_after_it_breaks():
         assert (r[:BREAK_AT] == run[:BREAK_AT]).all() and (np.delete(r, 7, 1) == np.delete(run, 7, 1)).all()
     assert (broken(run, 7, "frozen", np.ones(52))[BREAK_AT:, 7] == run[BREAK_AT - 1, 7]).all()
     assert np.isclose((broken(run, 7, "drifting", np.ones(52)) - run)[BREAK_AT + 19, 7], 0.5)      # after one hour
+
+
+def test_instrument_check_tells_one_drifting_sensor_from_a_plant_that_moves():
+    from src.plantguard.instrument import Instrument
+    rng = np.random.default_rng(0)
+
+    def normal(n):                                                # sensors driven by 5 shared causes, plus a little noise
+        return (rng.normal(size=(n, 200, 5)).cumsum(1) * 0.05 @ mix + 0.1 * rng.normal(size=(n, 200, 52))).astype(np.float32)
+
+    mix = np.random.default_rng(1).normal(size=(5, 52))
+    m = Instrument.fit(normal(60), normal(30))
+    run = normal(1)[0]
+    one, plant = run.copy(), run.copy()
+    one[100:, 7] += 3 * m.std[7]
+    plant[100:, :20] += 3 * m.std[:20] * np.where(np.arange(20) % 2, 1, -1)
+    assert m.suspect(one, 100) == 7
+    assert m.suspect(plant, 100) is None and m.suspect(run, 100) is None
+    assert m.suspect(one, 190) is None                            # the hour after the alarm is not over yet
+
+
+def test_note_adds_the_drift_warning_and_keeps_the_fault_name():
+    f = note.facts(np.zeros((60, 52)), 10, [0, 1, 2], np.zeros(52), np.ones(52), likely_fault=4, confidence=0.9, lone=6)
+    text = note.write(f)
+    assert "Only Reactor pressure disagrees" in text and "reactor cooling water inlet temperature" in text

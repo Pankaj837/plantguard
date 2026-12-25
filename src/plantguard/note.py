@@ -14,10 +14,11 @@ def clock(sample_index: int) -> str:
 
 
 def facts(run, alarm, suspects, mean, std, likely_fault=None, confidence=None, hour=20, unfamiliar=False,
-          frozen=()) -> dict:
+          frozen=(), lone=None) -> dict:
     """run: (T, 52) raw sensor values; suspects: sensor indices, best first; mean/std: normal operation.
     `unfamiliar`: the classifier is unsure (see endtoend.py), so no fault is named.
-    `frozen`: measurements that have stopped changing (RootCause.frozen); then the instrument comes first and no fault is named."""
+    `frozen`: measurements that have stopped changing (RootCause.frozen); then the instrument comes first and no fault is named.
+    `lone`: the one measurement that explains the alarm by itself (instrument.Instrument.suspect); the fault is still named."""
     if not 0 <= alarm < len(run):
         raise ValueError(f"alarm index {alarm} is outside the run ({len(run)} samples)")
     hour_after = fill_bad(run, mean)[0][alarm:alarm + hour]
@@ -33,6 +34,8 @@ def facts(run, alarm, suspects, mean, std, likely_fault=None, confidence=None, h
                      "now": round(float(seg[j]), 2) + 0.0, "normal": round(float(mean[j]), 2),
                      "behaviour": behaviour, "spread_from_normal": round(abs(float(z)), 1)})
     out = {"alarm_time": clock(alarm + 1), "suspects": rows}
+    if lone is not None and not frozen:
+        out["lone_sensor"] = SENSORS[lone][1]
     if frozen:
         out["frozen_sensors"] = [SENSORS[j][1] for j in frozen]
     elif likely_fault and unfamiliar:
@@ -64,6 +67,8 @@ def write(f: dict) -> str:
         name = f["likely_fault"]
         name = name[0].lower() + name[1:] if name[1].islower() else name            # but keep "D feed", "A/C feed"
         out.append(f"Best match, not a certainty: {name} ({f['share_of_recent_windows_agreeing_percent']}% of recent windows agree).")
+    if "lone_sensor" in f:
+        out.append(f"Only {f['lone_sensor']} disagrees with the other sensors: check that instrument too, it may be drifting.")
     if f["suspects"]:
         out.append(f"Check first: {'; '.join(reading(r) for r in f['suspects'])}. Start with the {f['suspects'][0]['area']} area.")
     return " ".join(out)

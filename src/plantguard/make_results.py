@@ -344,6 +344,7 @@ For a closer comparison with the first row, our detectors at 2% and 5% false ala
 
 def fresh_section(fr: dict, name: str) -> str:
     d, nm, b, bs, fc = fr["detectors"], fr["naming"], fr["broken_sensors"], fr["before_shutdown"], fr["frozen_check"]
+    dc = fr["drift_check"]
 
     def mean(rows, get):
         return float(np.mean([get(r) for r in rows]))
@@ -356,6 +357,9 @@ def fresh_section(fr: dict, name: str) -> str:
     cases = "\n".join(f"| {how} | {b[how]['runs_with_alarm']} of {b['runs_each']} | {b[how]['alarms_blamed_on_a_process_fault_before_the_frozen_check']} | "
                       f"{b[how]['alarms_blamed_on_a_process_fault']} | {b[how]['broken_sensor_among_top_3_suspects']} |"
                       for how in ("nothing broken", "frozen", "drifting"))
+    speeds = "\n".join(f"| {s} | {v['alarms']} of {v['runs']} | {v['right_sensor']} ({pct(v['right_sensor'] / v['alarms'], 0)}) | {v['wrong_sensor']} |"
+                       for s, v in dc["speeds_std_per_hour"].items())
+    hinted = [f"fault {f} {pct(v, 0)}" for f, v in dc["real_fault_alarms_with_the_warning"].items() if v >= 0.05]
     return f"""## 5. Second exam: runs nobody had looked at, and broken sensors
 
 Testing-file runs 1-400 had never been used for anything: eight times as many runs as the first test. Models, alarm level,
@@ -384,7 +388,18 @@ The first version sometimes gave a dead instrument the name of a process fault. 
 value for twice as long as it ever did in normal validation runs is reported as a possible instrument fault, and no process fault is
 named. It caught {pct(b['frozen']['measurements_flagged_within_an_hour'], 0)} of frozen measurements within an hour, spoke up in {round(fc['normal_flagged'] * fc['normal_hourly_checks'])} of {fc['normal_hourly_checks']:,} hourly checks of normal runs, and hid the
 name of {pct(max(fc['fault_alarms_flagged'].values()), 0)} of real fault alarms. Frozen valve signals are not checked, because a valve can rest at its limit.
-A slowly **drifting** sensor is still a weak spot: it always raises an alarm in the end, and {pct(b['drifting']['alarms_blamed_on_a_process_fault'] / b['drifting']['runs_with_alarm'], 0)} of those alarms get the name of a process fault.
+
+A slowly **drifting** sensor always raises an alarm in the end, and {pct(b['drifting']['alarms_blamed_on_a_process_fault'] / b['drifting']['runs_with_alarm'], 0)} of those alarms still get the name of a process fault.
+So a second check was added (`instrument.py`): if the hour after the alarm is abnormal, but looks normal again once one measurement
+is left out, the note says that this instrument may be drifting. It was developed on validation runs and then scored on normal runs 209-372,
+every measurement drifting up or down:
+
+| Drift, normal standard deviations per hour | Runs with an alarm | Right instrument named | Wrong instrument named |
+|---|---|---|---|
+{speeds}
+
+The warning is added to the note and never hides the fault's name, because a real fault can also show in one sensor only: it
+appears on {pct(dc['mean_17_faults'], 0)} of real fault alarms ({', '.join(hinted)}; under 5% for the others). Drifting valve signals are not covered.
 
 """
 

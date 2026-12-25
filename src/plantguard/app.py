@@ -11,6 +11,7 @@ from src.plantguard import metrics, note
 from src.plantguard.diagnose import Diagnoser
 from src.plantguard.endtoend import WAIT, unfamiliar, warning
 from src.plantguard.evaluate import F_TEST, FF_TEST, TEST_RUNS
+from src.plantguard.instrument import Instrument
 from src.plantguard.run_rootcause import chosen
 from src.plantguard.tep import FAULT_AFTER, FAULTS, SAMPLE_MINUTES, SENSORS, fill_bad, runs, still
 
@@ -20,7 +21,7 @@ st.set_page_config(page_title="PlantGuard", layout="wide")
 @st.cache_resource
 def models():
     rc = chosen()
-    return rc.detector, rc, Diagnoser(), *warning()
+    return rc.detector, rc, Diagnoser(), Instrument.ready(), *warning()
 
 
 @st.cache_data
@@ -28,7 +29,7 @@ def run_data(fault, run_id):
     return runs(F_TEST, fault, [run_id])[0] if fault else runs(FF_TEST, 0, [run_id])[0]
 
 
-det, rc, dia, fam, cut = models()
+det, rc, dia, instrument, fam, cut = models()
 st.title("PlantGuard")
 st.caption("Tennessee Eastman plant simulation (public benchmark data). Held-out test runs, replayed as if live. "
            "Not connected to a real plant.")
@@ -82,7 +83,8 @@ with right:
         ready = now - alarm >= WAIT                             # naming a fault sooner is often wrong (RESULTS.md)
         likely, conf, prob = dia.assess(seen, alarm) if ready else (None, None, None)
         facts = note.facts(seen, alarm, largest, det.mean, det.std, likely, conf,
-                           unfamiliar=ready and unfamiliar(fam, cut, seen, alarm, det, prob), frozen=frozen)
+                           unfamiliar=ready and unfamiliar(fam, cut, seen, alarm, det, prob), frozen=frozen,
+                           lone=instrument.suspect(seen, alarm))
         st.subheader("Check first" if ready else "Check first (early look)")
         for r in facts["suspects"]:
             st.write(f"**{r['area']}**: {note.reading(r)}")
@@ -98,6 +100,8 @@ with right:
         elif likely:
             st.subheader("Likely fault")
             st.write(f"{facts['likely_fault']} - {facts['share_of_recent_windows_agreeing_percent']}% of recent windows agree")
+        if "lone_sensor" in facts:
+            st.warning(f"Only {facts['lone_sensor']} disagrees with the other sensors: it may be drifting. Check that instrument too.")
         st.subheader("Operator note")
         st.write(note.write(facts))
     elif alarm is not None:

@@ -1570,5 +1570,47 @@
       },
       "mean_detection_rate_17_faults": 0.8528264865729248
     }
+  },
+  "drift_check": {
+    "speeds_std_per_hour": {
+      "0.25": {
+        "runs": 164,
+        "alarms": 164,
+        "right_sensor": 145,
+        "wrong_sensor": 1
+      },
+      "0.5": {
+        "runs": 164,
+        "alarms": 164,
+        "right_sensor": 150,
+        "wrong_sensor": 0
+      },
+      "1.0": {
+        "runs": 164,
+        "alarms": 164,
+        "right_sensor": 158,
+        "wrong_sensor": 0
+      }
+    },
+    "real_fault_alarms_with_the_warning": {
+      "1": 0.0,
+      "2": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.015,
+      "10": 0.185,
+      "11": 0.06,
+      "12": 0.015,
+      "13": 0.0,
+      "14": 0.05,
+      "16": 0.085,
+      "17": 0.005,
+      "18": 0.005,
+      "19": 0.105,
+      "20": 0.0
+    },
+    "mean_17_faults": 0.030882352941176472
   }
 }

@@ -14,8 +14,10 @@ cut-offs are the ones already saved.
 
 Parts 4 and 5 led to a new check for frozen sensors (rootcause.RootCause.frozen). Its limits come from normal validation
 runs only; it is scored on normal runs 209-400, which part 4 had not used when the check was written.
+The check for a drifting instrument (instrument.py) came last: developed on validation runs 401-450, then scored here at
+three drift speeds and on real faults.
 
-Run:  python -m src.plantguard.fresh          (about 20 min on a laptop GPU; "fresh sensors" runs parts 4 and 5 only)
+Run:  python -m src.plantguard.fresh          (about 20 min on a laptop GPU; "fresh sensors" runs parts 4 and 5 only, "fresh drift" only the drift check)
 """
 import sys
 
@@ -24,6 +26,7 @@ import numpy as np
 from src.plantguard import diagnose, endtoend, metrics, rootcause
 from src.plantguard.compare import SEEDS, Smoothed, candidates, headline
 from src.plantguard.evaluate import F_TEST, FF_TEST, FF_TRAIN, ROOT, VAL_RUNS, load, save, summarise
+from src.plantguard.instrument import Instrument
 from src.plantguard.run_rootcause import chosen
 from src.plantguard.tep import FAULT_AFTER, FAULTS, HARD_FAULTS, MEASURED, SENSORS, runs, stop_sample
 
@@ -84,13 +87,13 @@ def naming(det, thr) -> dict:
             "alarms": len(warned)}
 
 
-def broken(run, j, how, std):
+def broken(run, j, how, std, speed=DRIFT_STD_PER_HOUR):
     """A copy of a normal run in which sensor j freezes at its last value, or drifts away, from BREAK_AT on."""
     r = run.copy()
     if how == "frozen":
         r[BREAK_AT:, j] = r[BREAK_AT - 1, j]
     elif how == "drifting":
-        r[BREAK_AT:, j] += DRIFT_STD_PER_HOUR * std[j] * np.arange(1, len(r) - BREAK_AT + 1) / 20
+        r[BREAK_AT:, j] += speed * std[j] * np.arange(1, len(r) - BREAK_AT + 1) / 20
     return r
 
 
@@ -123,6 +126,31 @@ def broken_sensors(rc, first_run, per_sensor) -> dict:
             out[how]["measurements_flagged_within_an_hour"] = float(np.mean(
                 [k % 52 in rc.frozen(r[:BREAK_AT + 20])[0] for k, r in enumerate(arr) if k % 52 < MEASURED]))
         print(how, {k: v for k, v in out[how].items() if k != "alarms_per_sensor"}, flush=True)
+    return out
+
+
+def drifting(rc) -> dict:
+    """The drifting-instrument check: every measurement drifts, up or down, at three speeds; then real faults and normal alarms."""
+    det, thr, check = rc.detector, rc.threshold, Instrument.ready()
+    out = {"speeds_std_per_hour": {}}
+    for speed in (0.25, 0.5, 1.0):
+        alarms = right = wrong = 0
+        for k, r in enumerate(runs(FF_TEST, 0, list(range(209, 209 + 4 * MEASURED)))):
+            j = k % MEASURED
+            r = broken(r, j, "drifting", det.std, speed if k % 2 else -speed)
+            a = metrics.confirmed_alarm(det.score(r[None])[0] > thr, BREAK_AT)
+            if a is None or a + endtoend.WAIT > len(r):
+                continue
+            s = check.suspect(r, a)
+            alarms, right, wrong = alarms + 1, right + (s == j), wrong + (s is not None and s != j)
+        out["speeds_std_per_hour"][str(speed)] = {"runs": 4 * MEASURED, "alarms": alarms, "right_sensor": right, "wrong_sensor": wrong}
+    out["real_fault_alarms_with_the_warning"] = {}
+    for f in endtoend.VISIBLE:
+        hit = [check.suspect(r, a) is not None for ids in parts(FRESH_RUNS[:200])
+               for r, a in endtoend.alarms(det, thr, F_TEST, "testing", ids, [f])[f]]
+        out["real_fault_alarms_with_the_warning"][f] = float(np.mean(hit))
+    out["mean_17_faults"] = float(np.mean(list(out["real_fault_alarms_with_the_warning"].values())))
+    print(out, flush=True)
     return out
 
 
@@ -159,12 +187,17 @@ def second_half(rc, c, name, det, out):
     out["broken_sensors_first_look"] = broken_sensors(rc, 1, 4)
     out["broken_sensors"] = broken_sensors(rc, 209, 3)
     out["frozen_check"] = frozen_false_flags(rc)
+    out["drift_check"] = drifting(rc)
     pca = Smoothed(candidates()["PCA"], c["detectors"]["PCA"]["smoothing_chosen_on_validation"])
     out["before_shutdown"] = without_shutdowns({name: det, "PCA": pca})
     save("fresh", out)
 
 
 def main():
+    if sys.argv[1:] == ["drift"]:
+        out = load("fresh")
+        out["drift_check"] = drifting(chosen())
+        return save("fresh", out)
     if sys.argv[1:] == ["sensors"]:                    # parts 4 and 5 only
         rc, c = chosen(), load("compare")
         return second_half(rc, c, *headline(), load("fresh"))

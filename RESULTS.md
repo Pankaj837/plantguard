@@ -240,7 +240,20 @@ The first version sometimes gave a dead instrument the name of a process fault. 
 value for twice as long as it ever did in normal validation runs is reported as a possible instrument fault, and no process fault is
 named. It caught 100% of frozen measurements within an hour, spoke up in 1 of 18,800 hourly checks of normal runs, and hid the
 name of 0% of real fault alarms. Frozen valve signals are not checked, because a valve can rest at its limit.
-A slowly **drifting** sensor is still a weak spot: it always raises an alarm in the end, and 23% of those alarms get the name of a process fault.
+
+A slowly **drifting** sensor always raises an alarm in the end, and 23% of those alarms still get the name of a process fault.
+So a second check was added (`instrument.py`): if the hour after the alarm is abnormal, but looks normal again once one measurement
+is left out, the note says that this instrument may be drifting. It was developed on validation runs and then scored on normal runs 209-372,
+every measurement drifting up or down:
+
+| Drift, normal standard deviations per hour | Runs with an alarm | Right instrument named | Wrong instrument named |
+|---|---|---|---|
+| 0.25 | 164 of 164 | 145 (88%) | 1 |
+| 0.5 | 164 of 164 | 150 (91%) | 0 |
+| 1.0 | 164 of 164 | 158 (96%) | 0 |
+
+The warning is added to the note and never hides the fault's name, because a real fault can also show in one sensor only: it
+appears on 3% of real fault alarms (fault 10 18%, fault 11 6%, fault 14 5%, fault 16 8%, fault 19 10%; under 5% for the others). Drifting valve signals are not covered.
 
 ## 6. Published results, for context only
 
