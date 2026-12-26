@@ -46,3 +46,32 @@ def test_paired_counts_agree_with_the_comparison():
                 assert r["with"] == t["faults"][f]["runs_detected"]
                 assert r["without"] == t["normal"]["runs_with_3_in_a_row_after_hour_8"]
                 assert r["with"] - r["without"] == r["only_with"] - r["only_without"]
+
+
+def test_look_back_cap_exceptions_are_stated():
+    """Every deep model whose chosen window is over one hour is named where the one-hour cap is stated."""
+    from src.plantguard.evaluate import load
+    from src.plantguard.make_results import build
+    names = {"tcn": "TCN", "lstm_ae": "LSTM autoencoder"}
+    over = [names[k] for k, v in load("deep")["test"].items() if v["window_chosen_on_validation"] > 20]
+    cap = next(p for p in build()[0].split("\n- ") if p.startswith("Lags (or window)"))
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for n in over:
+        assert f"except the {n}'s window" in cap
+        assert f"every model but the {n}" in readme
+
+
+def test_waiting_table_says_the_warning_is_the_one_hour_one():
+    from src.plantguard import endtoend
+    from src.plantguard.make_results import build
+    assert endtoend.WAIT == 20 and "| Wrong, no warning after 1 hour (test) |" in build()[0]
+
+
+def test_never_seen_row_compares_the_same_measure():
+    """Known-fault alarms warned: both columns from the model trained on all faults (fresh.naming uses it, not the group models)."""
+    from src.plantguard.evaluate import load
+    from src.plantguard.make_results import build, pct
+    row = next(r for r in build()[1].splitlines() if r.startswith("| Fault type never seen"))
+    first, second = row.split("|")[2:4]
+    assert f"({pct(load('endtoend')['warning']['known_fault_alarms_warned'], 0)} of known-fault" in first
+    assert f"({pct(load('fresh')['naming']['known_alarms_warned'], 0)})" in second

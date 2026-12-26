@@ -171,7 +171,9 @@ about 1% of normal samples raise an alarm; the false-alarm column checks that on
 - Chosen on validation runs: **{c['best_on_validation']}**.
 - "Typical delay" = median over faults of the median time from the first faulty reading to the confirmed alarm (3rd in a row).
   The first faulty reading comes 3 minutes after the fault starts, so the time since the fault started is 3 minutes more.
-- Lags (or window) and smoothing were each capped at one hour. Together, a score depends on the last
+- Lags (or window) and smoothing were each capped at one hour (20 samples), except the LSTM autoencoder's window: it was offered
+  {' or '.join(sorted({k.rsplit('_w', 1)[1] for k in deep['validation'] if k.startswith('lstm_ae_w')}, key=int))} samples and chose {deep['test']['lstm_ae']['window_chosen_on_validation']} on validation. The TCN chose {deep['test']['tcn']['window_chosen_on_validation']}, within the cap, so the chosen
+  {best['name']} is unaffected. Together, a score depends on the last
   {c['detectors'][best['name']]['memory_samples']} samples ({3 * c['detectors'][best['name']]['memory_samples'] / 60:.1f} hours) for the chosen detector, and at most {longest} ({3 * longest / 60:.1f} hours) for any of them.
 - Faults 3, 9 and 15 are reported but left out of the main average, as is common for this benchmark: they change the
   sensors so little that only {pct(min(hard))} to {pct(max(hard))} of their samples are flagged (see below).
@@ -244,9 +246,11 @@ PlantGuard only asks it "which fault?" after the detector has raised an alarm.
 ### After the alarm: how long to wait before naming the fault
 
 The numbers above score every faulty sample. What the operator sees is the name given after the detector's alarm is
-confirmed (majority of the windows so far). "Wrong, no warning" uses the warning described in the next part.
+confirmed (majority of the windows so far). "Wrong, no warning" uses the warning described in the next part, and in every
+row it is the warning from the full hour after the alarm, also for the names given earlier. So the first three rows of that column
+count on a warning that does not exist yet at that time; a warning from fewer windows was not measured.
 
-| Time since the alarm | Correct, validation | Correct, test | Wrong, no warning (test) |
+| Time since the alarm | Correct, validation | Correct, test | Wrong, no warning after 1 hour (test) |
 |---|---|---|---|
 {waiting_table(e2e)}
 
@@ -361,7 +365,7 @@ For a closer comparison with the first row, our detectors at 2% and 5% false ala
              f"| Typical time to a confirmed alarm, from the first faulty reading | {mins(best['delay'])} | {mins(fm(best["name"], "t"))} |\n"
              f"| Confirmed false alarms on normal running | {best['per_day']:.1f} per day | {fm(best["name"], "a"):.1f} per day |\n"
              f"| Fault name shown one hour after the alarm (17 faults) | right {pct(seen['first']['right_name'])}, wrong {pct(seen['first']['wrong_name'])}, otherwise none | right {pct(seen['second']['right_name'])}, wrong {pct(seen['second']['wrong_name'])} |\n"
-             f"| Fault type never seen in training | flagged \"unfamiliar\" in {pct(uns['left_out_alarms_warned'], 0)} of alarms ({pct(uns['known_alarms_warned'], 0)} of known-fault alarms flagged) | {pct(fr['naming']['left_out_alarms_warned'], 0)} ({pct(fr['naming']['known_alarms_warned'], 0)}) |\n"
+             f"| Fault type never seen in training | flagged \"unfamiliar\" in {pct(uns['left_out_alarms_warned'], 0)} of alarms ({pct(warn['known_fault_alarms_warned'], 0)} of known-fault alarms flagged by the model trained on all faults) | {pct(fr['naming']['left_out_alarms_warned'], 0)} ({pct(fr['naming']['known_alarms_warned'], 0)}) |\n"
              f"| Right plant area in the top 3 suspects | {pct(rc_headline, 0)} (the 3 sensors furthest from normal: {pct(simple['first']['mean'], 0)}; chance {pct(rc_best['mean_chance_top3'], 0)}) | {pct(fr['rootcause']['hit_rate'], 0)} ({pct(simple['second']['mean'], 0)}), {fr['rootcause']['runs_per_fault']} runs per fault |\n"
              f"<!-- numbers:end -->")
     return results, block

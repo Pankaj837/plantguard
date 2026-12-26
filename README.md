@@ -23,7 +23,7 @@ Built and measured on the Tennessee Eastman process, the standard public benchma
 | Typical time to a confirmed alarm, from the first faulty reading | 27 min | 27 min |
 | Confirmed false alarms on normal running | 0.4 per day | 0.4 per day |
 | Fault name shown one hour after the alarm (17 faults) | right 92.7%, wrong 0.8%, otherwise none | right 89.1%, wrong 1.2% |
-| Fault type never seen in training | flagged "unfamiliar" in 76% of alarms (7% of known-fault alarms flagged) | 76% (10%) |
+| Fault type never seen in training | flagged "unfamiliar" in 76% of alarms (6% of known-fault alarms flagged by the model trained on all faults) | 76% (10%) |
 | Right plant area in the top 3 suspects | 86% (the 3 sensors furthest from normal: 41%; chance 11%) | 86% (41%), 200 runs per fault |
 <!-- numbers:end -->
 
@@ -68,8 +68,9 @@ sensors (52, every 3 min)
 - **Split by simulation run**, never by row: runs 1-400 train, 401-450 validation, 451-500 test.
 - **Alarm level set on normal validation runs** (1% false alarms), frozen before any test run is scored.
 - **Every choice** (lags, window, smoothing, which model, which root-cause ranking) made on validation runs only.
-- **Look-back capped** at one hour (20 samples) each for lags and smoothing, fixed before any result, so a better score
-  cannot come from simply waiting longer; the two together are stated in RESULTS.md. Delay and false alarms per day are reported next to every detection rate.
+- **Look-back capped** at one hour (20 samples) each for lags (or window) and smoothing, fixed before any result, so a better score
+  cannot come from simply waiting longer. The cap held for every model but the LSTM autoencoder, which used a 30-sample
+  window; the headline TCN uses 10, so its result is unaffected. The two together are stated in RESULTS.md. Delay and false alarms per day are reported next to every detection rate.
 - **Three training seeds** for every deep model; the range is reported, not just the best.
 - Faults 3, 9 and 15 are reported but kept out of the main average (they barely change the sensors), and the
   false-alarm check for the "3 in a row" rule is reported next to them.
