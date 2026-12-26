@@ -13,7 +13,8 @@ cut-offs are the ones already saved.
      Those hours are easy to flag, so detection is also given without them
 
 Parts 4 and 5 led to a new check for frozen sensors (rootcause.RootCause.frozen). Its limits come from normal validation
-runs only; it is scored on normal runs 209-400, which part 4 had not used when the check was written.
+runs only; it is scored on normal runs 209-364, which part 4 had not used when the check was written (its false flags on
+all 400 normal runs).
 The check for a drifting instrument (instrument.py) came last: developed on validation runs 401-450, then scored here at
 three drift speeds and on real faults.
 

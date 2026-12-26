@@ -25,7 +25,9 @@ about 1% of normal samples raise an alarm; the false-alarm column checks that on
 - Chosen on validation runs: **TCN**.
 - "Typical delay" = median over faults of the median time from the first faulty reading to the confirmed alarm (3rd in a row).
   The first faulty reading comes 3 minutes after the fault starts, so the time since the fault started is 3 minutes more.
-- Lags (or window) and smoothing were each capped at one hour. Together, a score depends on the last
+- Lags (or window) and smoothing were each capped at one hour (20 samples), except the LSTM autoencoder's window: it was offered
+  10 or 30 samples and chose 30 on validation. The TCN chose 10, within the cap, so the chosen
+  TCN is unaffected. Together, a score depends on the last
   30 samples (1.5 hours) for the chosen detector, and at most 49 (2.5 hours) for any of them.
 - Faults 3, 9 and 15 are reported but left out of the main average, as is common for this benchmark: they change the
   sensors so little that only 0.3% to 2.5% of their samples are flagged (see below).
@@ -129,9 +131,11 @@ PlantGuard only asks it "which fault?" after the detector has raised an alarm.
 ### After the alarm: how long to wait before naming the fault
 
 The numbers above score every faulty sample. What the operator sees is the name given after the detector's alarm is
-confirmed (majority of the windows so far). "Wrong, no warning" uses the warning described in the next part.
+confirmed (majority of the windows so far). "Wrong, no warning" uses the warning described in the next part, and in every
+row it is the warning from the full hour after the alarm, also for the names given earlier. So the first three rows of that column
+count on a warning that does not exist yet at that time; a warning from fewer windows was not measured.
 
-| Time since the alarm | Correct, validation | Correct, test | Wrong, no warning (test) |
+| Time since the alarm | Correct, validation | Correct, test | Wrong, no warning after 1 hour (test) |
 |---|---|---|---|
 | At the alarm (1 window) | 82.4% | 82.2% | 13.5% |
 | 15 minutes (5 windows) | 86.9% | 86.6% | 9.5% |

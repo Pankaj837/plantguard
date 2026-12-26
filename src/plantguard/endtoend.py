@@ -122,6 +122,7 @@ def main():
     cut = cutoffs([s for f in VISIBLE for s in val_dist[f]], [p for f in VISIBLE for _, p in val_votes[f]])["both"]
     for split, found, dist in (("named_correctly_validation", val_alarms, val_dist), ("named_correctly", test_alarms, test_dist)):
         out[split] = {}
+        # the warning always uses the full hour (WAIT), also for the earlier names below
         warned = {f: [strange(cut, s, p) for s, (_, p) in zip(dist[f], pairs)] for f, pairs in votes(dia, found, WAIT).items()}
         for name, h in HOURS.items():
             v = votes(dia, found, h)
