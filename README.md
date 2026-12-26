@@ -63,7 +63,7 @@ sensors (52, every 3 min)
    fault instead of being given a process-fault name; when one instrument alone disagrees with all the others, the note says it may
    be drifting; an alarm that goes quiet for an hour is cleared.
 
-## How it is kept honest
+## Test setup
 
 - **Split by simulation run**, never by row: runs 1-400 train, 401-450 validation, 451-500 test.
 - **Alarm level set on normal validation runs** (1% false alarms), frozen before any test run is scored.
