@@ -72,7 +72,7 @@ sensors (52, every 3 min)
   cannot come from simply waiting longer. The cap held for every model but the LSTM autoencoder, which used a 30-sample
   window; the headline TCN uses 10, so its result is unaffected. The two together are stated in RESULTS.md. Delay and false alarms per day are reported next to every detection rate.
 - **Three training seeds** for every deep model; the range is reported, not just the best.
-- Faults 3, 9 and 15 are reported but kept out of the main average (they barely change the sensors), and the
+- Faults 3, 9 and 15 are reported but kept out of the main average (detectors that only know normal running barely see them), and the
   false-alarm check for the "3 in a row" rule is reported next to them.
 - Results documents are generated from the JSON reports (`src/plantguard/make_results.py`); a test checks them.
 
@@ -86,11 +86,11 @@ sensors (52, every 3 min)
 - **A right name is sometimes held back.** When the pattern looks unfamiliar, no fault is named. Fault 4, the one the demo opens
   with, is the weakest: its right name is shown in fewer than half of the runs (RESULTS.md, section 2).
 - **Root cause is a sanity score.** It is scored on 7 faults against the area named in the fault description, and
-  fault 1 is missed by every method.
+  fault 1 is missed. An outside check on faults 16-18, whose causes a later paper names, went well (RESULTS.md, section 3).
 - **A drifting sensor can still get a process-fault name** (about 1 in 4 of its alarms). The note then usually also says which
   instrument to check, but it does not decide between the two (RESULTS.md, section 5).
-- **Smoothing trades speed for fewer misses.** Averaging the last hour adds delay; the delay is reported for every
-  detector.
+- **Smoothing trades speed for fewer misses.** Averaging the last hour makes the alarm later for PCA and dynamic PCA, though not
+  for the TCN. The TCN's lead also depends on it: without smoothing, dynamic PCA flags more (93.8% against 86.8%, RESULTS.md).
 - **Operator notes carry facts, not judgement.** The facts match the sensors; nothing checks
   whether the first place to look is the wise one.
 

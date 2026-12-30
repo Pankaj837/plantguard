@@ -43,7 +43,7 @@ def facts(run, alarm, suspects, mean, std, likely_fault=None, confidence=None, h
     elif likely_fault:
         name = FAULTS[likely_fault][0]
         out["likely_fault"] = (name if name != "Unknown"
-                               else f"the pattern of simulated fault {likely_fault}, whose cause was never published")
+                               else f"the pattern of simulated fault {likely_fault}, whose cause the benchmark does not give")
         out["share_of_windows_agreeing_percent"] = round(100 * float(confidence))
     return out
 

@@ -69,11 +69,11 @@ up to 5% false alarms, scaled so that 1.0 is perfect.
 | 13 | Reaction kinetics, slow drift | 94% | 94% | 95% | 94% | 95% |
 | 14 | Reactor cooling water valve, sticking | 100% | 100% | 100% | 100% | 100% |
 | 15 | Condenser cooling water valve, sticking (almost invisible) | 1% | 1% | 2% | 1% | 2% |
-| 16 | cause not published | 56% | 90% | 99% | 94% | 98% |
-| 17 | cause not published | 96% | 96% | 96% | 96% | 96% |
-| 18 | cause not published | 93% | 93% | 94% | 93% | 94% |
-| 19 | cause not published | 46% | 98% | 99% | 83% | 99% |
-| 20 | cause not published | 83% | 94% | 95% | 88% | 95% |
+| 16 | Steam supply of the stripper heat exchanger, random variation | 56% | 90% | 99% | 94% | 98% |
+| 17 | Heat transfer in the reactor, random variation | 96% | 96% | 96% | 96% | 96% |
+| 18 | Heat transfer in the condenser, random variation | 93% | 93% | 94% | 93% | 94% |
+| 19 | cause not given | 46% | 98% | 99% | 83% | 99% |
+| 20 | cause not given | 83% | 94% | 95% | 88% | 95% |
 
 ![Detection per fault](reports/detection_per_fault.png)
 
@@ -98,15 +98,26 @@ with the fault, "-" runs that alarm only without it. p is the chance of a differ
 | Dynamic PCA + TCN, seed 1 | 24 | 28 (+4 -0, p = 0.062) | 32 (+9 -1, p = 0.011) | 35 (+11 -0, p < 0.001) |
 | Dynamic PCA + TCN, seed 2 | 27 | 28 (+2 -1, p = 0.500) | 33 (+6 -0, p = 0.016) | 35 (+8 -0, p = 0.004) |
 
+"Almost invisible" is true for detectors that only know normal running. The fault classifier of section 2, which has seen labelled
+examples, names 96%, 85% and 59% of the samples of faults 3, 9 and 15 correctly. The price: these three make up
+82% of the normal samples it wrongly calls a fault.
+
 So the TCN does react to all three: clearly to faults 9 and 15, only slightly to fault 3. But the same rule also raises an alarm in
 18 to 23 of 50 runs with no fault at all, so for an operator this is not useful detection.
 
-### Deep models alone (before smoothing)
+### Without smoothing
 
-| Model | Window chosen on validation | Detection rate, 17 faults (3 seeds) | False alarms |
-|---|---|---|---|
-| TCN (predicts the next sample) | 10 samples | 86.8% (85.9% - 88.6%) | 1.00% |
-| LSTM autoencoder | 30 samples | 84.3% (84.2% - 84.5%) | 0.83% |
+| Model | Window or lags chosen on validation | Detection rate, 17 faults (seed range) | False alarms | Typical delay |
+|---|---|---|---|---|
+| PCA | none | 76.2% | 0.87% | 36 min |
+| Dynamic PCA | 20 lags | 93.8% | 0.93% | 33 min |
+| TCN (predicts the next sample) | 10 samples | 86.8% (85.9% - 88.6%) | 1.00% | 32 min |
+| LSTM autoencoder | 30 samples | 84.3% (84.2% - 84.5%) | 0.83% | 40 min |
+
+Smoothing makes the difference between the two best detectors. Without it dynamic PCA flags more faulty samples than the TCN
+(93.8% against 86.8%) and the delays are close (33 min against 32 min).
+With it the TCN gains far more and does not get slower, while dynamic PCA does. Smoothing was chosen on validation runs by
+detection rate alone, not by delay.
 
 ## 2. Which fault is it?
 
@@ -114,7 +125,7 @@ A temporal convolution classifier reads the last 30 samples (90 minutes) and nam
 (normal or fault 1-20). Trained on faulty training runs 1-400, early stopping on runs 401-450, tested on 451-500.
 Faults in the training file start after only one hour, so each run is given real normal readings as history instead of
 a flat padding, and a quarter of the training windows come from the first 2 hours of a fault (both chosen on
-validation runs: they made early names much better).
+validation runs; that comparison was not saved, so it is not shown here).
 
 | Measure (test runs) | Value |
 |---|---|
@@ -210,8 +221,13 @@ The "expected area" comes from the fault's own description (Downs and Vogel 1993
 sanity score, not a full root-cause benchmark. The remaining 13 faults have no single expected area and are not scored.
 With only 7 faults and 50 runs each, differences of a few points between the columns are not meaningful.
 A much simpler rule, the 3 sensors whose hourly mean is furthest from normal, scores 41% on the same runs.
-Fault 1 is a miss for every method: none puts a feed A+C sensor in its top 3, so for this fault the note points the
-operator to the wrong area.
+Fault 1 is a miss for the chosen method, and no method puts a feed A+C sensor in its top 3 in more than 6% of the runs, so for
+this fault the note points the operator to the wrong area.
+
+**An outside check.** The original paper calls faults 16-18 unknown, so they were not scored above. A later paper names them
+([Bathelt, Ricker and Jelali 2015](https://skoge.folk.ntnu.no/prost/proceedings/adchem2015/media/papers/0010.pdf), Table 2): the stripper's steam supply, and heat transfer in the reactor and in the condenser. It
+was read only after all the results were made. In 9 of the 9 operator notes for these faults (3 test runs each), the first
+suspect was already in that area: the stripper, the reactor cooling and the condenser cooling.
 
 ## 4. Operator note
 
@@ -222,7 +238,7 @@ called every one of them higher or lower. Three of the notes:
 
 - True fault 4, run 451: *Alarm at 08:09. Best match, not a certainty: reactor cooling water inlet temperature (85% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water flow valve was higher than normal (45.02 vs 41.1 %); Reactor temperature was near its usual level (120.16 deg C) but did not move with the other sensors as usual; Reactor cooling water outlet temperature was near its usual level (94.6 deg C) but did not move with the other sensors as usual. Start with the reactor cooling area.*
 - True fault 14, run 451: *Alarm at 08:12. Best match, not a certainty: reactor cooling water valve (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water outlet temperature swung more than normal around its usual level (94.6 deg C); Reactor cooling water flow valve swung more than normal around its usual level (41.1 %); Condenser cooling water outlet temperature was near its usual level (77.26 deg C) but did not move with the other sensors as usual. Start with the reactor cooling area.*
-- True fault 17, run 451: *Alarm at 10:54. Best match, not a certainty: the pattern of simulated fault 17, whose cause was never published (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water outlet temperature was lower than normal (93.2 vs 94.6 deg C); D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual. Start with the reactor cooling area.*
+- True fault 17, run 451: *Alarm at 10:54. Best match, not a certainty: heat transfer in the reactor (100% of the windows in that hour agree). Check first, from the first hour after the alarm: Reactor cooling water outlet temperature was lower than normal (93.2 vs 94.6 deg C); D feed flow valve (stream 2) was near its usual level (63.05 %) but did not move with the other sensors as usual; D feed (stream 2) was near its usual level (3663.76 kg/h) but did not move with the other sensors as usual. Start with the reactor cooling area.*
 
 The first version let a small local language model word the note. The review found that its check let wrong statements
 through. With the facts locked in code the model could only repeat one fixed sentence, so it was removed.

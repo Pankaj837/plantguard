@@ -13,7 +13,7 @@ import numpy as np  # noqa: E402
 from scipy.stats import binomtest  # noqa: E402
 
 from src.plantguard.evaluate import REPORTS, ROOT, load  # noqa: E402
-from src.plantguard.tep import FAULTS, HARD_FAULTS  # noqa: E402
+from src.plantguard.tep import FAULTS, HARD_FAULTS, LATER_AREA  # noqa: E402
 
 
 def pct(x, digits=1):
@@ -58,7 +58,7 @@ def per_fault_table(rows):
     lines = [head, "|---|---|" + "---|" * len(rows)]
     for f in FAULTS:
         mark = " (almost invisible)" if f in HARD_FAULTS else ""
-        what = "cause not published" if FAULTS[f][0] == "Unknown" else f"{FAULTS[f][0]}, {FAULTS[f][1]}"
+        what = "cause not given" if FAULTS[f][0] == "Unknown" else f"{FAULTS[f][0]}, {FAULTS[f][1]}"
         lines.append(f"| {f} | {what}{mark} | " +
                      " | ".join(pct(r["per_fault"][str(f)], 0) for r in rows) + " |")
     return "\n".join(lines)
@@ -111,6 +111,20 @@ def hard_faults_table(paired):
     return "\n".join(lines)
 
 
+def raw_delay(model):
+    """Typical delay of a deep model without smoothing: median over its seeds."""
+    return float(np.median([s["summary"]["median_of_median_delays_min"] for s in model["per_seed"]]))
+
+
+def raw_classical(b):
+    lines = []
+    for key, name, setting in (("pca", "PCA", "none"), ("dpca", "Dynamic PCA", None)):
+        s, lags = b[key]["summary"], b[key].get("lags_chosen_on_validation")
+        lines.append(f"| {name} | {setting or max(lags, key=lags.get) + ' lags'} | {pct(s['mean_detection_rate_17_faults'])} | "
+                     f"{pct(s['false_alarm_rate'], 2)} | {mins(s['median_of_median_delays_min'])} |")
+    return "\n".join(lines)
+
+
 def pair_test(r):
     """Exact one-sided sign test (McNemar) on the pairs where only one of the two runs raised an alarm."""
     n = r["only_with"] + r["only_without"]
@@ -149,6 +163,12 @@ def build():
     method_words = {"largest": "largest deviation", "first_moved": "first to move"}
     moves = {k: notes["suspects_by_behaviour"].get(k, 0) for k in ("higher", "lower", "swinging", "out of step")}
     samples = [next(n for n in notes["notes"] if n["fault"] == f) for f in (4, 14, 17)]
+
+    normal_row = dia["confusion_matrix_rows_true_cols_predicted"][0]
+    hard_share = sum(normal_row[f] for f in HARD_FAULTS) / sum(normal_row[1:])
+    fault1_best = max(t["faults"]["1"][f"hit_rate_{m}"] for t in rc_t.values() for m in ("largest", "first_moved"))
+    later = [n for n in notes["notes"] if n["fault"] in LATER_AREA]
+    later_hits = sum(n["facts"]["suspects"][0]["area"] == LATER_AREA[n["fault"]] for n in later)
 
     results = f"""# PlantGuard - results
 
@@ -210,18 +230,28 @@ with the fault, "-" runs that alarm only without it. p is the chance of a differ
 
 {hard_faults_table(chk["paired"])}
 
+"Almost invisible" is true for detectors that only know normal running. The fault classifier of section 2, which has seen labelled
+examples, names {pct(dia['per_class_accuracy']['3'], 0)}, {pct(dia['per_class_accuracy']['9'], 0)} and {pct(dia['per_class_accuracy']['15'], 0)} of the samples of faults 3, 9 and 15 correctly. The price: these three make up
+{pct(hard_share, 0)} of the normal samples it wrongly calls a fault.
+
 So the TCN does react to all three: clearly to faults 9 and 15, only slightly to fault 3. But the same rule also raises an alarm in
 {tcn_none} of 50 runs with no fault at all, so for an operator this is not useful detection.
 
-### Deep models alone (before smoothing)
+### Without smoothing
 
-| Model | Window chosen on validation | Detection rate, 17 faults (3 seeds) | False alarms |
-|---|---|---|---|
+| Model | Window or lags chosen on validation | Detection rate, 17 faults (seed range) | False alarms | Typical delay |
+|---|---|---|---|---|
+{raw_classical(b)}
 """ + "\n".join(
         f"| {'TCN (predicts the next sample)' if k == 'tcn' else 'LSTM autoencoder'} | {v['window_chosen_on_validation']} samples | "
         f"{pct(v['mean_detection_rate_17_faults']['mean'])} ({pct(v['mean_detection_rate_17_faults']['min'])} - "
-        f"{pct(v['mean_detection_rate_17_faults']['max'])}) | {pct(v['false_alarm_rate']['mean'], 2)} |"
+        f"{pct(v['mean_detection_rate_17_faults']['max'])}) | {pct(v['false_alarm_rate']['mean'], 2)} | {mins(raw_delay(v))} |"
         for k, v in deep["test"].items()) + f"""
+
+Smoothing makes the difference between the two best detectors. Without it dynamic PCA flags more faulty samples than the TCN
+({pct(b['dpca']['summary']['mean_detection_rate_17_faults'])} against {pct(deep['test']['tcn']['mean_detection_rate_17_faults']['mean'])}) and the delays are close ({mins(b['dpca']['summary']['median_of_median_delays_min'])} against {mins(raw_delay(deep['test']['tcn']))}).
+With it the TCN gains far more and does not get slower, while dynamic PCA does. Smoothing was chosen on validation runs by
+detection rate alone, not by delay.
 
 ## 2. Which fault is it?
 
@@ -229,7 +259,7 @@ A temporal convolution classifier reads the last {dia['window_samples']} samples
 (normal or fault 1-20). Trained on faulty training runs 1-400, early stopping on runs 401-450, tested on 451-500.
 Faults in the training file start after only one hour, so each run is given real normal readings as history instead of
 a flat padding, and a quarter of the training windows come from the first 2 hours of a fault (both chosen on
-validation runs: they made early names much better).
+validation runs; that comparison was not saved, so it is not shown here).
 
 | Measure (test runs) | Value |
 |---|---|
@@ -319,8 +349,13 @@ The "expected area" comes from the fault's own description (Downs and Vogel 1993
 sanity score, not a full root-cause benchmark. The remaining {20 - len(rc_best['faults'])} faults have no single expected area and are not scored.
 With only {len(rc_best['faults'])} faults and 50 runs each, differences of a few points between the columns are not meaningful.
 A much simpler rule, the 3 sensors whose hourly mean is furthest from normal, scores {pct(simple['first']['mean'], 0)} on the same runs.
-Fault 1 is a miss for every method: none puts a feed A+C sensor in its top 3, so for this fault the note points the
-operator to the wrong area.
+Fault 1 is a miss for the chosen method, and no method puts a feed A+C sensor in its top 3 in more than {pct(fault1_best, 0)} of the runs, so for
+this fault the note points the operator to the wrong area.
+
+**An outside check.** The original paper calls faults 16-18 unknown, so they were not scored above. A later paper names them
+([Bathelt, Ricker and Jelali 2015](https://skoge.folk.ntnu.no/prost/proceedings/adchem2015/media/papers/0010.pdf), Table 2): the stripper's steam supply, and heat transfer in the reactor and in the condenser. It
+was read only after all the results were made. In {later_hits} of the {len(later)} operator notes for these faults (3 test runs each), the first
+suspect was already in that area: the stripper, the reactor cooling and the condenser cooling.
 
 ## 4. Operator note
 

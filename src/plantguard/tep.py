@@ -73,16 +73,21 @@ FAULTS = {
     13: ("Reaction kinetics", "slow drift"),
     14: ("Reactor cooling water valve", "sticking"),
     15: ("Condenser cooling water valve", "sticking"),
-    16: ("Unknown", "unknown"), 17: ("Unknown", "unknown"), 18: ("Unknown", "unknown"),
+    # Downs and Vogel (1993) call 16-20 unknown; 16-18 are named in Bathelt, Ricker and Jelali (2015), Table 2.
+    16: ("Steam supply of the stripper heat exchanger", "random variation"),
+    17: ("Heat transfer in the reactor", "random variation"),
+    18: ("Heat transfer in the condenser", "random variation"),
     19: ("Unknown", "unknown"), 20: ("Unknown", "unknown"),
 }
-# Faults that the literature reports as almost invisible in the sensors; reported separately, never hidden.
+# Faults that the literature reports as almost invisible to detectors trained on normal running only; reported separately, never hidden.
 HARD_FAULTS = {3, 9, 15}
 
 # For root-cause scoring: the plant area each fault acts on directly (from the fault's own description above).
-# Only faults with one clear physical location are scored; the rest are reported as "no single expected area".
+# Only faults located by the original paper are scored (16-18 were named later, see LATER_AREA); the rest are reported as "no single expected area".
 FAULT_AREA = {1: "feed A+C", 4: "reactor cooling", 5: "condenser cooling", 6: "feed A", 7: "feed A+C",
               11: "reactor cooling", 14: "reactor cooling"}
+# Areas of the faults named only in 2015; looked up after all the results, so an outside check of the notes.
+LATER_AREA = {16: "stripper", 17: "reactor cooling", 18: "condenser cooling"}
 
 
 def sensor_index(area: str) -> list[int]:
