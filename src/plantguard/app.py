@@ -62,8 +62,8 @@ def page(small=False):
     if st.button("Replay from hour 7", type="primary"):
         state.playing, state.next_hour = True, 7.0
         st.rerun()
-    st.caption("Everything goes wrong at hour 8. The detector is not told that. Faults 3, 9 and 15 barely change the sensors: "
-               "they are usually missed.")
+    st.caption("Everything goes wrong at hour 8. The detector is not told that. Faults 3, 9 and 15 look almost like "
+               "normal running: the alarm usually misses them.")
     broken_at = BREAK_AT if scenario in BROKEN else FAULT_AFTER["testing"] if scenario else 0
     run = run_data(scenario, run_id, small)
     now = int(hours * 60 / SAMPLE_MINUTES)
